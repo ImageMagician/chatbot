@@ -13,12 +13,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     echo json_encode(['error' => 'Only POST requests are accepted from this file.']);
     exit;
 }
-//
-//if ($_SERVER['HTTP_ORIGIN'] !== 'http://chat.uno') {
-//    http_response_code(403);
-//    echo json_encode(['error' => 'Unauthorized request']);
-//    exit;
-//}
+
+if ($_SERVER['HTTP_ORIGIN'] !== 'http://chat.uno') {
+    http_response_code(403);
+    echo json_encode(['error' => 'Unauthorized request']);
+    exit;
+}
 
 // Read the request body (optional validation)
 $input = json_decode(file_get_contents('php://input'), true);
