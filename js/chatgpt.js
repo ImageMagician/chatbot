@@ -2,36 +2,16 @@ const chatMessages = document.getElementById('chatMessages');
 const userInput = document.getElementById('userInput');
 const sendButton = document.getElementById('sendButton');
 
+window.onload = () => {
+    userInput.focus();
+}
+
 sendButton.addEventListener('click', runSearch);
 document.addEventListener('keydown', ()=>{
     if (event.key === 'Enter') {
         runSearch();
     }
 });
-
-async function sendMessageToChatGPT(message) {
-    try {
-        const response = await fetch('./src/proxy.php', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ message: message })
-        });
-
-        if (!response.ok) {
-            throw new Error(`HTTP error: ${response.status}`);
-        }
-
-        const data = response.json();
-        console.log("Data: ", data);
-        return data;
-    }
-    catch(error) {
-        console.error('Error fetching data:', error);
-        return { error: "Failed to fetch data" };
-    }
-}
 
 function convertHeaders(markdown) {
     // Convert headers (e.g., # Header, ## Subheader)
@@ -243,6 +223,7 @@ async function runSearch () {
             }
 
             const text = response.choices[0].message.content;
+            // const text = response.choices[0].message.content;
             const formattedText = await markdownToHTML(text);
 
             document.getElementById('researching').classList.remove('show');
@@ -254,6 +235,26 @@ async function runSearch () {
     }
 }
 
-window.onload = () => {
-    userInput.focus();
+async function sendMessageToChatGPT(message) {
+    try {
+        const response = await fetch('./src/proxy.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ message: message })
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        const data = await response.json();
+        console.log("Data: ", data);
+        return data;
+    }
+    catch(error) {
+        console.error('Error fetching data:', error);
+        return { error: "Failed to fetch data" };
+    }
 }
