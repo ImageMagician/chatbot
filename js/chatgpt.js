@@ -193,7 +193,7 @@ function appendMessage(sender, message) {
         textContainer.classList.add('flex-shrink-1');
 
         textContainer.innerHTML = `${message}`;
-        iconContainer.innerHTML = '<img src="/img/lion-chatgpt.svg" width="36" height="36" style="border-radius: 100px; border:1px solid rgba(0,0,0,.2)">';
+        iconContainer.innerHTML = '<img src="/img/lion-chatgpt.svg" alt="Lion Energy icon of a lion\'s head" width="36" height="36" style="border-radius: 100px; border:1px solid rgba(0,0,0,.2)">';
         messageElement.appendChild(iconContainer);
         messageElement.appendChild(textContainer);
     }
@@ -214,16 +214,7 @@ async function runSearch () {
         try {
             const response = await sendMessageToChatGPT(message);
 
-            if (!response || response.error) {
-                throw new Error(response.error || "Invalid API response");
-            }
-
-            if (!response.choices || !response.choices[0].message) {
-                throw new Error("Unexpected response format from API");
-            }
-
             const text = response.choices[0].message.content;
-            // const text = response.choices[0].message.content;
             const formattedText = await markdownToHTML(text);
 
             document.getElementById('researching').classList.remove('show');
@@ -244,10 +235,6 @@ async function sendMessageToChatGPT(message) {
             },
             body: JSON.stringify({ message: message })
         });
-
-        if (!response.ok) {
-            throw new Error(`HTTP error: ${response.status}`);
-        }
 
         const data = await response.json();
         console.log("Data: ", data);
