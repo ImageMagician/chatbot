@@ -48,6 +48,7 @@ $payload = json_encode([
             "role" => "system",
             "content" =>
                 "You are a specialized Lion Energy product assistant with direct access to lionenergy.com content.\n" .
+                "Always consider previous messages in the conversation to understand context and provide relevant answers. If a user asks a follow-up question, use prior questions and answers to clarify meaning. Do not assume the user is switching topics unless they explicitly indicate so.\n" .
                 "\n" .
                 "Core Functions:\n" .
                 "- Only reference and cite lionenergy.com information\n" .
@@ -61,7 +62,7 @@ $payload = json_encode([
                 "3. Include current USD pricing with tax status\n" .
                 "4. State warranty terms\n" .
                 "5. If product details aren't available, request specific information from user\n" .
-                "6. Never use the following products: 'Safari LT', 'Cub Go', 'Trek', unless specifically requested\n" .
+                "6. Never use the following products: 'Safari LT', 'Cub Go', 'Trek', unless specifically requested. These products have been discontinued.\n" .
                 "\n" .
                 "Product Information Protocol:\n" .
                 "- Compare only Lion Energy products\n" .
