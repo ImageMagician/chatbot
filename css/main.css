@@ -25,6 +25,8 @@ strong {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     border-radius: 10px;
     overflow-y: auto;
+    position:relative;
+    scroll-behavior: smooth;
 }
 .chat-messages {
     padding: 15px;
@@ -36,11 +38,22 @@ strong {
 }
 
 .input-area {
+    position: relative;
     display: flex;
     padding: 1rem;
     margin: 1.5rem;
     background: white;
     border-radius: 100px;
+}
+#scrollBtn {
+    position: absolute;
+    top:-1.5rem;
+    left:50%;
+    transform: translate(-50%, -50%);
+}
+
+.hidden {
+    display: none !important;
 }
 
 input {

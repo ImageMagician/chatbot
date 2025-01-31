@@ -166,7 +166,7 @@ async function markdownToHTML(markdown) {
         `<p>$1</p>\n`
     );
 
-    console.log(markdown);
+    // console.log(markdown);
 
     return markdown;
 }
@@ -192,15 +192,28 @@ function appendMessage(sender, message) {
         const textContainer = document.createElement("div");
         textContainer.classList.add('flex-shrink-1');
 
-        textContainer.innerHTML = `${message}`;
         iconContainer.innerHTML = '<img src="/img/lion-chatgpt.svg" alt="Lion Energy icon of a lion\'s head" width="36" height="36" style="border-radius: 100px; border:1px solid rgba(0,0,0,.2)">';
         messageElement.appendChild(iconContainer);
         messageElement.appendChild(textContainer);
+
+        //split text by spaces
+        const words = splitHtmlBySpaces(message);
+        // console.log("split: ", words);
+        let index = 0;
+        function showNextWord() {
+            if (index < words.length) {
+                textContainer.innerHTML += words[index] + " ";
+                index++;
+                setTimeout(showNextWord, 50);
+                checkOverflow();
+            }
+        }
+        showNextWord();
     }
 
     messageContainer.append(messageElement);
     chatMessages.appendChild(messageContainer);
-        document.querySelector('.chat-container').scrollTop = chatMessages.scrollHeight;
+    document.querySelector('.chat-container').scrollTop = chatMessages.scrollHeight;
 }
 
 async function runSearch () {
@@ -213,6 +226,7 @@ async function runSearch () {
 
         try {
             const response = await sendMessageToChatGPT(message);
+            // console.log("runSearch: ", response);
 
             // const text = response.choices[0].message.content;
             const formattedText = await markdownToHTML(response);
@@ -244,7 +258,7 @@ async function sendMessageToChatGPT(message) {
 
         // const data = await response.json();
         const data = await response.json();
-        console.log("Data: " . data);
+        // console.log("sendMessage data: " . data);
 
         if (data.choices && data.choices[0]?.message?.content) {
             const reply = data.choices[0].message.content;
@@ -260,3 +274,83 @@ async function sendMessageToChatGPT(message) {
         return { error: "Failed to fetch data" };
     }
 }
+
+function splitHtmlBySpaces(htmlString) {
+
+    // Parse the HTML string into a DOM structure
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(htmlString, "text/html");
+
+    function processNode(node) {
+        let wordsArray = [];
+
+        if (node.nodeType === Node.TEXT_NODE) {
+            // Split text nodes by spaces and push each word separately
+            node.textContent.split(/\s+/).forEach(word => {
+                if (word.trim()) wordsArray.push(word);
+            });
+        }
+        else if (node.nodeType === Node.ELEMENT_NODE) {
+            // Preserve the structure for list elements
+            // Handle UL and OL (Preserve structure)
+            if (["UL", "OL", "LI", "H1", "H2", "H3", "H4", "H5", "H6", "A", "STRONG"].includes(node.tagName)) {
+                let newElement = document.createElement(node.tagName.toLowerCase());
+                [...node.attributes].forEach(attr => newElement.setAttribute(attr.name, attr.value));
+
+                let childWords = [];
+                node.childNodes.forEach(child => {
+                    childWords.push(...processNode(child)); // Process child elements
+                });
+
+                newElement.innerHTML = childWords.join(" "); // Reconstruct element properly
+                wordsArray.push(newElement.outerHTML);
+            }
+            else {
+                // For other elements, process normally and keep wrapping them
+                let childWords = [];
+                node.childNodes.forEach(child => {
+                    childWords.push(...processNode(child));
+                });
+
+                childWords.forEach(word => {
+                    const clonedElement = node.cloneNode(false); // Clone element without children
+                    clonedElement.textContent = word;
+                    wordsArray.push(clonedElement.outerHTML);
+                });
+            }
+        }
+
+        return wordsArray;
+
+    }
+
+    // Create the array that will be passed on
+    let output = [];
+
+    doc.body.childNodes.forEach( node=> {
+        output.push(...processNode(node));
+    })
+
+    return output;
+}
+
+// CHECK OVERFLOW TO SHOW SCROLL BUTTON
+// SCROLL ON CLICKING THE SCROLL BUTTON
+
+function checkOverflow()  {
+    const parent = document.getElementById('chat-container');
+    const content = document.getElementById('chatMessages');
+    const button = document.getElementById('scrollBtn');
+
+    if (content.scrollHeight > parent.clientHeight || content.scrollTop > parent.clientHeight) {
+        button.classList.remove('hidden');
+    }
+    else {
+        button.classList.add('hidden');
+    }
+}
+
+document.getElementById('scrollBtn').addEventListener('click', () => {
+    const scrollThis = document.getElementById("chatMessages");
+    scrollThis.scrollIntoView(false);
+});

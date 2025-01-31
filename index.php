@@ -10,11 +10,12 @@ require_once(__DIR__ . '/src/config.php');
     <link rel="stylesheet" href="/css/main.css">
 </head>
 <body>
-<div class="chat-container">
+<div id="chat-container" class="chat-container">
     <div class="chat-messages" id="chatMessages"></div>
     <div id="researching">Researching...</div>
 </div>
 <div class="input-area">
+    <button id="scrollBtn" class="hidden">&#11167;</button>
     <input type="text" id="userInput" placeholder="Type your message...">
     <button id="sendButton"></button>
 </div>
