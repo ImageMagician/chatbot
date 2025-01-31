@@ -214,8 +214,8 @@ async function runSearch () {
         try {
             const response = await sendMessageToChatGPT(message);
 
-            const text = response.choices[0].message.content;
-            const formattedText = await markdownToHTML(text);
+            // const text = response.choices[0].message.content;
+            const formattedText = await markdownToHTML(response);
 
             document.getElementById('researching').classList.remove('show');
             appendMessage('ChatGPT', formattedText);
@@ -226,22 +226,37 @@ async function runSearch () {
     }
 }
 
+let chatHistory = [];
+
 async function sendMessageToChatGPT(message) {
+    chatHistory.push({ role: "user", content: message }); // Save user message
+
     try {
         const response = await fetch('./src/proxy.php', {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ message: message })
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ messages: chatHistory })
         });
 
+        if (!response.ok) {
+            throw new Error(`HTTP error: Status: ${response.status}`);
+        }
+
+        // const data = await response.json();
         const data = await response.json();
-        console.log("Data: ", data);
-        return data;
+        console.log("Data: " . data);
+
+        if (data.choices && data.choices[0]?.message?.content) {
+            const reply = data.choices[0].message.content;
+            chatHistory.push({ role: "assistant", content: reply }); // Save AI response
+            return reply;
+        } else {
+            throw new Error("Unexpected response format from API");
+        }
+
     }
     catch(error) {
-        console.error('Error fetching data:', error);
+        console.error('sendMessageToChatGPT: ', error);
         return { error: "Failed to fetch data" };
     }
 }
