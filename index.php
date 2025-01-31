@@ -1,12 +1,9 @@
-<?php
-require_once(__DIR__ . '/src/config.php');
-?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Custom ChatGPT</title>
+    <title>Lion Energy Chat Assistant</title>
     <link rel="stylesheet" href="/css/main.css">
 </head>
 <body>
