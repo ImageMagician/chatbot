@@ -6,170 +6,18 @@ window.onload = () => {
     userInput.focus();
 }
 
+
+// MutationObserver to detect dynamic changes
+const observer = new MutationObserver(checkOverflow);
+const checkContent = document.getElementById('chatMessages');
+observer.observe(checkContent, { childList: true, subtree: true, characterData: true });
+
 sendButton.addEventListener('click', runSearch);
 document.addEventListener('keydown', ()=>{
     if (event.key === 'Enter') {
         runSearch();
     }
 });
-
-function convertHeaders(markdown) {
-    // Convert headers (e.g., # Header, ## Subheader)
-    markdown = markdown.replace(/^(#{1,6})\s*(.+)$/gm, (match, hashes, content) => {
-        const level = hashes.length;
-        return `<h${level}>${content.trim()}</h${level}>`;
-    });
-    return markdown;
-}
-
-function convertBold(markdown) {
-    // Convert bold (**text** or __text__)
-    markdown = markdown.replace(/(\*\*|__)(.*?)\1/g, '<strong>$2</strong>');
-    return markdown;
-}
-
-function convertItalics(markdown) {
-    // Convert italic (*text* or _text_)
-    markdown = markdown.replace(/(\*_)(.*?)\1/g, '<em>$2</em>');
-    return markdown;
-}
-
-function convertLinks(markdown) {
-    // Convert links [text](url)
-    markdown = markdown.replace(/\[([^\]]+)]\((https?:\/\/[^)]+)\)/g, '<a href="$2">$1</a>');
-    return markdown;
-}
-
-function convertOrderedLists(markdown) {
-    // Convert ordered lists
-    // Handle nested unordered lists
-    markdown = markdown.replace(
-        /^(1.)\s+(.*)$/gm,
-        (match, spaces, content) => {
-            const depth = Math.max(spaces.length-1, 0);
-            return `<ol><li data-type="ordered" data-depth="${depth}">${content.trim()}</li>`;
-        }
-    );
-
-    markdown = markdown.replace(
-        /^(\s*\d.)\s+(.*)$/gm,
-        (match, spaces, content) => {
-            const depth = Math.max(spaces.length-1, 0); // Assuming 2 spaces for each nesting level
-            return `<li data-type="ordered" data-depth="${depth}">${content}</li>`;
-        }
-    );
-    return markdown;
-}
-
-function convertUnorderedLists(markdown) {
-    // Convert unordered lists (- or * as bullets)
-    // Handle nested unordered lists
-    markdown = markdown.replace(
-        /^(\s*)-\s+(.*)$/gm,
-        (match, spaces, content) => {
-            const depth = Math.max(spaces.length-1, 0); // Assuming 2 spaces for each nesting level
-            return `<li data-depth="${depth}">${content.trim()}</li>`;
-        }
-    );
-    return markdown;
-}
-
-function endWrapUnorderedLists(markdown) {
-
-    markdown = markdown.replace(
-        /(<li data-depth="0">.*?<\/li>)\n(?!<li data-depth="0">|<li data-depth="1")/gs,
-        "$1\n</ul>"
-    );
-
-    return markdown;
-}
-
-function startWrapUnorderedLists(markdown) {
-
-    // Wrap nested list levels with <ul>
-    markdown = markdown.replace(
-        /(?<!<\/li>)\n(<li data-depth="0">)/gs,
-        "\n<ul>\n$1"
-    );
-    return markdown;
-}
-
-function wrapNestedLists(markdown) {
-
-    // Wrap nested list levels with <ul>
-    markdown = markdown.replace(
-        /(<li data-depth="0">.*?<\/li>)\n(?=<li data-depth="1">)/gs,
-        "$1\n<ul>\n"
-    );
-
-    // if the next thing after a depth of 1 is not another li data-depth=1
-    markdown = markdown.replace(
-        /(<li data-depth="1">.*?<\/li>)\n(?!<li data-depth="1">)/gs,
-        "$1\n</ul>\n"
-    );
-
-    // add beginning ul if at start of string
-    markdown = markdown.replace(
-        /^(\s*<li data-depth="0">)/gs,
-        "<ul>\n$1"
-    );
-
-    // add ending /ul if at end of string
-    markdown = markdown.replace(
-        /<\/li>\s*$/gs,
-        "\n</ul>\n"
-    );
-
-    return markdown;
-}
-
-function wrapParagraphs(markdown) {
-    // Wrap paragraphs (lines that are not part of other elements)
-    markdown = markdown.replace(/\n(?!<h|<ul>|<ol>|<li>|<blockquote>|\n|\s|<\/).*/gm, '\n<p>$&</p>');
-    return markdown;
-}
-
-async function markdownToHTML(markdown) {
-    // console.log(markdown);
-    markdown = await convertHeaders(markdown);
-    // console.log(markdown);
-
-    markdown = await convertBold(markdown);
-
-    markdown = await convertItalics(markdown);
-
-    markdown = await convertLinks(markdown);
-
-    // markdown = await convertOrderedLists(markdown);
-
-    markdown = await convertUnorderedLists(markdown);
-
-    markdown = await endWrapUnorderedLists(markdown);
-    markdown = await startWrapUnorderedLists(markdown);
-    // console.log(markdown);
-
-    markdown = await wrapNestedLists(markdown);
-    // console.log(markdown);
-
-    markdown = markdown.replace(
-        /(\s*---\s*)/gs, `<hr />`
-    )
-
-    // markdown = await wrapParagraphs(markdown);
-    // console.log(markdown);
-
-    // Remove data-depth attributes from the final HTML
-    // markdown = markdown.replace(/ data-depth="\d+"/g, "");
-
-    // Convert line breaks (two spaces at the end of a line)
-    markdown = markdown.replace(/ {2}\n(.*){2}\n| {2}\n(.*)$/g,
-        `<p>$1</p>\n`
-    );
-
-    // console.log(markdown);
-
-    return markdown;
-}
 
 function appendMessage(sender, message) {
     const messageContainer = document.createElement("div");
@@ -196,19 +44,13 @@ function appendMessage(sender, message) {
         messageElement.appendChild(iconContainer);
         messageElement.appendChild(textContainer);
 
-        //split text by spaces
-        const words = splitHtmlBySpaces(message);
-        // console.log("split: ", words);
-        let index = 0;
-        function showNextWord() {
-            if (index < words.length) {
-                textContainer.innerHTML += words[index] + " ";
-                index++;
-                setTimeout(showNextWord, 50);
-                checkOverflow();
-            }
-        }
-        showNextWord();
+
+        // Convert message from string to HTML object with child nodes
+        const parsedHtml = parseHTMLString(message);
+        const nodes = Array.from(parsedHtml.childNodes);
+
+        // Display contents one word at a time
+        processNode(0, nodes, textContainer);
     }
 
     messageContainer.append(messageElement);
@@ -226,7 +68,6 @@ async function runSearch () {
 
         try {
             const response = await sendMessageToChatGPT(message);
-            // console.log("runSearch: ", response);
 
             // const text = response.choices[0].message.content;
             const formattedText = await markdownToHTML(response);
@@ -258,7 +99,6 @@ async function sendMessageToChatGPT(message) {
 
         // const data = await response.json();
         const data = await response.json();
-        // console.log("sendMessage data: " . data);
 
         if (data.choices && data.choices[0]?.message?.content) {
             const reply = data.choices[0].message.content;
@@ -275,69 +115,141 @@ async function sendMessageToChatGPT(message) {
     }
 }
 
-function splitHtmlBySpaces(htmlString) {
+async function markdownToHTML(markdown) {
+    markdown = markdown.trim().replace(/\r\n/g, "\n");
 
-    // Parse the HTML string into a DOM structure
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(htmlString, "text/html");
+    // Convert headings
+    markdown = markdown
+        .replace(/^### (.+)$/gm, "<h3>$1</h3>")
+        .replace(/^## (.+)$/gm, "<h2>$1</h2>")
+        .replace(/^# (.+)$/gm, "<h1>$1</h1>");
 
-    function processNode(node) {
-        let wordsArray = [];
+    // Convert bold and italic
+    markdown = markdown
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") //bold
+        .replace(/\*(.*?)\*/g, "<em>$1</em>") // italics
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'); // Links
 
-        if (node.nodeType === Node.TEXT_NODE) {
-            // Split text nodes by spaces and push each word separately
-            node.textContent.split(/\s+/).forEach(word => {
-                if (word.trim()) wordsArray.push(word);
-            });
-        }
-        else if (node.nodeType === Node.ELEMENT_NODE) {
-            // Preserve the structure for list elements
-            // Handle UL and OL (Preserve structure)
-            if (["UL", "OL", "LI", "H1", "H2", "H3", "H4", "H5", "H6", "A", "STRONG"].includes(node.tagName)) {
-                let newElement = document.createElement(node.tagName.toLowerCase());
-                [...node.attributes].forEach(attr => newElement.setAttribute(attr.name, attr.value));
 
-                let childWords = [];
-                node.childNodes.forEach(child => {
-                    childWords.push(...processNode(child)); // Process child elements
-                });
+    const lines = markdown.split("\n");
+    let html = "";
+    const listStack = []; // Tracks open lists
+    let liOpen = false;   // Tracks if a <li> is currently open
 
-                newElement.innerHTML = childWords.join(" "); // Reconstruct element properly
-                wordsArray.push(newElement.outerHTML);
+    lines.forEach(line => {
+        const trimmedLine = line.trim();
+        const unorderedMatch = line.match(/^(\s*)- (.+)$/);
+        const indentLevel = unorderedMatch ? unorderedMatch[1].length / 2 : 0;
+
+        if (unorderedMatch) {
+            const content = unorderedMatch[2];
+
+            // Close previous <li> if one is open
+            if (liOpen) {
+                html += "</li>";
+                liOpen = false;
             }
-            else {
-                // For other elements, process normally and keep wrapping them
-                let childWords = [];
-                node.childNodes.forEach(child => {
-                    childWords.push(...processNode(child));
-                });
 
-                childWords.forEach(word => {
-                    const clonedElement = node.cloneNode(false); // Clone element without children
-                    clonedElement.textContent = word;
-                    wordsArray.push(clonedElement.outerHTML);
-                });
+            // Open new lists if indent increases
+            while (listStack.length < indentLevel + 1) {
+                html += "<ul>";
+                listStack.push("ul");
+            }
+
+            // Close lists if indent decreases
+            while (listStack.length > indentLevel + 1) {
+                if (liOpen) {
+                    html += "</li>";
+                    liOpen = false;
+                }
+                html += `</${listStack.pop()}>`;
+            }
+
+            html += `<li>${content}`;
+            liOpen = true; // Mark <li> as open
+        } else if (trimmedLine === "") {
+            // Close open <li> when encountering an empty line
+            if (liOpen) {
+                html += "</li>";
+                liOpen = false;
+            }
+            // Do nothing for completely empty lines
+        } else {
+            // Regular text (e.g., paragraphs), skip empty lines
+            if (liOpen) {
+                html += "</li>";
+                liOpen = false;
+            }
+            while (listStack.length > 0) {
+                html += `</${listStack.pop()}>`;
+            }
+            if (trimmedLine) { // Only add paragraph if the line isn't empty
+                html += `<p>${trimmedLine}</p>`;
             }
         }
+    });
 
-        return wordsArray;
-
+    // Close any remaining open <li> and lists
+    if (liOpen) {
+        html += "</li>";
+    }
+    while (listStack.length > 0) {
+        html += `</${listStack.pop()}>`;
     }
 
-    // Create the array that will be passed on
-    let output = [];
+    return html;
+}
 
-    doc.body.childNodes.forEach( node=> {
-        output.push(...processNode(node));
-    })
+function displayNode(node, parent, callback) {
+    if (node.nodeType === Node.ELEMENT_NODE) {
+        const newElement = document.createElement(node.nodeName);
+        parent.appendChild(newElement);
 
-    return output;
+        const children = Array.from(node.childNodes);
+        function processChild(index) {
+            if (index < children.length) {
+                displayNode(children[index], newElement, () => processChild(index + 1));
+            } else if (callback) {
+                callback();
+            }
+        }
+        processChild(0);
+
+    } else if (node.nodeType === Node.TEXT_NODE) {
+        const words = node.textContent.trim().split(/\s+/).filter(Boolean);
+        let index = 0;
+
+        function addWord() {
+            if (index < words.length) {
+                parent.appendChild(document.createTextNode(words[index] + ' '));
+                index++;
+                setTimeout(addWord, 50);
+            } else if (callback) {
+                callback();
+            }
+        }
+        addWord();
+    } else if (callback) {
+        callback();
+    }
+}
+
+function processNode(index, nodes, parent) {
+    if (index < nodes.length) {
+        displayNode(nodes[index], parent, () => processNode(index + 1, nodes, parent));
+    }
+}
+
+function parseHTMLString(htmlString) {
+    const parser = new DOMParser();
+    return parser.parseFromString(htmlString, 'text/html').body;
 }
 
 // CHECK OVERFLOW TO SHOW SCROLL BUTTON
 // SCROLL ON CLICKING THE SCROLL BUTTON
 
 function checkOverflow()  {
+    console.log("checking");
     const parent = document.getElementById('chat-container');
     const content = document.getElementById('chatMessages');
     const button = document.getElementById('scrollBtn');
