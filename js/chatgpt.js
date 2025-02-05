@@ -2,16 +2,21 @@ const chatMessages = document.getElementById('chatMessages');
 const userInput = document.getElementById('userInput');
 const sendButton = document.getElementById('sendButton');
 
+// Used in sendMessageToChatGPT
+let chatHistory = [];
+
+// Focus on input
 window.onload = () => {
     userInput.focus();
 }
 
-
-// MutationObserver to detect dynamic changes
+// MutationObserver to detect dynamic changes in chatMessages.
+// Show the "down" button when chatMessages height exceeds parent
 const observer = new MutationObserver(checkOverflow);
 const checkContent = document.getElementById('chatMessages');
 observer.observe(checkContent, { childList: true, subtree: true, characterData: true });
 
+// Push question to chatGPT
 sendButton.addEventListener('click', runSearch);
 document.addEventListener('keydown', ()=>{
     if (event.key === 'Enter') {
@@ -59,8 +64,10 @@ function appendMessage(sender, message) {
 }
 
 async function runSearch () {
-    document.getElementById('researching').classList.add('show');
+    const fillMessage = document.getElementById('researching');
     const message = userInput.value.trim();
+
+    fillMessage.classList.add('show')
 
     if (message) {
         appendMessage('You', message);
@@ -68,11 +75,9 @@ async function runSearch () {
 
         try {
             const response = await sendMessageToChatGPT(message);
-
-            // const text = response.choices[0].message.content;
             const formattedText = await markdownToHTML(response);
 
-            document.getElementById('researching').classList.remove('show');
+            fillMessage.classList.remove('show');
             appendMessage('ChatGPT', formattedText);
         } catch (error) {
             console.error('Error communicating with ChatGPT:', error);
@@ -80,8 +85,6 @@ async function runSearch () {
         }
     }
 }
-
-let chatHistory = [];
 
 async function sendMessageToChatGPT(message) {
     chatHistory.push({ role: "user", content: message }); // Save user message
@@ -200,6 +203,8 @@ async function markdownToHTML(markdown) {
     return html;
 }
 
+// displayNode, processNode, and parseHTMLString work to display each node, one at a time,
+// and display each word within the nodes, one at a time.
 function displayNode(node, parent, callback) {
     if (node.nodeType === Node.ELEMENT_NODE) {
         const newElement = document.createElement(node.nodeName);
@@ -245,11 +250,8 @@ function parseHTMLString(htmlString) {
     return parser.parseFromString(htmlString, 'text/html').body;
 }
 
-// CHECK OVERFLOW TO SHOW SCROLL BUTTON
-// SCROLL ON CLICKING THE SCROLL BUTTON
-
+// Check overflow to show the scroll button
 function checkOverflow()  {
-    console.log("checking");
     const parent = document.getElementById('chat-container');
     const content = document.getElementById('chatMessages');
     const button = document.getElementById('scrollBtn');
@@ -262,6 +264,7 @@ function checkOverflow()  {
     }
 }
 
+// Scroll when clicking the button
 document.getElementById('scrollBtn').addEventListener('click', () => {
     const scrollThis = document.getElementById("chatMessages");
     scrollThis.scrollIntoView(false);
