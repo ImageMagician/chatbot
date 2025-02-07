@@ -119,6 +119,7 @@ async function sendMessageToChatGPT(message) {
 }
 
 async function markdownToHTML(markdown) {
+
     markdown = markdown.trim().replace(/\r\n/g, "\n");
 
     // Convert headings
@@ -211,6 +212,12 @@ async function markdownToHTML(markdown) {
 function displayNode(node, parent, callback) {
     if (node.nodeType === Node.ELEMENT_NODE) {
         const newElement = document.createElement(node.nodeName);
+
+        // Preserve attributes (e.g., href for <a> tags)
+        for (let attr of node.attributes) {
+            newElement.setAttribute(attr.name, attr.value);
+        }
+
         parent.appendChild(newElement);
 
         const children = Array.from(node.childNodes);
