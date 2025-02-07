@@ -29,7 +29,7 @@ strong {
     scroll-behavior: smooth;
 }
 .chat-messages {
-    padding: 15px;
+    padding: 1.5rem;
     overflow-y: auto;
 }
 .chat-messages div {
