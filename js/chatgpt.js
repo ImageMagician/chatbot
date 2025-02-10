@@ -1,6 +1,8 @@
+const parentChat = document.getElementById('chat-container');
 const chatMessages = document.getElementById('chatMessages');
 const userInput = document.getElementById('userInput');
 const sendButton = document.getElementById('sendButton');
+const scrollButton = document.getElementById('scrollBtn');
 
 // Used in sendMessageToChatGPT
 let chatHistory = [];
@@ -12,9 +14,14 @@ window.onload = () => {
 
 // MutationObserver to detect dynamic changes in chatMessages.
 // Show the "down" button when chatMessages height exceeds parent
-const observer = new MutationObserver(checkOverflow);
-const checkContent = document.getElementById('chatMessages');
-observer.observe(checkContent, { childList: true, subtree: true, characterData: true });
+const observer = new MutationObserver(()=> {
+    checkOverflow();
+    checkScrollPosition();
+});
+observer.observe(chatMessages, { childList: true, subtree: true, characterData: true });
+
+// Check for scrolling to the bottom of parent container
+parentChat.addEventListener('scroll', checkScrollPosition);
 
 // Push question to chatGPT
 sendButton.addEventListener('click', runSearch);
@@ -37,7 +44,7 @@ function appendMessage(sender, message) {
     }
     else {
         // create flex container
-        messageElement.classList.add('flex', 'flex-1', 'gap-4');
+        messageElement.classList.add('assistant-message', 'flex', 'flex-1', 'gap-4');
 
         const iconContainer = document.createElement("div");
         iconContainer.classList.add('flex-shrink-0');
@@ -262,15 +269,22 @@ function parseHTMLString(htmlString) {
 
 // Check overflow to show the scroll button
 function checkOverflow()  {
-    const parent = document.getElementById('chat-container');
-    const content = document.getElementById('chatMessages');
-    const button = document.getElementById('scrollBtn');
-
-    if (content.scrollHeight > parent.clientHeight || content.scrollTop > parent.clientHeight) {
-        button.classList.remove('hidden');
+    if (chatMessages.scrollHeight > parentChat.clientHeight) {
+        scrollButton.classList.remove('hidden');
     }
     else {
-        button.classList.add('hidden');
+        scrollButton.classList.add('hidden');
+    }
+}
+
+function checkScrollPosition() {
+    const scrollCheck = parentChat.scrollTop + parentChat.clientHeight;
+    console.log(scrollCheck, chatMessages.scrollHeight);
+    if ( scrollCheck >= chatMessages.scrollHeight) {
+        scrollButton.classList.add('hidden');
+    }
+    else {
+        scrollButton.classList.remove('hidden');
     }
 }
 
@@ -278,4 +292,5 @@ function checkOverflow()  {
 document.getElementById('scrollBtn').addEventListener('click', () => {
     const scrollThis = document.getElementById("chatMessages");
     scrollThis.scrollIntoView(false);
+    checkScrollPosition();
 });
