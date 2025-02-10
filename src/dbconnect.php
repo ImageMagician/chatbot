@@ -3,7 +3,7 @@
 class DBConnect {
     private string $servername;
     private string $username;
-    private $password;
+    private string $password;
     
     public function __construct() {
         $this->servername = "127.0.0.1:3306";
