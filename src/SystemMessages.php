@@ -24,10 +24,10 @@ class SystemMessage {
              SELECT c.id AS category_id, c.category_name AS category_name, 
                    p.id AS product_id, p.product_name AS product_name, p.product_link AS product_link,
                    s.id as spec_id, s.spec_key, s.spec_value
-            FROM categories c
-            LEFT JOIN products p ON c.id = p.category
-            LEFT JOIN specifications s ON p.id = s.product
-            ORDER BY c.id, p.id, s.id
+             FROM categories c
+             LEFT JOIN products p ON c.id = p.category
+             LEFT JOIN specifications s ON p.id = s.product
+             ORDER BY c.id, p.id, s.id
         ";
 
         $stmt = $this->pdo->prepare($sql);
