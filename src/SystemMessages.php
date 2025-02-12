@@ -1,8 +1,8 @@
 <?php
 
 class SystemMessage {
-    private $conn;
-    private $pdo;
+    private DBConnect $conn;
+    private PDO|string $pdo;
 
     function __construct() {
         $this->includes();
@@ -76,26 +76,36 @@ class SystemMessage {
         return $categories;
     }
 
-    public function getGeneralMessages() : string {
+    public function getGeneralMessages() : array {
         $stmt = $this->pdo->prepare("SELECT * FROM `general_messages`");
         $stmt->execute();
-        $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function convertGeneralMessages() : string {
+        $array = $this->getGeneralMessages();
 
         $string = "";
 
-        foreach($results as $row) {
+        foreach($array as $row) {
             $string .= $row['message'] . "\n";
         }
 
         return $string;
     }
 
-    public function getCategories() : string {
+    public function getCategories() : array {
+        $stmt = $this->pdo->prepare("SELECT * FROM categories");
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function convertCategories() : string {
         $categories = $this->pullCategoriesProductsSpecs();
 
         $string = "## Categories:\n";
 
-        foreach($categories as &$category) {
+        foreach($categories as $category) {
             $string .= "### " . $category['name'] . "\n";
 
             foreach($category['products'] as $product ) {
@@ -108,11 +118,15 @@ class SystemMessage {
         return $string;
     }
 
-    public function getProductLinks() : string {
+    public function getProducts() : array {
         $sql = "SELECT * FROM  `products`";
         $stmt = $this->pdo->query($sql);
         $stmt->execute();
-        $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function convertProductLinks() : string {
+        $results = $this->getProducts();
 
         $string = "## Product Links:\n";
         foreach($results as $row) {
@@ -122,10 +136,23 @@ class SystemMessage {
         return $string;
     }
 
-    public function getProductSpecs() : string {
+    public function getProductsSpecs() : array {
+        $categories = $this->pullCategoriesProductsSpecs();
+        $products = [];
+        foreach($categories as $category) {
+            foreach($category['products'] as $product) {
+                foreach($product['specifications'] as $spec) {
+                    $products[$product['name']][$spec['key']] = $spec['value'];
+                }
+            }
+        }
+        return $products;
+    }
+
+    public function convertProductSpecs() : string {
         $categories = $this->pullCategoriesProductsSpecs();
         $string = "## Product Specifications:\n";
-        foreach($categories as &$category) {
+        foreach($categories as $category) {
             foreach($category['products'] as $product) {
                 $string .= "### " . $product['name'] . "\n";
                 foreach($product['specifications'] as $spec) {
@@ -136,10 +163,15 @@ class SystemMessage {
         return $string;
     }
 
-    public function getDiscontinuedProducts() : string {
+    public function getDiscontinuedProducts() : array
+    {
         $stmt = $this->pdo->query("SELECT * FROM `discontinued_products`");
         $stmt->execute();
-        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function convertDiscontinuedProducts() : string {
+        $result = $this->getDiscontinuedProducts();
         $string = "## Discontinued Products:\n";
         $string .= "Never reference the following products unless specifically requested. These products have been discontinued:\n";
         foreach ($result as $row) {

@@ -27,11 +27,11 @@ $systemMessage = new SystemMessage();
 $api_key = $systemMessage->defineApiKey();
 
 // System message builds
-$generalMessages = $systemMessage->getGeneralMessages();
-$categories      = $systemMessage->getCategories();
-$productLinks    = $systemMessage->getProductLinks();
-$specs           = $systemMessage->getProductSpecs();
-$discontinued    = $systemMessage->getDiscontinuedProducts();
+$generalMessages = $systemMessage->convertGeneralMessages();
+$categories      = $systemMessage->convertCategories();
+$productLinks    = $systemMessage->convertProductLinks();
+$specs           = $systemMessage->convertProductSpecs();
+$discontinued    = $systemMessage->convertDiscontinuedProducts();
 
 if (!$input['messages'] || !is_array($input['messages'])) {
     http_response_code(400);
