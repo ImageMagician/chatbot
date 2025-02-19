@@ -1,0 +1,57 @@
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.flex {
+    display: flex;
+}
+
+.block {
+    display: block;
+}
+
+.flex-grow {
+    flex: 1;
+}
+
+.align-items-center {
+    align-items: center;
+}
+
+.modal {
+    position:fixed;
+    min-width:50%;
+    background:white;
+    border-radius:.75rem;
+    padding:1.5rem;
+    box-shadow:0 2px 4px rgba(0,0,0,.1);
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+.modal h3 {
+    margin-top:0;
+}
+
+.modal textarea {
+    display: block;
+    width: 100%;
+    min-height:300px;
+    margin-bottom:1rem;
+}
+
+.overlay {
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    background-color:rgba(0,0,0,.5);
+}
+
+.inline-block {
+    display:inline-block;
+}
