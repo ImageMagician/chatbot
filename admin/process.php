@@ -182,6 +182,23 @@ elseif ($_POST['form_type'] === 'deleteCategory') {
     die();
 }
 
+elseif ($_POST['form_type'] === 'editProduct') {
+    try {
+        $update = $System->updateProduct($_POST);
+        if ($update) {
+            $_SESSION['flash'] = "Product edited.";
+        }
+        else {
+            $_SESSION['flash'] = "Product failed to be edited.";
+        }
+    }
+    catch (Exception $e) {
+        $_SESSION['flash'] = 'Product update failure: ' . $e->getMessage();
+    }
+    header("location: /admin/index.php");
+    die();
+}
+
 else {
     die("nothing to do");
 }

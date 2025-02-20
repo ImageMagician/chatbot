@@ -75,6 +75,64 @@ class SystemMessage {
 
         return $categories;
     }
+    public function newCategoriesProductsSpecs() : array {
+        $sql = "
+             SELECT c.id AS category_id, c.category_name AS category_name, 
+                   p.id AS product_id, p.product_name AS product_name, p.product_link AS product_link,
+                   s.id as spec_id, s.spec_key, s.spec_value
+             FROM categories c
+             LEFT JOIN products p ON c.id = p.category
+             LEFT JOIN specifications s ON p.id = s.product
+             ORDER BY c.id, p.id, s.id
+        ";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute();
+        $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        $categories = [];
+
+        foreach($results as $row) {
+            $category_id = $row['category_id'];
+            $product_id = $row['product_id'];
+
+            // Add category if it doesn't exist
+            if (!isset($categories[$category_id])) {
+                $categories[$category_id] = [
+                    'id' => $category_id,
+                    'name' => $row['category_name'],
+                    'products' => [],
+                ];
+            }
+
+            // Add product if it doesn't exist
+            if ($product_id) {
+                if (!isset($categories[$category_id]['products'][$product_id])) {
+                    $categories[$category_id]['products'][$product_id] = [
+                        'id' => $product_id,
+                        'name' => $row['product_name'],
+                        'link' => $row['product_link'],
+                        'specifications' => [],
+                    ];
+                }
+            }
+
+            // Add specifications if they exist
+            if ($row['spec_id']) {
+                $categories[$category_id]['products'][$product_id]['specifications'][] = [
+                    'id' => $row['spec_id'],
+                    'key' => $row['spec_key'],
+                    'value' => $row['spec_value'],
+                ];
+            }
+        }
+
+        foreach ($categories as &$category) {
+            $category['products'] = array_values($category['products']);
+        }
+
+        return $categories;
+    }
 
     public function getGeneralMessages() : array {
         $stmt = $this->pdo->prepare("SELECT * FROM `general_messages`");
@@ -246,6 +304,22 @@ class SystemMessage {
         return $string;
     }
 
+    public function updateProduct($post) : bool {
+        var_dump($post);
+
+        try {
+            $stmt = $this->pdo->prepare("UPDATE products SET product_name = :product_name WHERE id = :id");
+            $stmt->bindValue(':id', $post['message_id'], PDO::PARAM_INT);
+            $stmt->bindValue(':product_name', $post['message']);
+            $stmt->execute();
+            return true;
+        }
+        catch (Exception $e) {
+            echo "Edit product query: " . $e->getMessage();
+            die();
+        }
+    }
+
     public function getDiscontinuedProducts() : array
     {
         $stmt = $this->pdo->query("SELECT * FROM `discontinued_products`");
@@ -265,6 +339,29 @@ class SystemMessage {
 
         return $string;
     }
+
+    public function getDocumentUploads() : array|bool {
+        try {
+            $stmt = $this->pdo->prepare("SELECT * FROM `pdf_files`");
+            $stmt->execute();
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        catch(PDOException $e) {
+            $_SESSION['error'] = 'Document uploads: ' . $e->getMessage();
+            return false;
+        }
+    }
+
+    public function convertDocumentUploads() : string {
+        $result = $this->getDocumentUploads();
+        $string = "## Document Uploads:\n";
+        foreach($result as $row) {
+            $string .= "### " . $row['pdf_name'] . "\n";
+            $string .= $row['pdf_content'] . "\n";
+        }
+        return $string;
+    }
+
     private function includes() : void {
         require_once(__DIR__ . '/dbconnect.php');
     }

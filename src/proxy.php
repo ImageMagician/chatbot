@@ -31,6 +31,7 @@ $generalMessages = $systemMessage->convertGeneralMessages();
 $categories      = $systemMessage->convertCategories();
 $productLinks    = $systemMessage->convertProductLinks();
 $specs           = $systemMessage->convertProductSpecs();
+$documents       = $systemMessage->convertDocumentUploads();
 $discontinued    = $systemMessage->convertDiscontinuedProducts();
 
 if (!$input['messages'] || !is_array($input['messages'])) {

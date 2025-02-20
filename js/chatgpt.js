@@ -7,9 +7,18 @@ const scrollButton = document.getElementById('scrollBtn');
 // Used in sendMessageToChatGPT
 let chatHistory = [];
 
-// Focus on input
-window.onload = () => {
+document.addEventListener('DOMContentLoaded', function() {
+    // Focus on input
     userInput.focus();
+});
+
+function chatShowHide() {
+    const intro = document.getElementById('intro');
+    if (intro !== null) {
+        intro.remove();
+    }
+    document.getElementById('header').classList.remove('hide');
+    document.getElementById('chat-container').classList.remove('hide');
 }
 
 // MutationObserver to detect dynamic changes in chatMessages.
@@ -67,10 +76,12 @@ function appendMessage(sender, message) {
 
     messageContainer.append(messageElement);
     chatMessages.appendChild(messageContainer);
+
     document.querySelector('.chat-container').scrollTop = chatMessages.scrollHeight;
 }
 
 async function runSearch () {
+    chatShowHide();
     const fillMessage = document.getElementById('researching');
     const message = userInput.value.trim();
 
@@ -243,7 +254,15 @@ function displayNode(node, parent, callback) {
 
         function addWord() {
             if (index < words.length) {
-                parent.appendChild(document.createTextNode(words[index] + ' '));
+                let spacer = '';
+
+                // Check if the word is a punctuation mark
+                // If it is not, add a space before the word
+                const wordCheck = (word) => /^[\w&\/(@\-+]+/.test(word);
+                if (wordCheck(words[index])) {
+                    spacer = ' ';
+                }
+                parent.appendChild(document.createTextNode(spacer + words[index]));
                 index++;
                 setTimeout(addWord, 50);
             } else if (callback) {
