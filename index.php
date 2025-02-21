@@ -30,6 +30,7 @@
     <div id="input_container">
         <div class="input-area">
             <button id="scrollBtn" class="hidden">&#11167;</button>
+            <label for="userInput" class="hide"></label>
             <input type="text" id="userInput" placeholder="Type your message...">
             <button id="sendButton"></button>
         </div>
