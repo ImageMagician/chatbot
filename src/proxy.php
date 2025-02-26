@@ -56,7 +56,7 @@ function processChatGPT($messages) {
     $payload = json_encode([
         "model" => "chatgpt-4o-latest",
         "temperature" => 0.5,
-        "max_tokens" => 1024,
+        "max_tokens" => 2048,
         "messages" => $messages
     ]);
 
