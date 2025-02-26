@@ -86,19 +86,18 @@ function processChatGPT($messages) {
 
 $messages = $input['messages'];
 
-// Append system message only if it's a new conversation
-if (count($messages) === 1 && $messages[0]['role'] === 'user') {
-    array_unshift($messages,
-        [
-            "role" => "system",
-            "content" =>
-                $generalMessages .
-                $productLinks .
-                $categories .
-                $specs .
-                $discontinued
-        ]
-    );
+$systemMessage = [
+    "role" => "system",
+    "content" => $generalMessages .
+        $productLinks .
+        $categories .
+        $specs .
+        $discontinued
+];
+
+// Check if system message is missing (e.g., if a conversation is continuing)
+if ($messages[0]['role'] !== 'system') {
+    array_unshift($messages, $systemMessage);
 }
 
 $response = processChatGPT($messages);
