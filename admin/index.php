@@ -111,7 +111,6 @@ $discontinued = $system_messages->getDiscontinuedProducts();
             </tbody>
         </table>
         <h2>Products &amp; Specs</h2>
-        <?php var_dump($products) ?>
         <?php foreach ($products as $key => $product): ?>
         <div class="flex align-items-center">
             <h3 id="productTitle_<?php echo $product['id'] ?>"><?php echo $key ?></h3>
@@ -123,13 +122,13 @@ $discontinued = $system_messages->getDiscontinuedProducts();
                     <?php if ($spec_key !== 'id') : ?>
                     <tr>
                         <td style="white-space: nowrap">
-                            <a href="edit.php">Edit</a>
+                            <button class="editSpec" id="editSpec_<?php echo $product['id'] ?>_<?php echo $spec_key ?>">Edit</button>
                             <a href="delete.php">Delete</a>
                         </td>
                         <td>
                             <?php echo $spec_key ?>
                         </td>
-                        <td>
+                        <td id="spec_<?php echo $product['id']?>_<?php echo $spec_key?>_message">
                             <?php echo $spec ?>
                         </td>
                     </tr>
@@ -156,7 +155,6 @@ $discontinued = $system_messages->getDiscontinuedProducts();
             </tbody>
         </table>
     </div>
-
     <script>
         const newButtons = document.querySelectorAll('.new-button');
 
@@ -200,6 +198,20 @@ $discontinued = $system_messages->getDiscontinuedProducts();
                createModal(split[0], split[1], title, message);
             });
         })
+
+        const editSpecs = document.querySelectorAll('.editSpec');
+
+        editSpecs.forEach(spec => {
+            spec.addEventListener('click', ()=> {
+                const split = spec.id.split('_');
+                const message_id = split[1] + '_' + split[2];
+                const message = document.getElementById('spec_' + split[1] + '_' + split[2] + '_message').innerText;
+                const title = 'Edit Product Specification';
+                createModal(split[0], message_id, title, message);
+            });
+        });
+
+        // MAIN MODAL CREATION
 
         function createModal(buttonId, messageId = null, title = '', message = '') {
             const modal = document.createElement("div");

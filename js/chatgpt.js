@@ -149,6 +149,11 @@ async function markdownToHTML(markdown) {
         .replace(/^## (.+)$/gm, "<h2>$1</h2>")
         .replace(/^# (.+)$/gm, "<h1>$1</h1>");
 
+    // Convert tables
+    markdown = markdown
+        .replace(/\|(.+?)\|/g, "<td>$1</td>")
+        .replace(/^<td>(.+)<\/td>$/g, "<tr><td>$1</td></tr>");
+
     // Convert bold and italic
     markdown = markdown
         .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") //bold
