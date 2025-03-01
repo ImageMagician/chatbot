@@ -8,12 +8,16 @@ if (!isset($_SESSION["admin_id"]) && empty($_COOKIE['lefaqadmin'])) {
     header("location: login.php");
     die();
 }
-require_once (__DIR__ . '/../src/Csrf.php');
-$csrf = new Csrf();
-$token = $csrf->generateToken();
-$_SESSION['csrf'] = $token;
 
+require_once (__DIR__ . '/../src/Csrf.php');
 require_once (__DIR__ . '/../src/Users.php');
+
+$csrf = new Csrf();
+try {
+    $_SESSION['csrf'] = $csrf->generateToken();
+} catch (\Random\RandomException $e) {
+    die($e->getMessage());
+}
 
 $User = new Users();
 $user_check = $User->verifyAdminLogin($_SESSION['admin_id'], $_COOKIE['lefaqadmin']);
@@ -23,11 +27,11 @@ if (!$user_check) {
 
 require_once (__DIR__ . '/../src/SystemMessages.php');
 
-$system_messages = new SystemMessage();
+$system_messages  = new SystemMessage();
 $general_messages = $system_messages->getGeneralMessages();
-$categories = $system_messages->getCategories();
-$products = $system_messages->getProductsSpecs();
-$discontinued = $system_messages->getDiscontinuedProducts();
+$categories       = $system_messages->getCategories();
+$products         = $system_messages->getProductsSpecs();
+$discontinued     = $system_messages->getDiscontinuedProducts();
 ?>
 
 <!doctype html>

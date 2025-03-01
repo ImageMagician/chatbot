@@ -8,9 +8,16 @@ if (!$_GET['token'] && !$_GET['email']) {
 }
 
 require_once __DIR__ . '/../src/Users.php';
+require_once __DIR__ . '/../src/Csrf.php';
 $User = new Users();
+$Csrf = new Csrf();
 
 $user = $User->userEmailVerification($_GET['email'], $_GET['token']);
+try {
+    $_SESSION['csrf'] = $Csrf->generateToken();
+} catch (\Random\RandomException $e) {
+    die($e->getMessage());
+}
 
 ?>
 <!doctype html>
@@ -33,7 +40,17 @@ No user found. Please review your email verification link and try again.
         <?php echo $_SESSION['flash']; ?>
     </p>
 <?php endif; ?>
+
+    <?php if (isset($_SESSION['error'])) : ?>
+    <p>
+        <?php echo $_SESSION['error']; ?>
+    </p>
+<?php endif; ?>
 <form action="process.php" method="post">
+    <p>
+        <label for="email">Email</label>
+        <input type="text" id="email" name="email" value="<?php echo $user['email'] ?>" readonly tabindex="2">
+    </p>
     <p>
         <label for="first_name">First Name</label>
         <input type="text" id="first_name" name="first_name" value="<?php echo $user['first_name'] ?>" tabindex="0">
@@ -43,19 +60,16 @@ No user found. Please review your email verification link and try again.
         <input type="text" id="last_name" name="last_name" value="<?php echo $user['last_name'] ?>" tabindex="1">
     </p>
     <p>
-        <label for="email">Email</label>
-        <input type="text" id="email" name="email" value="<?php echo $user['email'] ?>" readonly tabindex="2">
-    </p>
-    <p>
         <label for="password">Password</label>
-        <input type="text" id="password" name="password" tabindex="3">
+        <input type="password" id="password" name="password" tabindex="3">
     </p>
     <p>
         <label for="confirm_password">Confirm Password</label>
-        <input type="text" id="confirm_password" name="confirm_password" tabindex="4">
+        <input type="password" id="confirm_password" name="confirm_password" tabindex="4">
     </p>
     <p>
         <input type="hidden" name="form_type" value="password_creation">
+        <input type="hidden" name="csrf" value="<?php echo $_SESSION['csrf']; ?>">
         <button type="submit" name="submit" tabindex="5">Set Password</button>
     </p>
 </form>
@@ -63,3 +77,4 @@ No user found. Please review your email verification link and try again.
 </body>
 </html>
 <?php unset($_SESSION['flash']); ?>
+<?php unset($_SESSION['error']); ?>

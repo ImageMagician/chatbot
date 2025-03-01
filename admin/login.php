@@ -1,5 +1,8 @@
 <?php
     session_start();
+    require_once($_SERVER['DOCUMENT_ROOT'].'/src/Csrf.php');
+    $csrf = new Csrf();
+    $_SESSION['csrf'] = $csrf->generateToken();
 ?>
 <!doctype html>
 <html lang="en">
@@ -27,6 +30,7 @@
     </p>
     <p>
         <input type="hidden" name="form_type" value="admin_login">
+        <input type="hidden" name="csrf" value="<?php echo $_SESSION['csrf'] ?>">
         <button type="submit" name="submit">Log In</button>
     </p>
 </form>

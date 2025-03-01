@@ -157,30 +157,33 @@ class Users
         }
     }
 
-    public function updateUser($user) : bool {
+    public function updateUser($user, $id) : bool {
         try {
-            $stmt = $this->pdo->prepare("UPDATE `users` SET `first_name` = :first_name, `last_name` = :last_name, `password` = :password WHERE `email` = :email");
+            $stmt = $this->pdo->prepare("UPDATE `users` SET `first_name` = :first_name, `last_name` = :last_name, `password` = :password WHERE `email` = :email AND `id` = :id");
             $stmt->bindParam(':first_name', $user['first_name']);
             $stmt->bindParam(':last_name', $user['last_name']);
             $stmt->bindParam(':password', $user['password']);
             $stmt->bindParam(':email', $user['email']);
+            $stmt->bindParam(':id', $id);
             $stmt->execute();
         }
         catch(PDOException $e) {
-            $_SESSION['flash'] = "Update user failed: " . $e->getMessage();
+            $_SESSION['error'] = "Update user failed: " . $e->getMessage();
             return false;
         }
+        return true;
+    }
 
+    public function deleteEmailVerification($id) {
         try {
-            $stmt = $this->pdo->prepare("DELETE FROM `user_email_verification` where token = :token");
-            $stmt->bindParam(':token', $user['token']);
+            $stmt = $this->pdo->prepare("DELETE FROM `user_email_verification` where user_id = :id");
+            $stmt->bindParam(':id', $id);
             $stmt->execute();
         }
         catch(PDOException $e) {
-            $_SESSION['flash'] = "Delete user failed: " . $e->getMessage();
+            $_SESSION['error'] = "Delete user failed: " . $e->getMessage();
             return false;
         }
-
         return true;
     }
 

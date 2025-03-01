@@ -59,21 +59,64 @@ elseif ($_POST['form_type'] === "new_user") {
 }
 
 elseif ($_POST['form_type'] === "password_creation") {
+    $err = false;
     if ($_POST['password'] !== $_POST['confirm_password']) {
         $_SESSION['flash'] = "Passwords do not match.";
-        header("location: /admin/index.php");
+        header("location: " . $_SERVER['HTTP_REFERER']);
         die();
     }
     $_POST['password'] = password_hash($_POST['password'], PASSWORD_DEFAULT);
+
+    $user = array();
+
+    // Check for existing user
     try {
-        $User->updateUser($_POST);
-        $_SESSION['flash'] = "Your password has been changed.";
+        $user = $User->getSingleUser($_POST['email']);
+    }
+    catch (Exception $e) {
+        $_SESSION['error'] = 'Get single user: ' . $e->getMessage();
+        $err = true;
+    }
+
+    if (!$user) {
+        $_SESSION['flash'] = 'User not found.';
+        $err = true;
+    }
+
+    $update = false;
+
+    // if User is found, update them with $_POST
+    try {
+        $update = $User->updateUser($_POST, $user['id']);
     }
     catch (Exception $e) {
         $_SESSION['flash'] = $e->getMessage();
+        $err = true;
     }
 
-    header("location: /admin/login.php");
+    if (!$update) {
+        $err = true;
+    }
+
+    $deleteVerification = false;
+    try {
+        $deleteVerification = $User->deleteEmailVerification($user['id']);
+    }
+    catch (Exception $e) {
+        $_SESSION['flash'] = $e->getMessage();
+        $err = true;
+    }
+
+    if (!$deleteVerification) {
+        $err = true;
+    }
+
+    if ($err) {
+        header("location: " . $_SERVER['HTTP_REFERER']);
+    }
+    else {
+        header("location: /admin/login.php");
+    }
     die();
 }
 
