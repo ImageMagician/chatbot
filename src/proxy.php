@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 if ($_SERVER['HTTP_ORIGIN'] !== 'http://chat.uno') {
     http_response_code(403);
-    echo json_encode(['error' => 'Unauthorized request']);
+    echo json_encode(['error' => 'Request from unauthorized URL']);
     exit;
 }
 
@@ -88,11 +88,13 @@ $messages = $input['messages'];
 
 $systemMessage = [
     "role" => "system",
-    "content" => $generalMessages .
+    "content" => implode("\n\n", array_map('strval', [
+        $generalMessages .
         $productLinks .
         $categories .
         $specs .
         $discontinued
+    ]))
 ];
 
 // Check if system message is missing (e.g., if a conversation is continuing)
