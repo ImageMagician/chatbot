@@ -35,6 +35,6 @@
             <button id="sendButton"></button>
         </div>
     </div>
-    <script src="js/chatgpt.js?v=20250202"></script>
+    <script src="/js/chatgpt.js?v=20250202"></script>
 </body>
 </html>

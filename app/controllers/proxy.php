@@ -1,5 +1,5 @@
 <?php
-require 'SystemMessages.php'; // DB of system messages including category, product, and specifications information
+require __DIR__ . '/../../src/SystemMessages.php'; // DB of system messages including category, product, and specifications information
 
 header("Access-Control-Allow-Origin: *"); // Allow requests (adjust in production)
 header("Access-Control-Allow-Methods: POST");
@@ -31,7 +31,7 @@ $generalMessages = $systemMessage->convertGeneralMessages();
 $categories      = $systemMessage->convertCategories();
 $productLinks    = $systemMessage->convertProductLinks();
 $specs           = $systemMessage->convertProductSpecs();
-$documents       = $systemMessage->convertDocumentUploads();
+//$documents       = $systemMessage->convertDocumentUploads();
 $discontinued    = $systemMessage->convertDiscontinuedProducts();
 
 if (!$input['messages'] || !is_array($input['messages'])) {

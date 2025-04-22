@@ -108,7 +108,7 @@ async function sendMessageToChatGPT(message) {
     chatHistory.push({ role: "user", content: message }); // Save user message
 
     try {
-        const response = await fetch('./src/proxy.php', {
+        const response = await fetch('./api.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ messages: chatHistory })
