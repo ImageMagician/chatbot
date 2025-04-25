@@ -2,8 +2,9 @@
 
 require (__DIR__ . '/../vendor/autoload.php');
 
-use PHPMailer\PHPMailer\PHPMailer;
+use App\Core\DBConnect;
 use PHPMailer\PHPMailer\Exception;
+use PHPMailer\PHPMailer\PHPMailer;
 use Random\RandomException;
 
 class Users
@@ -14,12 +15,6 @@ class Users
         $this->includes();
         $this->conn = new DBConnect();
         $this->pdo = $this->conn->pdo();
-    }
-
-    public function getUsers() : ?array {
-        $stmt = $this->pdo->prepare("SELECT * FROM `users`");
-        $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function getSingleUser(string $email) : array|bool {
@@ -97,49 +92,6 @@ class Users
 
         $this->sendEmailVerification($user);
         return true;
-    }
-
-    /**
-     * @throws Exception
-     */
-    public function sendEmailVerification($user) :bool {
-        $stmt = $this->pdo->prepare("SELECT * FROM `api_key` WHERE `name` != :name");
-        $stmt->execute(['name' => 'openai']);
-        $mailInfo = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-        $http_query = http_build_query(['token'=>$user['token'], 'email'=>$user['email']]);
-
-        $smtp = [];
-        foreach ($mailInfo as $mail) {
-            $smtp[$mail['name']] = filter_var($mail['api_key']);
-        }
-
-        try {
-            $mail = new PHPMailer(true);
-
-            $mail->isSMTP();
-            $mail->Host = $smtp['SmtpHost'];
-            $mail->SMTPAuth = true;
-            $mail->Username = $smtp['SmtpUsername'];
-            $mail->Password = $smtp['SmtpPassword'];
-            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-            $mail->Port = 587;
-
-            $mail->setFrom('no-reply@lionenergy.com', 'Lion Energy');
-            $mail->addAddress($user['email']);
-            $mail->isHTML();
-            $mail->Subject = 'Verify your email address';
-            $mail->Body = "<p>An admin account has been created for you at <strong><a href='https://faq.lionenergy.com/admin'>faq.lionenergy.com</a></strong>. To verify your email address and create a password, click on the link below.</p>".
-                "<p><a href='https://faq.lionenergy.com/admin/verify.php?$http_query'>https://faq.lionenergy.com/admin/verify.php?$http_query</a></p>" .
-                "<p>If you have any questions or problems, please email: <a href='mailto:mark.larson@lionenergy.com'>mark.larson@lionenergy.com</a>.</p>"
-            ;
-            $mail->send();
-            return true;
-        }
-        catch(PDOException $e) {
-            echo $e->getMessage();
-            return false;
-        }
     }
 
     public function userEmailVerification($email, $token) : array|string {

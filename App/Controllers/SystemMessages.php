@@ -1,18 +1,13 @@
 <?php
+namespace App\Controllers;
 
-class SystemMessage {
-    private DBConnect $conn;
-    private PDO|string $pdo;
+use Exception;
+use PDO;
 
-    function __construct() {
-        $this->includes();
-
-        $this->conn = new DBConnect();
-        $this->pdo = $this->conn->pdo();
-    }
+class SystemMessages extends Controller {
 
     public function defineApiKey() : string {
-        $stmt = $this->pdo->prepare("SELECT * FROM `api_key` where `name` = :name");
+        $stmt = $this->pdo()->prepare("SELECT * FROM `api_key` where `name` = :name");
         $stmt->bindValue(':name', 'openai');
         $stmt->execute();
 
@@ -20,6 +15,7 @@ class SystemMessage {
     }
 
     private function pullCategoriesProductsSpecs() : array {
+
         $sql = "
              SELECT c.id AS category_id, c.category_name AS category_name, 
                    p.id AS product_id, p.product_name AS product_name, p.product_link AS product_link,
@@ -30,7 +26,7 @@ class SystemMessage {
              ORDER BY c.id, p.id, s.id
         ";
 
-        $stmt = $this->pdo->prepare($sql);
+        $stmt = $this->pdo()->prepare($sql);
         $stmt->execute();
         $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -86,7 +82,7 @@ class SystemMessage {
              ORDER BY c.id, p.id, s.id
         ";
 
-        $stmt = $this->pdo->prepare($sql);
+        $stmt = $this->pdo()->prepare($sql);
         $stmt->execute();
         $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -135,7 +131,7 @@ class SystemMessage {
     }
 
     public function getGeneralMessages() : array {
-        $stmt = $this->pdo->prepare("SELECT * FROM `general_messages`");
+        $stmt = $this->pdo()->prepare("SELECT * FROM `general_messages`");
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -154,11 +150,11 @@ class SystemMessage {
 
     public function newGeneralMessage(array $post) : bool {
         try {
-            $stmt = $this->pdo->prepare("insert into general_messages (message) values (:message)");
+            $stmt = $this->pdo()->prepare("insert into general_messages (message) values (:message)");
             $stmt->bindValue(':message', $post['message']);
             $stmt->execute();
         }
-        catch(PDOException $e) {
+        catch(Exception $e) {
             $_SESSION['error'] = 'New general message: ' . $e->getMessage();
             return false;
         }
@@ -167,12 +163,12 @@ class SystemMessage {
     }
     public function editGeneralMessage(array $post) : bool {
         try {
-            $stmt = $this->pdo->prepare("UPDATE general_messages SET `message` = :message WHERE `id` = :id");
+            $stmt = $this->pdo()->prepare("UPDATE general_messages SET `message` = :message WHERE `id` = :id");
             $stmt->bindValue(':message', $post['message']);
             $stmt->bindValue(':id', $post['message_id']);
             $stmt->execute();
         }
-        catch(PDOException $e) {
+        catch(Exception $e) {
             $_SESSION['error'] = 'Edit general message: ' . $e->getMessage();
             return false;
         }
@@ -182,11 +178,11 @@ class SystemMessage {
 
     public function deleteGeneralMessage(int $id) : bool {
         try {
-            $stmt = $this->pdo->prepare("DELETE FROM `general_messages` WHERE `id` = :id");
+            $stmt = $this->pdo()->prepare("DELETE FROM `general_messages` WHERE `id` = :id");
             $stmt->bindValue(':id', $id);
             $stmt->execute();
         }
-        catch(PDOException $e) {
+        catch(Exception $e) {
             $_SESSION['error'] = 'Delete general message: ' . $e->getMessage();
             return false;
         }
@@ -194,7 +190,7 @@ class SystemMessage {
     }
 
     public function getCategories() : array {
-        $stmt = $this->pdo->prepare("SELECT * FROM categories");
+        $stmt = $this->pdo()->prepare("SELECT * FROM categories");
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -219,12 +215,12 @@ class SystemMessage {
 
     public function addCategory(array $post) : bool {
         try {
-            $stmt = $this->pdo->prepare("INSERT INTO categories (category_name) values (:category_name)");
+            $stmt = $this->pdo()->prepare("INSERT INTO categories (category_name) values (:category_name)");
             $stmt->bindValue(':category_name', $post['message']);
             $stmt->execute();
             return true;
         }
-        catch(PDOException $e) {
+        catch(Exception $e) {
             $_SESSION['error'] = 'Add category: ' . $e->getMessage();
             return false;
         }
@@ -232,13 +228,13 @@ class SystemMessage {
 
     public function editCategory(array $post) : bool {
         try {
-            $stmt = $this->pdo->prepare("UPDATE categories SET category_name = :category_name WHERE id = :id");
+            $stmt = $this->pdo()->prepare("UPDATE categories SET category_name = :category_name WHERE id = :id");
             $stmt->bindValue(':category_name', $post['message']);
             $stmt->bindValue(':id', $post['message_id']);
             $stmt->execute();
             return true;
         }
-        catch(PDOException $e) {
+        catch(Exception $e) {
             $_SESSION['error'] = 'Edit Category: ' . $e->getMessage();
             return false;
         }
@@ -246,7 +242,7 @@ class SystemMessage {
 
     public function deleteCategory(int $id) : bool {
         try {
-            $stmt = $this->pdo->prepare("DELETE FROM categories WHERE `id` = :id");
+            $stmt = $this->pdo()->prepare("DELETE FROM categories WHERE `id` = :id");
             $stmt->bindValue(':id', $id);
             $stmt->execute();
             $_SESSION['flash'] = "Category successfully deleted.";
@@ -260,7 +256,7 @@ class SystemMessage {
 
     public function getProducts() : array {
         $sql = "SELECT * FROM  `products`";
-        $stmt = $this->pdo->query($sql);
+        $stmt = $this->pdo()->query($sql);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -308,7 +304,7 @@ class SystemMessage {
         var_dump($post);
 
         try {
-            $stmt = $this->pdo->prepare("UPDATE products SET product_name = :product_name WHERE id = :id");
+            $stmt = $this->pdo()->prepare("UPDATE products SET product_name = :product_name WHERE id = :id");
             $stmt->bindValue(':id', $post['message_id'], PDO::PARAM_INT);
             $stmt->bindValue(':product_name', $post['message']);
             $stmt->execute();
@@ -322,7 +318,7 @@ class SystemMessage {
 
     public function getDiscontinuedProducts() : array
     {
-        $stmt = $this->pdo->query("SELECT * FROM `discontinued_products`");
+        $stmt = $this->pdo()->query("SELECT * FROM `discontinued_products`");
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -342,11 +338,11 @@ class SystemMessage {
 
     public function getDocumentUploads() : array|bool {
         try {
-            $stmt = $this->pdo->prepare("SELECT * FROM `pdf_files`");
+            $stmt = $this->pdo()->prepare("SELECT * FROM `pdf_files`");
             $stmt->execute();
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
-        catch(PDOException $e) {
+        catch(Exception $e) {
             $_SESSION['error'] = 'Document uploads: ' . $e->getMessage();
             return false;
         }

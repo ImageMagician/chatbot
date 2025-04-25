@@ -3,7 +3,7 @@
         session_start();
     }
 
-    require_once( __DIR__ . '/../src/Users.php');
+    require_once(__DIR__ . '/../src/Users.php');
     $User = new Users();
     $users = $User->getUsers();
 ?>

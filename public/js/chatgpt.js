@@ -108,7 +108,7 @@ async function sendMessageToChatGPT(message) {
     chatHistory.push({ role: "user", content: message }); // Save user message
 
     try {
-        const response = await fetch('./api.php', {
+        const response = await fetch('/api/proxy', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ messages: chatHistory })
@@ -128,10 +128,9 @@ async function sendMessageToChatGPT(message) {
         } else {
             throw new Error("Unexpected response format from API");
         }
-
     }
     catch(error) {
-        console.error('sendMessageToChatGPT: ', error);
+        console.error('sendMessageToChatGPT: ', error.stack);
         return { error: "Failed to fetch data" };
     }
 }

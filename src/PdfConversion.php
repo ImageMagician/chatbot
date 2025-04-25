@@ -1,5 +1,7 @@
 <?php
 
+use App\Core\DBConnect;
+
 class PdfConversion
 {
     private DBConnect $conn;

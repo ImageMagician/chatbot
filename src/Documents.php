@@ -1,5 +1,7 @@
 <?php
 
+use App\Core\DBConnect;
+
 require_once "dbconnect.php";
 
 class Documents extends DBConnect

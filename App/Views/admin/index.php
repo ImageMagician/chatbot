@@ -1,57 +1,3 @@
-<?php
-if (session_status() == PHP_SESSION_NONE) {
-    session_start();
-}
-
-
-if (!isset($_SESSION["admin_id"]) && empty($_COOKIE['lefaqadmin'])) {
-    header("location: login.php");
-    die();
-}
-
-require_once (__DIR__ . '/../src/Csrf.php');
-require_once (__DIR__ . '/../src/Users.php');
-
-$csrf = new Csrf();
-try {
-    $_SESSION['csrf'] = $csrf->generateToken();
-} catch (\Random\RandomException $e) {
-    die($e->getMessage());
-}
-
-$User = new Users();
-$user_check = $User->verifyAdminLogin($_SESSION['admin_id'], $_COOKIE['lefaqadmin']);
-if (!$user_check) {
-    header("location: login.php");
-}
-
-require_once (__DIR__ . '/../src/SystemMessages.php');
-
-$system_messages  = new SystemMessage();
-$general_messages = $system_messages->getGeneralMessages();
-$categories       = $system_messages->getCategories();
-$products         = $system_messages->getProductsSpecs();
-$discontinued     = $system_messages->getDiscontinuedProducts();
-?>
-
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="stylesheet" href="/public/css/admin.css">
-    <title>Lion Energy ChatGPT Admin</title>
-</head>
-<body>
-    <div class="container">
-        <h1>ChatGPT Admin Portal</h1>
-        <?php if (isset($_SESSION["flash"])) : ?>
-        <p>
-            <?php echo $_SESSION["flash"]; ?>
-        </p>
-        <?php endif; ?>
         <div class="flex align-items-center">
             <h2 class="flex-grow">System Messages</h2>
             <button class="new-button" id="new_systemMessage">New System Message</button>
@@ -158,8 +104,3 @@ $discontinued     = $system_messages->getDiscontinuedProducts();
                 <?php endforeach ?>
             </tbody>
         </table>
-    </div>
-
-</body>
-</html>
-<?php unset($_SESSION["flash"]); ?>

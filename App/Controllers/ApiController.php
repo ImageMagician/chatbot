@@ -1,0 +1,106 @@
+<?php
+
+namespace App\Controllers;
+
+class ApiController
+{
+
+    public function proxy(): void
+    {
+        header("Access-Control-Allow-Origin: *"); // Allow requests (adjust in production)
+        header("Access-Control-Allow-Methods: POST");
+        header("Access-Control-Allow-Headers: Content-Type");
+        header('Content-Type: application/json');
+
+        // Check if the request is a POST request
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405); // Method Not Allowed
+            echo json_encode(['error' => 'Only POST requests are accepted from this file.']);
+            exit;
+        }
+
+        if ($_SERVER['HTTP_ORIGIN'] !== 'http://' . $_SERVER['SERVER_NAME']) {
+            http_response_code(403);
+            echo json_encode(['error' => 'Request from unauthorized URL']);
+            exit;
+        }
+
+// Read the request body (optional validation)
+        $input = json_decode(file_get_contents('php://input'), true);
+
+// Load system messages
+        $systemMessage = new SystemMessages();
+        $api_key = $systemMessage->defineApiKey();
+
+// System message builds
+        $generalMessages = $systemMessage->convertGeneralMessages();
+        $categories      = $systemMessage->convertCategories();
+        $productLinks    = $systemMessage->convertProductLinks();
+        $specs           = $systemMessage->convertProductSpecs();
+        // $documents       = $systemMessage->convertDocumentUploads();
+        $discontinued    = $systemMessage->convertDiscontinuedProducts();
+
+        $messages = $input['messages'];
+
+        $systemMessage = [
+            "role" => "system",
+            "content" => implode("\n\n", array_map('strval', [
+                $generalMessages .
+                $productLinks .
+                $categories .
+                $specs .
+                $discontinued
+            ]))
+        ];
+
+        // Check if system message is missing (e.g., if a conversation is continuing)
+        if ($messages[0]['role'] !== 'system') {
+            array_unshift($messages, $systemMessage);
+        }
+
+        // Call the external API
+        $apiUrl = 'https://api.openai.com/v1/chat/completions';
+
+        // Add the API key to the request headers (or query params as required by the API)
+        $headers = [
+            "Authorization: Bearer $api_key",
+            "Content-Type: application/json"
+        ];
+
+        $payload = json_encode([
+            "model" => "chatgpt-4o-latest",
+            "temperature" => 0.5,
+            "max_tokens" => 2048,
+            "messages" => $messages
+        ]);
+
+        // Use cURL to send the request
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, $apiUrl);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $payload);
+
+        // Execute the request
+        $response = curl_exec($ch);
+
+        // Handle errors
+        if ($response === false) {
+            http_response_code(500);
+            echo json_encode(['error' => 'cURL failed to fetch data']);
+            exit;
+        }
+
+        // Close the cURL session
+        curl_close($ch);
+
+        if (!$response) {
+            http_response_code(500);
+            echo json_encode(['error' => 'cURL failed to fetch data']);
+            return;
+        }
+
+        echo $response;
+    }
+}

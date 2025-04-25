@@ -20,10 +20,10 @@ if (empty($_SESSION['csrf']) || empty($_POST['csrf']) || ($_SESSION['csrf'] !== 
     die();
 }
 
-require_once ( $_SERVER['DOCUMENT_ROOT'] . '/src/Users.php');
+require_once($_SERVER['DOCUMENT_ROOT'] . '/src/Users.php');
 $User = new Users();
 
-require_once ( $_SERVER['DOCUMENT_ROOT'] . '/src/SystemMessages.php');
+require_once($_SERVER['DOCUMENT_ROOT'] . '/src/SystemMessages.php');
 $System = new SystemMessage();
 
 if ($_POST['form_type'] === "admin_login") {
