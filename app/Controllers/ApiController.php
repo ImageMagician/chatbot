@@ -29,7 +29,7 @@ class ApiController
         $input = json_decode(file_get_contents('php://input'), true);
 
 // Load system messages
-        $systemMessage = new SystemMessages();
+        $systemMessage = new MessagesController();
         $api_key = $systemMessage->defineApiKey();
 
 // System message builds

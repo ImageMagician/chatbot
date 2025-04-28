@@ -2,9 +2,7 @@ const newButtons = document.querySelectorAll('.new-button');
 
 newButtons.forEach(button => {
     button.addEventListener('click', function() {
-        const split = this.id.split('_');
-        const title = 'New ' + split[1].charAt(0).toUpperCase() + split[1].slice(1);
-        createModal(this.id, null, title);
+        createModal(this.id);
     });
 });
 
@@ -14,8 +12,8 @@ editSystemButtons.forEach(item => {
     item.addEventListener('click', ()=> {
         const split = item.id.split('_');
         const message = document.getElementById('systemMessage_' + split[1]).innerText;
-        const title = "Edit Message";
-        createModal(split[0], split[1], title, message);
+        const message_id = split[1];
+        createModal(split[0], message, message_id);
     });
 });
 
@@ -26,7 +24,7 @@ editCategories.forEach(item => {
         const split = item.id.split('_');
         const message = document.getElementById('category_' + split[1]).innerText;
         const title = 'Edit Category';
-        createModal(split[0], split[1], title, message);
+        createModal(split[0], message, split[1]);
     });
 });
 
@@ -36,8 +34,7 @@ editProducts.forEach(item => {
     item.addEventListener('click', ()=> {
         const split = item.id.split("_");
         const message = document.getElementById('productTitle_' + split[1]).innerText;
-        const title = 'Edit Product Title';
-        createModal(split[0], split[1], title, message);
+        createModal(split[0], message);
     });
 });
 
@@ -54,28 +51,49 @@ editSpecs.forEach(spec => {
 });
 
 // MAIN MODAL CREATION
-function createModal(buttonId, messageId = null, title = '', message = '') {
+function createModal(buttonId, message = undefined, message_id = undefined) {
+    console.log(message_id);
     const modal = document.createElement("div");
     modal.classList.add('modal');
 
-    const modalHeader = document.createElement('h3');
-    if (title === '') {
-        modalHeader.innerHTML = 'Add System Message';
-    }
-    else {
-        modalHeader.innerHTML = title;
-    }
-
     const modalForm = document.createElement('form');
-    modalForm.setAttribute('id','systemMessageForm');
-    modalForm.setAttribute('method','POST');
-    modalForm.setAttribute('action','/admin/process.php');
+    const modalHeader = document.createElement('h3');
+    let formAction;
+    let title;
+    let inputField;
+    let messageId;
+    message = message ?? '';
+    message_id = message_id ?? '';
 
+    switch (buttonId) {
+        case 'newSystemMessage' :
+            formAction = '/admin/system_message/new';
+            title = "Add System Message";
+            break;
+        case 'editSystemMessage' :
+            formAction = '/admin/system_message/edit';
+            title = "Edit System Message";
+            break;
+        case 'newCategory' :
+            formAction = '/admin/category/new';
+            title = "Add Category";
+            break;
+        case 'editCategory' :
+            formAction = '/admin/category/edit';
+            title = "Edit Category";
+            break;
+        case 'deleteCategory' :
+            formAction = '/admin/category/delete';
+            title = "Delete Category";
+            break;
+    }
+
+    modalForm.setAttribute('method','POST');
+    modalForm.setAttribute('action', formAction);
+    modalHeader.innerText = title;
 
     // Create input field. textarea for messages, input for everything else
-    let inputField;
-
-    if (buttonId === 'editSystemMessage') {
+    if (buttonId === 'editSystemMessage' || buttonId === 'newSystemMessage') {
         inputField = document.createElement("textarea");
         inputField.classList.add('modal-textarea','block');
         inputField.innerHTML = message;
@@ -88,15 +106,12 @@ function createModal(buttonId, messageId = null, title = '', message = '') {
     }
     inputField.setAttribute('name','message');
 
-    const formType = document.createElement("input");
-    formType.setAttribute('type','hidden');
-    formType.setAttribute('name', 'form_type');
-    formType.setAttribute('value', buttonId);
-
-    const inputMessageId = document.createElement("input");
-    inputMessageId.setAttribute('type','hidden');
-    inputMessageId.setAttribute('name', 'message_id');
-    inputMessageId.setAttribute('value', messageId);
+    if (message_id !== undefined) {
+        messageId = document.createElement('input');
+        messageId.setAttribute('type', 'hidden');
+        messageId.setAttribute('name', 'message_id');
+        messageId.setAttribute('value', message_id);
+    }
 
     const csrf = document.createElement("input");
     csrf.setAttribute('type','hidden');
@@ -112,11 +127,11 @@ function createModal(buttonId, messageId = null, title = '', message = '') {
     overlay.classList.add('overlay');
 
     modalForm.appendChild(inputField);
-    modalForm.appendChild(formType);
-    modalForm.appendChild(inputMessageId);
+    if (message_id) {
+        modalForm.appendChild(messageId);
+    }
     modalForm.appendChild(csrf);
     modalForm.appendChild(submitButton);
-
     modal.appendChild(modalHeader);
     modal.appendChild(modalForm);
 

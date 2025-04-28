@@ -8,7 +8,7 @@ use PHPMailer\PHPMailer\Exception;
 use PHPMailer\PHPMailer\PHPMailer;
 use App\Core\Flash;
 use JetBrains\PhpStorm\NoReturn;
-use App\Controllers\SystemMessages;
+use App\Controllers\MessagesController;
 
 class AdminController extends Controller
 {
@@ -16,10 +16,10 @@ class AdminController extends Controller
     public function index() : void {
         $users = $this->getAllUsers();
 
-        $system_messages = new SystemMessages();
+        $system_messages = new MessagesController();
         $general_messages = $system_messages->getGeneralMessages();
         $categories = $system_messages->getCategories();
-        $products = $system_messages->getProductsSpecs();
+        $products = $system_messages->getProducts();
         $discontinued = $system_messages->getDiscontinuedProducts();
         $this->renderAdminView('index', [
             'title' => "Admin Portal",

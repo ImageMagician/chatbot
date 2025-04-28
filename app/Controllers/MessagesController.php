@@ -1,10 +1,11 @@
 <?php
 namespace App\Controllers;
 
+use App\Core\Flash;
 use Exception;
 use PDO;
 
-class SystemMessages extends Controller {
+class MessagesController extends Controller {
 
     public function defineApiKey() : string {
         $stmt = $this->pdo()->prepare("SELECT * FROM `api_key` where `name` = :name");
@@ -148,45 +149,51 @@ class SystemMessages extends Controller {
         return $string;
     }
 
-    public function newGeneralMessage(array $post) : bool {
+    public function newSystemMessage() : void {
         try {
             $stmt = $this->pdo()->prepare("insert into general_messages (message) values (:message)");
-            $stmt->bindValue(':message', $post['message']);
+            $stmt->bindValue(':message', $_POST['message']);
             $stmt->execute();
+            Flash::set('success', 'New general message has been saved.');
         }
         catch(Exception $e) {
-            $_SESSION['error'] = 'New general message: ' . $e->getMessage();
-            return false;
+            Flash::set('error', 'New general message: ' . $e->getMessage());
         }
 
-        return true;
+        header('location: /admin');
     }
-    public function editGeneralMessage(array $post) : bool {
+    public function editSystemMessage() : void {
+
         try {
             $stmt = $this->pdo()->prepare("UPDATE general_messages SET `message` = :message WHERE `id` = :id");
-            $stmt->bindValue(':message', $post['message']);
-            $stmt->bindValue(':id', $post['message_id']);
+            $stmt->bindValue(':message', $_POST['message']);
+            $stmt->bindValue(':id', $_POST['message_id']);
             $stmt->execute();
+            Flash::set('success','Message updated');
         }
         catch(Exception $e) {
-            $_SESSION['error'] = 'Edit general message: ' . $e->getMessage();
-            return false;
+            Flash::set('error', 'Error edting message: ' . $e->getMessage());
         }
 
-        return true;
+        header('location: /admin');
     }
 
-    public function deleteGeneralMessage(int $id) : bool {
-        try {
-            $stmt = $this->pdo()->prepare("DELETE FROM `general_messages` WHERE `id` = :id");
-            $stmt->bindValue(':id', $id);
-            $stmt->execute();
+    public function deleteSystemMessage() : void {
+        if ( empty($_POST['id']) || ( empty( $_POST['csrf'] ) && $_POST['csrf'] !== $_SESSION['csrf'] ) ) {
+            Flash::set('error', 'Missing information to delete message.');
         }
-        catch(Exception $e) {
-            $_SESSION['error'] = 'Delete general message: ' . $e->getMessage();
-            return false;
+        else {
+            try {
+                $stmt = $this->pdo()->prepare("DELETE FROM `general_messages` WHERE `id` = :id");
+                $stmt->bindValue(':id', $_POST['id']);
+                $stmt->execute();
+                Flash::set('success','Message deleted');
+            }
+            catch(Exception $e) {
+                Flash::set('error', 'There was an error deleting the system message: ' . $e->getMessage());
+            }
         }
-        return true;
+        header('location: /admin');
     }
 
     public function getCategories() : array {
@@ -213,45 +220,55 @@ class SystemMessages extends Controller {
         return $string;
     }
 
-    public function addCategory(array $post) : bool {
+    public function newCategory() : void {
         try {
             $stmt = $this->pdo()->prepare("INSERT INTO categories (category_name) values (:category_name)");
-            $stmt->bindValue(':category_name', $post['message']);
+            $stmt->bindValue(':category_name', $_POST['message']);
             $stmt->execute();
-            return true;
+            Flash::set('success', 'New category has been added.');
         }
         catch(Exception $e) {
-            $_SESSION['error'] = 'Add category: ' . $e->getMessage();
-            return false;
+            Flash::set('error', 'There was an error when trying to add a new category: ' . $e->getMessage());
         }
+        header('location: /admin');
     }
 
-    public function editCategory(array $post) : bool {
+    public function editCategory() : void {
         try {
             $stmt = $this->pdo()->prepare("UPDATE categories SET category_name = :category_name WHERE id = :id");
-            $stmt->bindValue(':category_name', $post['message']);
-            $stmt->bindValue(':id', $post['message_id']);
+            $stmt->bindValue(':category_name', $_POST['message']);
+            $stmt->bindValue(':id', $_POST['message_id']);
             $stmt->execute();
-            return true;
+            Flash::set('success', 'Category updated');
         }
         catch(Exception $e) {
-            $_SESSION['error'] = 'Edit Category: ' . $e->getMessage();
-            return false;
+            Flash::set('error', 'Edit Category: ' . $e->getMessage());
         }
+        header('location: /admin');
     }
 
-    public function deleteCategory(int $id) : bool {
-        try {
-            $stmt = $this->pdo()->prepare("DELETE FROM categories WHERE `id` = :id");
-            $stmt->bindValue(':id', $id);
-            $stmt->execute();
-            $_SESSION['flash'] = "Category successfully deleted.";
-            return true;
+    public function deleteCategory() : void {
+        $stmt = $this->pdo()->prepare("SELECT count(*) as count FROM products WHERE `category` = :id");
+        $stmt->bindValue(':id', $_POST['category_id']);
+        $stmt->execute();
+        $count = $stmt->fetch(PDO::FETCH_ASSOC)['count'];
+
+        if ($count > 0) {
+            Flash::set('error', 'You cannot delete a category that has products associated with it.');
         }
-        catch (Exception $e) {
-            $_SESSION['flash'] = "Delete category: " . $e->getMessage();
-            return false;
+        else {
+            try {
+                $stmt = $this->pdo()->prepare("DELETE FROM categories WHERE `id` = :id");
+                $stmt->bindValue(':id', $_POST['category_id']);
+                $stmt->execute();
+                Flash::set('success', "Category successfully deleted.");
+            }
+            catch (Exception $e) {
+                Flash::set('error', "Delete category: " . $e->getMessage());
+            }
         }
+
+        header('location: /admin');
     }
 
     public function getProducts() : array {
@@ -270,20 +287,6 @@ class SystemMessages extends Controller {
         }
         $string .= "\n";
         return $string;
-    }
-
-    public function getProductsSpecs() : array {
-        $categories = $this->pullCategoriesProductsSpecs();
-        $products = [];
-        foreach($categories as $category) {
-            foreach($category['products'] as $product) {
-                $products[$product['name']]['id'] = $product['id'];
-                foreach($product['specifications'] as $spec) {
-                    $products[$product['name']][$spec['key']] = $spec['value'];
-                }
-            }
-        }
-        return $products;
     }
 
     public function convertProductSpecs() : string {

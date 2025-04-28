@@ -1,6 +1,6 @@
         <div class="flex align-items-center">
             <h2 class="flex-grow">System Messages</h2>
-            <button class="new-button" id="new_systemMessage">New System Message</button>
+            <button class="new-button" id="newSystemMessage">New System Message</button>
         </div>
         <table>
             <thead>
@@ -14,9 +14,8 @@
                 <tr>
                     <td style="white-space: nowrap">
                         <button id="editSystemMessage_<?php echo $message['id'] ?>" class="editSystemMessage">Edit</button>
-                        <form action="process.php" method="post" class="inline-block">
-                            <input type="hidden" name="form_type" value="deleteSystemMessage">
-                            <input type="hidden" name="message_id" value="<?php echo $message['id'] ?>">
+                        <form action="/admin/system_message/delete" method="post" class="inline-block">
+                            <input type="hidden" name="id" value="<?php echo $message['id'] ?>">
                             <input type="hidden" name="csrf" value="<?php echo $_SESSION['csrf']; ?>">
                             <button type="submit" name="submit">Delete</button>
                         </form>
@@ -32,7 +31,7 @@
         </table>
         <div class="flex align-items-center">
             <h2 class="flex-grow">Categories</h2>
-            <button class="new-button" id="new_category">New Category</button>
+            <button class="new-button" id="newCategory">New Category</button>
         </div>
         <table>
             <thead>
@@ -46,8 +45,7 @@
                 <tr>
                     <td style="white-space: nowrap">
                         <button class="editCategory" id="editCategory_<?php echo $category['id'] ?>">Edit</button>
-                        <form action="process.php" method="post" class="inline-block">
-                            <input type="hidden" name="form_type" value="deleteCategory">
+                        <form action="/admin/category/delete" method="post" class="inline-block">
                             <input type="hidden" name="category_id" value="<?php echo $category['id'] ?>">
                             <input type="hidden" name="csrf" value="<?php echo $_SESSION['csrf']; ?>">
                             <button type="submit" name="submit">Delete</button>
@@ -60,33 +58,22 @@
                 <?php endforeach; ?>
             </tbody>
         </table>
-        <h2>Products &amp; Specs</h2>
-        <?php foreach ($products as $key => $product): ?>
-        <div class="flex align-items-center">
-            <h3 id="productTitle_<?php echo $product['id'] ?>"><?php echo $key ?></h3>
-            <button class="editProduct" id="editProduct_<?php echo $product['id'] ?>">Edit Product</button>
-        </div>
+        <h2>Products</h2>
         <table>
             <tbody>
-                <?php foreach ($product as $spec_key => $spec): ?>
-                    <?php if ($spec_key !== 'id') : ?>
+                <?php foreach ($products as $product): ?>
                     <tr>
                         <td style="white-space: nowrap">
-                            <button class="editSpec" id="editSpec_<?php echo $product['id'] ?>_<?php echo $spec_key ?>">Edit</button>
+                            <button class="editProduct" id="editProduct_<?php echo $product['id']; ?>">Edit</button>
                             <a href="delete.php">Delete</a>
                         </td>
                         <td>
-                            <?php echo $spec_key ?>
-                        </td>
-                        <td id="spec_<?php echo $product['id']?>_<?php echo $spec_key?>_message">
-                            <?php echo $spec ?>
+                            <?php echo $product['product_name'] ?>
                         </td>
                     </tr>
-                    <?php endif; ?>
                 <?php endforeach ?>
             </tbody>
         </table>
-        <?php endforeach; ?>
 
         <h2>Discontinued Products</h2>
         <table>
