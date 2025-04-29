@@ -58,17 +58,34 @@
                 <?php endforeach; ?>
             </tbody>
         </table>
-        <h2>Products</h2>
+        <div class="flex align-items-center">
+            <h2 class="flex-grow">Products</h2>
+            <button class="new-button" id="newProduct">New Product</button>
+        </div>
         <table>
             <tbody>
                 <?php foreach ($products as $product): ?>
                     <tr>
                         <td style="white-space: nowrap">
                             <button class="editProduct" id="editProduct_<?php echo $product['id']; ?>">Edit</button>
-                            <a href="delete.php">Delete</a>
+                            <form action="/admin/product/delete" method="post" class="inline-block">
+                                <input type="hidden" name="product_id" value="<?php echo $product['id'] ?>">
+                                <input type="hidden" name="csrf" value="<?php echo $_SESSION['csrf']; ?>">
+                                <button type="submit" name="submit">Delete</button>
+                            </form>
                         </td>
-                        <td>
+                        <td id="productTitle_<?php echo $product['id'] ?>">
                             <?php echo $product['product_name'] ?>
+                        </td>
+                        <?php foreach ($categories as $category): ?>
+                            <?php if ($category['id'] == $product['category']): ?>
+                                <td id="productCat_<?php echo $product['id'] ?>">
+                                    <span id="productCatId_<?php echo $product['category'] ?>"><?php echo $category['category_name'] ?></span>
+                                </td>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
+                        <td id="productLink_<?php echo $product['id'] ?>">
+                            <?php echo $product['product_link']; ?>
                         </td>
                     </tr>
                 <?php endforeach ?>
@@ -91,3 +108,16 @@
                 <?php endforeach ?>
             </tbody>
         </table>
+        <script>
+            const product_list = {
+                <?php foreach ($products as $product): ?>
+                "<?php echo $product['id'] ?>": "<?php echo $product['product_name'] ?>",
+                <?php endforeach ?>
+            };
+
+            const category_list = {
+                <?php foreach($categories as $category): ?>
+                "<?php echo $category['id'] ?>": "<?php echo $category['category_name'] ?>",
+                <?php endforeach; ?>
+            }
+        </script>

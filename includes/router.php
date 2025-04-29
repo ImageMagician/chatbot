@@ -33,6 +33,9 @@ $postRoutes = [
     'admin/category/new' => [MessagesController::class, 'newCategory', [AuthMiddleware::class]],
     'admin/category/edit' => [MessagesController::class, 'editCategory', [AuthMiddleware::class]],
     'admin/category/delete' => [MessagesController::class, 'deleteCategory', [AuthMiddleware::class]],
+    'admin/product/new' => [MessagesController::class, 'addProduct', [AuthMiddleware::class]],
+    'admin/product/edit' => [MessagesController::class, 'editProduct', [AuthMiddleware::class]],
+    'admin/product/delete' => [MessagesController::class, 'deleteProduct', [AuthMiddleware::class]],
 ];
 
 $routes = ($method === "POST") ? $postRoutes : $getRoutes;

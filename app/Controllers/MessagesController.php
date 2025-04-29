@@ -303,20 +303,57 @@ class MessagesController extends Controller {
         return $string;
     }
 
-    public function updateProduct($post) : bool {
-        var_dump($post);
-
+    public function addProduct() : void {
         try {
-            $stmt = $this->pdo()->prepare("UPDATE products SET product_name = :product_name WHERE id = :id");
-            $stmt->bindValue(':id', $post['message_id'], PDO::PARAM_INT);
-            $stmt->bindValue(':product_name', $post['message']);
+            $stmt = $this->pdo()->prepare("INSERT INTO products (product_name, category, product_link) values (:product_name, :category, :link)");
+            $stmt->bindValue(':product_name', $_POST['product_name']);
+            $stmt->bindValue('category', $_POST['category']);
+            $stmt->bindValue('link', $_POST['product_link']);
             $stmt->execute();
-            return true;
+            Flash::set('success', 'New product has been added.');
+        }
+        catch(Exception $e) {
+            Flash::set('error', 'There was an error adding the product: ' . $e->getMessage());
+        }
+        header('location: /admin');
+    }
+
+    public function editProduct() : void {
+        try {
+            $stmt = $this->pdo()->prepare("UPDATE products SET product_name = :product_name, category = :category, product_link = :link WHERE id = :id");
+            $stmt->bindValue(':product_name', $_POST['product_name']);
+            $stmt->bindValue(':category', $_POST['category']);
+            $stmt->bindValue(':link', $_POST['product_link']);
+            $stmt->bindValue('id', $_POST['message_id']);
+            $stmt->execute();
+            Flash::set('success', 'Product updated');
         }
         catch (Exception $e) {
-            echo "Edit product query: " . $e->getMessage();
-            die();
+            Flash::set('error','Edit product query: ' . $e->getMessage());
         }
+        header('location: /admin');
+    }
+
+    public function deleteProduct() : void {
+        $stmt = $this->pdo()->prepare("SELECT count(*) as count FROM specifications WHERE `product` = :id");
+        $stmt->bindValue(':id', $_POST['product_id']);
+        $stmt->execute();
+        $count = $stmt->fetch(PDO::FETCH_ASSOC)['count'];
+
+        if ($count > 0) {
+            Flash::set('error', 'You cannot delete a product that has specifications associated with it.');
+        }
+        else {
+            try {
+                $stmt = $this->pdo()->prepare("DELETE FROM products WHERE id = :id");
+                $stmt->bindValue(':id', $_POST['product_id']);
+                $stmt->execute();
+                Flash::set('success', "Product successfully deleted.");
+            } catch (Exception $e) {
+                Flash::set('error', "Delete product: " . $e->getMessage());
+            }
+        }
+        header('location: /admin');
     }
 
     public function getDiscontinuedProducts() : array

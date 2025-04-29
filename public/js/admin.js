@@ -34,7 +34,7 @@ editProducts.forEach(item => {
     item.addEventListener('click', ()=> {
         const split = item.id.split("_");
         const message = document.getElementById('productTitle_' + split[1]).innerText;
-        createModal(split[0], message);
+        createModal(split[0], message, split[1]);
     });
 });
 
@@ -52,7 +52,6 @@ editSpecs.forEach(spec => {
 
 // MAIN MODAL CREATION
 function createModal(buttonId, message = undefined, message_id = undefined) {
-    console.log(message_id);
     const modal = document.createElement("div");
     modal.classList.add('modal');
 
@@ -62,6 +61,8 @@ function createModal(buttonId, message = undefined, message_id = undefined) {
     let title;
     let inputField;
     let messageId;
+    let select = document.createElement('select');
+    let link = document.createElement('input');
     message = message ?? '';
     message_id = message_id ?? '';
 
@@ -86,6 +87,19 @@ function createModal(buttonId, message = undefined, message_id = undefined) {
             formAction = '/admin/category/delete';
             title = "Delete Category";
             break;
+        case 'newProduct' :
+            formAction = '/admin/product/new';
+            title = 'Add Product';
+            break;
+        case 'editProduct' :
+            formAction = '/admin/product/edit';
+            title = 'Edit Product';
+            break;
+        case 'deleteProduct' :
+            formAction = '/admin/product/delete';
+            title = "Delete Product";
+            break;
+
     }
 
     modalForm.setAttribute('method','POST');
@@ -104,7 +118,45 @@ function createModal(buttonId, message = undefined, message_id = undefined) {
         inputField.classList.add('w-100','block');
         inputField.setAttribute('value', message);
     }
-    inputField.setAttribute('name','message');
+
+    if (buttonId === 'newProduct' || buttonId === 'editProduct' ) {
+        let link_value = '';
+
+        inputField.setAttribute('name','product_name');
+
+        // Loop through the already built object "category_list from the index.php page
+        select.setAttribute('name','category');
+        const firstOption = document.createElement('option');
+        firstOption.key = '';
+        firstOption.innerText = 'Please select...';
+        select.appendChild(firstOption);
+        Object.entries(category_list).forEach(([key, name]) => {
+            let catExploded;
+            const catSelected = document.getElementById('productCat_' + message_id);
+            if (catSelected) {
+                const tempExplode = catSelected.querySelector('span').id.split('_');
+                catExploded = tempExplode[1] ?? 0;
+            }
+            const option = document.createElement('option');
+            option.value = key;
+            option.innerText = name;
+            if (key === catExploded) {
+               option.setAttribute('selected', 'selected');
+            }
+            select.appendChild(option);
+        });
+
+        // Create the product URL link field
+        if (message_id) {
+            link_value = document.getElementById('productLink_' + message_id).innerText;
+        }
+        link.setAttribute('name', 'product_link');
+        link.setAttribute('value', link_value);
+    }
+    else {
+        inputField.setAttribute('name','message');
+    }
+
 
     if (message_id !== undefined) {
         messageId = document.createElement('input');
@@ -130,6 +182,12 @@ function createModal(buttonId, message = undefined, message_id = undefined) {
     if (message_id) {
         modalForm.appendChild(messageId);
     }
+    if (select) {
+        modalForm.appendChild(select);
+    }
+    if (link.getAttribute('name') === 'product_link') {
+        modalForm.appendChild(link);
+    }
     modalForm.appendChild(csrf);
     modalForm.appendChild(submitButton);
     modal.appendChild(modalHeader);
@@ -139,7 +197,7 @@ function createModal(buttonId, message = undefined, message_id = undefined) {
     document.body.appendChild(modal);
 
     overlay.addEventListener('click', ()=> {
-    modal.remove();
-    overlay.remove();
-});
+        modal.remove();
+        overlay.remove();
+    });
 }
