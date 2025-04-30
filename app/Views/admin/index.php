@@ -67,7 +67,7 @@
                 <?php foreach ($products as $product): ?>
                     <tr>
                         <td style="white-space: nowrap">
-                            <button class="editProduct" id="editProduct_<?php echo $product['id']; ?>">Edit</button>
+                            <a href="/admin/product/<?php echo $product['id']?>" class="editProduct" id="editProduct_<?php echo $product['id']; ?>">Edit</a>
                             <form action="/admin/product/delete" method="post" class="inline-block">
                                 <input type="hidden" name="product_id" value="<?php echo $product['id'] ?>">
                                 <input type="hidden" name="csrf" value="<?php echo $_SESSION['csrf']; ?>">

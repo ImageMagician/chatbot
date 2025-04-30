@@ -28,15 +28,15 @@ editCategories.forEach(item => {
     });
 });
 
-const editProducts = document.querySelectorAll('.editProduct');
+// const editProducts = document.querySelectorAll('.editProduct');
 
-editProducts.forEach(item => {
-    item.addEventListener('click', ()=> {
-        const split = item.id.split("_");
-        const message = document.getElementById('productTitle_' + split[1]).innerText;
-        createModal(split[0], message, split[1]);
-    });
-});
+// editProducts.forEach(item => {
+//     item.addEventListener('click', ()=> {
+//         const split = item.id.split("_");
+//         const message = document.getElementById('productTitle_' + split[1]).innerText;
+//         createModal(split[0], message, split[1]);
+//     });
+// });
 
 const editSpecs = document.querySelectorAll('.editSpec');
 

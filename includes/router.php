@@ -6,6 +6,7 @@ use App\Middleware\AuthMiddleware;
 use App\Middleware\GuestOnlyMiddleware;
 use App\Controllers\ApiController;
 use App\Controllers\MessagesController;
+use App\Controllers\ProductsController;
 
 // .htaccess to convert param-based uri to slash based uri
 $request = trim( $_GET['url'] ?? '', '/');
@@ -19,6 +20,7 @@ $getRoutes = [
     'admin/verify' => [AdminController::class, 'verify', [GuestOnlyMiddleware::class]],
     'admin/forgot' => [AdminController::class, 'forgot', [GuestOnlyMiddleware::class]],
     'admin/reset' => [AdminController::class, 'resetPasswordForm', [GuestOnlyMiddleware::class]],
+    'admin/product/{id}' => [ProductsController::class, 'show', [AuthMiddleware::class]],
 ];
 
 $postRoutes = [
@@ -40,20 +42,31 @@ $postRoutes = [
 
 $routes = ($method === "POST") ? $postRoutes : $getRoutes;
 
-if (array_key_exists($request, $routes)) {
-    [$controllerClass, $method, $middlewares] = array_pad($routes[$request], 3, []);
+$matched = false;
 
-    // Run middleware checks
-    foreach($middlewares as $middlewareClass) {
-        $middleware = new $middlewareClass();
-        if (!$middleware->handle()) {
-            return; // Stop if middleware fails
+foreach($routes as $route => $handler) {
+    $pattern = preg_replace('/\{(a-zA-z0-9_]+)}/', '([a-zA-Z0-9_-]+)', $route);
+    $pattern = "@^" . $pattern . "$@";
+
+    if (preg_match($pattern, $request, $matches)) {
+        array_shift($matches);
+        [$controllerClass, $method, $middlewares] = array_pad($handler, 3, []);
+
+        // Run middleware checks
+        foreach($middlewares as $middlewareClass) {
+            $middleware = new $middlewareClass();
+            if (!$middleware->handle()) {
+                return; // Stop if middleware fails
+            }
         }
-    }
 
-    $controller = new $controllerClass();
-    $controller->$method();
-} else {
+        $controller = new $controllerClass();
+        $controller->$method(...$matches);
+        $matched = true;
+        break;
+    }
+}
+if (!$matched) {
     http_response_code(404);
     echo "404 Not Found";
 }
