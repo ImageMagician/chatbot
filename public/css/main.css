@@ -101,14 +101,26 @@ button:hover {
     color:white;
 }
 
-button#sendButton {
-    padding: .5rem .75rem;
-    border-radius: 110px;
+button#sendButton
+{
+    padding: 0 .75rem;
+    border-radius: 1000px;
 }
 
 button#sendButton:before {
     content: '\27A4';
     font-size: 1.5rem;
+}
+
+button#backButton {
+    padding: 0.501rem 0.609rem;
+    border-radius:1000px;
+}
+
+button#backButton:before {
+    content: '\2BAA';
+    font-size: 2rem;
+    line-height:1;
 }
 
 .text-end {

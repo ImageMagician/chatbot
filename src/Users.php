@@ -126,7 +126,7 @@ class Users
         return true;
     }
 
-    public function deleteEmailVerification($id) {
+    public function deleteEmailVerification($id) : bool {
         try {
             $stmt = $this->pdo->prepare("DELETE FROM `user_email_verification` where user_id = :id");
             $stmt->bindParam(':id', $id);

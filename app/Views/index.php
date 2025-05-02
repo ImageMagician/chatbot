@@ -21,9 +21,29 @@
 <div id="input_container">
     <div class="input-area">
         <button id="scrollBtn" class="hidden">&#11167;</button>
+        <span id="backBtnContainer"></span>
         <label for="userInput" class="hide"></label>
         <input type="text" id="userInput" placeholder="Type your message...">
         <button id="sendButton"></button>
     </div>
 </div>
 <script src="/js/chatgpt.js?v=20250425"></script>
+<script>
+    function returnToPreviousTab() {
+        if (window.opener) {
+            window.opener.focus();
+            window.close();
+        }
+        else {
+            alert('cannot return');
+        }
+    }
+
+    if (window.opener) {
+        const backBtn = document.createElement('button');
+        backBtn.setAttribute('onclick', 'returnToPreviousTab()');
+        backBtn.setAttribute('title', 'Return to previous tab');
+        backBtn.setAttribute('id', 'backButton');
+        document.getElementById('backBtnContainer').appendChild(backBtn);
+    }
+</script>
