@@ -212,7 +212,7 @@ async function markdownToHTML(markdown) {
             while (listStack.length > 0) {
                 html += `</${listStack.pop()}>`;
             }
-            if (trimmedLine) { // Only add paragraph if the line isn't empty
+            if (trimmedLine) { // Only add a paragraph if the line isn't empty
                 html += `<p>${trimmedLine}</p>`;
             }
         }
