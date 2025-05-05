@@ -8,7 +8,7 @@ use App\Controllers\ApiController;
 use App\Controllers\MessagesController;
 use App\Controllers\ProductsController;
 
-// .htaccess to convert param-based uri to slash based uri
+// .htaccess to convert param-based uri to slash-based uri
 $request = trim( $_GET['url'] ?? '', '/');
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
@@ -44,8 +44,8 @@ $routes = ($method === "POST") ? $postRoutes : $getRoutes;
 
 $matched = false;
 
-foreach($routes as $route => $handler) {
-    $pattern = preg_replace('/\{(a-zA-z0-9_]+)}/', '([a-zA-Z0-9_-]+)', $route);
+foreach ($routes as $route => $handler) {
+    $pattern = preg_replace('/\{([a-zA-z0-9_]+)\}/', '([a-zA-Z0-9_-]+)', $route);
     $pattern = "@^" . $pattern . "$@";
 
     if (preg_match($pattern, $request, $matches)) {
@@ -53,7 +53,7 @@ foreach($routes as $route => $handler) {
         [$controllerClass, $method, $middlewares] = array_pad($handler, 3, []);
 
         // Run middleware checks
-        foreach($middlewares as $middlewareClass) {
+        foreach ((array)$middlewares as $middlewareClass) {
             $middleware = new $middlewareClass();
             if (!$middleware->handle()) {
                 return; // Stop if middleware fails
@@ -66,7 +66,8 @@ foreach($routes as $route => $handler) {
         break;
     }
 }
+
 if (!$matched) {
     http_response_code(404);
-    echo "404 Not Found";
+    echo "Index: 404 Not Found";
 }
