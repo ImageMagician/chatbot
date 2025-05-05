@@ -2,11 +2,21 @@
 
 namespace App\Controllers;
 
+use App\Core\Database;
+use PDO;
+
 class ApiController
 {
 
     public function proxy(): void
     {
+        // Get the home URL to block outside queries
+        $pdo = Database::getConnection();
+        $stmt = $pdo->prepare("SELECT api_key FROM `api_key` WHERE name = :name");
+        $stmt->bindValue(':name', 'localhost');
+        $stmt->execute();
+        $url = $stmt->fetch(PDO::FETCH_ASSOC);
+
         header("Access-Control-Allow-Origin: *"); // Allow requests (adjust in production)
         header("Access-Control-Allow-Methods: POST");
         header("Access-Control-Allow-Headers: Content-Type");
@@ -19,7 +29,7 @@ class ApiController
             exit;
         }
 
-        if ($_SERVER['HTTP_ORIGIN'] !== 'http://' . $_SERVER['SERVER_NAME']) {
+        if ($_SERVER['HTTP_ORIGIN'] != $url['api_key']) {
             http_response_code(403);
             echo json_encode(['error' => 'Request from unauthorized URL']);
             exit;
