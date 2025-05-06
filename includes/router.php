@@ -10,6 +10,8 @@ use App\Controllers\ProductsController;
 
 // .htaccess to convert param-based uri to slash-based uri
 $request = trim( $_GET['url'] ?? '', '/');
+error_log("Request: " . $request);
+echo "routing request: " . $request;
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 // Set Routes
@@ -38,6 +40,7 @@ $postRoutes = [
     'admin/product/new' => [MessagesController::class, 'addProduct', [AuthMiddleware::class]],
     'admin/product/edit' => [MessagesController::class, 'editProduct', [AuthMiddleware::class]],
     'admin/product/delete' => [MessagesController::class, 'deleteProduct', [AuthMiddleware::class]],
+    'admin/spec/update/{id}' => [ProductsController::class, 'editProductSpec', [AuthMiddleware::class]],
 ];
 
 $routes = ($method === "POST") ? $postRoutes : $getRoutes;
