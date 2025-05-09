@@ -1,6 +1,6 @@
-<div class="d-flex justify-content-between">
+<div class="d-flex justify-content-between align-items-center">
     <h2 class="h3">Categories</h2>
-    <button id="addNew" class="btn btn-secondary">+</button>
+    <button id="addNew" class="btn btn-secondary btn-small">New Category</button>
 </div>
 <div id="formContainer" class="my-3 p-4 border rounded-3 d-none"></div>
 
@@ -12,7 +12,7 @@
     <thead>
         <tr>
             <th></th>
-            <th>Category</th>
+            <th class="w-15">Category</th>
             <th>Associated Products</th>
         </tr>
     </thead>
@@ -20,17 +20,17 @@
         <?php foreach ($categories as $category) : ?>
         <tr>
             <td>
-                <form method="post" action="/admin/categories/delete/<?php echo $category['id'] ?>">
-                    <button type="submit" name="submit" class="btn btn-secondary btn-small">&#10005;</button>
+                <form class="deleteButton" method="post" action="/admin/categories/delete/<?php echo $category['id'] ?>">
+                    <button type="submit" name="submit" class="btn btn-secondary btn-small btn-square">&#10005;</button>
                 </form>
             </td>
-            <td class="text-nowrap">
+            <td id="categories-category_name-<?php echo $category['id'] ?>" class="text-nowrap editable">
                 <?php echo $category['category_name'] ?>
             </td>
             <td>
                 <?php foreach ($products as $product) : ?>
                 <?php if ($product['category'] == $category['id']) : ?>
-                    <a href="/admin/products/<?php echo $product['id']; ?>" class="mx-2 btn-small btn-simple btn"
+                    <a href="/admin/products/<?php echo $product['id']; ?>" class="me-1 btn-small btn-simple btn"
                         ><?php
                             echo $product['product_name'];
                     ?></a>
@@ -99,3 +99,6 @@
         formContainer.classList.remove('d-none');
     })
 </script>
+
+<script src="/js/inlineEdit.js"></script>
+<script src="/js/deleteVerify.js"></script>

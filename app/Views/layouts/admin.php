@@ -17,7 +17,7 @@ use App\Core\Flash;
     <link rel="stylesheet" href="/css/admin.css">
 </head>
 <body>
-    <main>
+    <main class="px-3 pb-5">
         <div class="container">
             <div class="d-flex justify-content-between align-items-center py-3">
                 <h1 class="h3">ChatGPT Admin Portal</h1>

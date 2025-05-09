@@ -93,11 +93,52 @@
 }
 
 .btn-small {
-    padding: .375rem;
+    font-size: .875rem;
+    padding: .5em 1em;
     line-height: 1;
+}
+
+.btn-square {
+    padding: .375em !important;
 }
 
 .mx-height-300 {
     max-height: 300px;
     overflow-y: auto;
+}
+
+/* ------------
+ *  INLINE EDIT CLASSES
+ * ------------ */
+
+td.noEdit {
+    color: var(--bs-gray-600);
+}
+td.editable {
+    cursor:pointer;
+}
+
+td.editable:after {
+    content: '✎';
+    margin-left: .375rem;
+    font-size: .75em;
+    color: var(--bs-gray-600);
+    visibility: hidden;
+    display: inline-block;
+}
+
+td.editable:hover::after {
+    visibility: visible;
+}
+
+td.editing.editable:after {
+    display: none;
+}
+
+.bg-lion-orange {
+    background-color: #ffcf51;
+}
+
+.w-15 {
+    width: 15% !important;
 }

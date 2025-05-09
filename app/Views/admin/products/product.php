@@ -3,33 +3,66 @@
 <div class="container">
     <div class="row">
         <div class="col-12">
-            <h1><?php echo $product['product_name'] ?></h1>
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="h3"><?php echo $product['product_name'] ?></h1>
+                <button id="addNewSpec" class="btn btn-secondary btn-small">New Spec</button>
+            </div>
+            <div id="newSpecForm" class="my-3 border rounded-3 p-3 d-none">
+                <form action="/admin/spec/new" method="post">
+                    <div class="form-group mb-2">
+                        <label for="spec_key">Name</label>
+                        <input type="text" name="spec_key" id="spec_key" class="form-control">
+                    </div>
+                    <div class="form-group mb-2">
+                        <label for="spec_value">Value</label>
+                        <input type="text" name="spec_value" id="spec_value" class="form-control">
+                    </div>
+                    <input type="hidden" name="product_id" value="<?php echo $product['id'] ?>">
+                    <button type="submit" class="btn btn-primary">Add</button>
+                </form>
+            </div>
             <table class="table table-striped">
                 <thead>
                 <tr>
+                    <th></th>
                     <th class="w-25">Property</th>
                     <th class="w-75">Value</th>
                 </tr>
                 </thead>
                 <tbody>
                     <tr>
+                        <td></td>
                         <td class="noEdit">Category</td>
                         <?php foreach ($categories as $category) : ?>
                             <?php if ($category['id'] === $product['category']) : ?>
-                               <td id="productCat_<?php echo $product['id'] ?>" class="productField" data-original-value="<?php echo $category['category_name'] ?>">
+                               <td id="productCat_<?php echo $product['id'] ?>" class="productField editable" data-original-value="<?php echo $category['category_name'] ?>">
                                     <?php echo $category['category_name'] ?>
                                 </td>
                             <?php endif; ?>
                         <?php endforeach ?>
                     </tr>
                     <tr>
+                        <td></td>
                         <td class="noEdit">Product Link</td>
-                        <td id="productLink_<?php echo $product['id'] ?>" class="productField" data-original-value="<?php echo $product['product_link'] ?>"><?php echo $product['product_link'] ?></td>
+                        <td id="productLink_<?php echo $product['id'] ?>" class="productField editable" data-original-value="<?php echo $product['product_link'] ?>">
+                            <?php if ( !empty( $product['product_link'] ) ) {
+                                echo $product['product_link'];
+                            } else {
+                                echo '&nbsp;';
+                            }
+                            ?>
+                        </td>
                     </tr>
                 <?php foreach ($specs as $spec) : ?>
                     <tr>
-                        <td class="specField" data-original-value="<?php echo $spec['spec_key'] ?>" id="specKey_<?php echo $spec['id'] ?>"><?php echo $spec['spec_key'] ?></td>
-                        <td class="specField" data-original-value="<?php echo $spec['spec_value'] ?>" id="specValue_<?php echo $spec['id'] ?>"><?php echo $spec['spec_value'] ?></td>
+                        <td>
+                            <form class="deleteButton" action="/admin/spec/delete/<?php echo $spec['id'] ?>" method="post">
+                                <input type="hidden" name="product_id" value="<?php echo $product['id'] ?>">
+                                <button type="submit" class="btn btn-secondary btn-small btn-square">&#10005;</button>
+                            </form>
+                        </td>
+                        <td class="specField editable" data-original-value="<?php echo $spec['spec_key'] ?>" id="specKey_<?php echo $spec['id'] ?>"><?php echo $spec['spec_key'] ?></td>
+                        <td class="specField editable" data-original-value="<?php echo $spec['spec_value'] ?>" id="specValue_<?php echo $spec['id'] ?>"><?php echo $spec['spec_value'] ?></td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>
@@ -39,7 +72,7 @@
 </div>
 
 <script>
-    const tds = document.querySelectorAll('td:not(.noEdit)');
+    const tds = document.querySelectorAll('td.editable');
     tds.forEach(td => {
        td.addEventListener('click', setEditForm, true);
     });
@@ -260,28 +293,17 @@
 
     })
 
+    // Add a new spec form
+    const addNewSpec = document.getElementById('addNewSpec');
+    addNewSpec.addEventListener('click', () => {
+        const newSpecForm = document.getElementById('newSpecForm');
+        if (newSpecForm.classList.contains('d-none')) {
+            newSpecForm.classList.remove('d-none');
+        }
+        else {
+            newSpecForm.classList.add('d-none');
+        }
+    });
+
 </script>
-<style>
-    td.noEdit {
-        color: var(--bs-gray-600);
-    }
-    td:not(.noEdit) {
-        cursor:pointer;
-    }
-
-    td:not(.noEdit):hover::after {
-        content:'✎';
-        font-size: .75em;
-        color: var(--bs-gray-600);
-        margin-left: .375rem;
-    }
-
-    td.editing:not(.noEdit):hover::after {
-        content:none;
-        margin-left: 0;
-    }
-
-    .bg-lion-orange {
-        background-color: #ffcf51;
-    }
-</style>
+<script src="/js/deleteVerify.js"></script>

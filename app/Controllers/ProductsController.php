@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Controllers\CategoriesController;
 use App\Core\Database;
+use App\Core\Flash;
 use Exception;
 use PDO;
 
@@ -126,6 +127,26 @@ class ProductsController extends Controller
         ]);
     }
 
+    public function addProductSpec() : void {
+        $specKey = $_POST['spec_key'] ?? null;
+        $specValue = $_POST['spec_value'] ?? null;
+        $productId = $_POST['product_id'] ?? null;
+
+        if ( $specValue === null || $specKey === null || $productId === null ) {
+            Flash::set('error', 'Please make sure all fields are filled out.');
+            header('location: /admin/products/' . $productId);
+            exit;
+        }
+
+        $stmt = $this->pdo()->prepare("INSERT INTO `specifications` (`product`, `spec_key`, `spec_value`) VALUES (:product, :spec_key, :spec_value)");
+        $stmt->bindParam(':product', $productId);
+        $stmt->bindParam(':spec_key', $specKey);
+        $stmt->bindParam(':spec_value', $specValue);
+        $stmt->execute();
+        Flash::set('success', 'New specification has been added.');
+        header('location: /admin/products/' . $productId);
+    }
+
     /**
      * @throws Exception
      */
@@ -152,6 +173,15 @@ class ProductsController extends Controller
             return false;
         }
     }
+
+    public function deleteProductSpec($id) : void {
+        $stmt = $this->pdo()->prepare("DELETE FROM `specifications` WHERE `id` = :id");
+        $stmt->bindParam(':id', $id);
+        $stmt->execute();
+        Flash::set('success', 'Specification deleted.');
+        header('location: /admin/products/' . $_POST['product_id']);
+    }
+
     public static function getProducts() : array {
         $pdo = Database::getConnection();
         $stmt = $pdo->prepare("SELECT * FROM products");

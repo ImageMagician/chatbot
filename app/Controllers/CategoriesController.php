@@ -49,8 +49,22 @@ class CategoriesController extends Controller
         header("location: /admin/categories");
     }
 
-    public function update() : void {
-        $cat = $this->getSingleCategory($_POST['id']);
+    /**
+     * @throws Exception
+     */
+    public function update($id) : void {
+        $data = json_decode(file_get_contents('php://input'), true);
+        $column = $data['property'] ?? null;
+        $value = $data['value'] ?? null;
+
+        $validColumns = ['category_name'];
+        if (!in_array($column, $validColumns)) {
+            Flash::set('error', "Invalid column name.");
+            header('location: /admin/categories');
+            exit;
+        }
+
+        $cat = $this->getSingleCategory($id);
         if (!$cat) {
             Flash::set('error', 'Category does not exist.');
             header('location: /admin/categories');
@@ -58,16 +72,15 @@ class CategoriesController extends Controller
         }
 
         try {
-            $stmt = $this->pdo()->prepare("UPDATE categories SET category_name = :category_name WHERE id = :id");;
-            $stmt->bindValue(':category_name', $_POST['category_name']);
-            $stmt->bindValue(':id', $_POST['id']);
+            $stmt = $this->pdo()->prepare("UPDATE categories SET $column = :category_name WHERE id = :id");;
+            $stmt->bindValue(':category_name', $value);
+            $stmt->bindValue(':id', $id);
             $stmt->execute();
-            Flash::set('success', 'Category updated.');
+            echo json_encode(['success' => true]);
         }
         catch(Exception $e) {
-            Flash::set('error', 'There was an error when trying to update the category: ' . $e->getMessage());
+            echo json_encode(['success' => false, 'error' => $e->getMessage()]);
         }
-        header("location: /admin/categories");
     }
 
     public function delete($id) : void {
