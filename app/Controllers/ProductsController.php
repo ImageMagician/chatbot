@@ -137,7 +137,7 @@ class ProductsController extends Controller
             throw new Exception("invalid spec key");
         }
 
-        $stmt = $this->pdo()->prepare("SELECT count(*) as count FROM `specifications` WHERE `product` = :id");
+        $stmt = $this->pdo()->prepare("SELECT count(*) as count FROM `specifications` WHERE `id` = :id");
         $stmt->bindParam(':id', $id);
         $stmt->execute();
         $count = $stmt->fetch(PDO::FETCH_ASSOC)['count'];
@@ -152,11 +152,6 @@ class ProductsController extends Controller
             return false;
         }
     }
-
-    private function jsonEncode() {
-        return json_decode(file_get_contents('php://input'), true);
-    }
-
     public static function getProducts() : array {
         $pdo = Database::getConnection();
         $stmt = $pdo->prepare("SELECT * FROM products");
