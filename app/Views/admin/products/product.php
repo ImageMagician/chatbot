@@ -50,6 +50,9 @@
     function setEditForm(e) {
         const item = e.currentTarget;
 
+        // set the td with the class "editing" so the pencil doesn't show up
+        item.classList.add('editing');
+
         if (isSaving) return;
 
         if (currentlyEditing && currentlyEditing !== item) {
@@ -100,30 +103,30 @@
             dropdown.classList.add('position-absolute', 'dropdown-menu', 'dropdown-menu-end', 'border-0', 'shadow', 'w-100', 'd-block');
             <?php foreach ($categories as $category) : ?>
 
-            label = document.createElement('label');
-            label.classList.add('dropdown-item', 'position-relative');
-            label.id = "<?php echo $category['category_name'] ?>";
+                label = document.createElement('label');
+                label.classList.add('dropdown-item', 'position-relative');
+                label.id = "<?php echo $category['category_name'] ?>";
 
-            radio = document.createElement('input');
-            radio.classList.add('position-absolute', 'visually-hidden');
-            radio.type = 'radio';
-            radio.name = keyValue;
-            radio.id = keyValue;
-            radio.value = '<?php echo $category['id'] ?>';
-            <?php if ($category['id'] == $product['category']) : ?>
-            radio.checked = true;
-            <?php endif; ?>
-            radioP = document.createElement('span');
-            radioP.innerHTML = '<?php echo $category['category_name'] ?>';
-            radio.addEventListener('click', (e) => {
-                const radio = e.currentTarget;
-                finishEdit(item, id, keyValue, radio.value);
-            });
+                radio = document.createElement('input');
+                radio.classList.add('position-absolute', 'visually-hidden');
+                radio.type = 'radio';
+                radio.name = keyValue;
+                radio.id = keyValue;
+                radio.value = '<?php echo $category['id'] ?>';
+                <?php if ($category['id'] == $product['category']) : ?>
+                radio.checked = true;
+                <?php endif; ?>
+                radioP = document.createElement('span');
+                radioP.innerHTML = '<?php echo $category['category_name'] ?>';
+                radio.addEventListener('click', (e) => {
+                    const radio = e.currentTarget;
+                    finishEdit(item, id, keyValue, radio.value);
+                });
 
-            label.appendChild(radio);
-            label.appendChild(radioP);
+                label.appendChild(radio);
+                label.appendChild(radioP);
 
-            dropdown.appendChild(label);
+                dropdown.appendChild(label);
 
             <?php endforeach ?>
 
@@ -162,6 +165,17 @@
     }
 
     function finishEdit(item, id, keyValue, content) {
+        const idName = item.id.split('_')[0];
+        let catName = null;
+        if (idName === 'productCat') {
+            <?php foreach ($categories as $category) : ?>
+            <?php if ($category['id'] === $product['category']) : ?>
+            catName = "<?php echo $category['category_name'] ?>";
+            <?php endif; ?>
+            <?php endforeach ?>
+        }
+
+
         if (content === item.dataset.originalValue) {
             item.innerHTML = content;
             currentlyEditing = null;
@@ -171,7 +185,7 @@
         isSaving = true;
         item.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
 
-        const fetchUrl = (item.classList.contains('productField')) ? `/admin/product/update/${id}` : `/admin/spec/update/${id}`;
+        const fetchUrl = (item.classList.contains('productField')) ? `/admin/products/update/${id}` : `/admin/spec/update/${id}`;
 
         fetch(fetchUrl, {
            method: "POST",
@@ -186,7 +200,16 @@
             .then(res => res.json())
             .then(response => {
                 if (response.success) {
-                    item.innerHTML = content;
+                    if (idName === 'productCat') {
+                        <?php foreach ($categories as $category) : ?>
+                        if ( content === "<?php echo $category['id']; ?>") {
+                            item.innerHTML = "<?php echo $category['category_name']; ?>";
+                        }
+                        <?php endforeach ?>
+                    }
+                    else {
+                        item.innerHTML = content;
+                    }
                 }
                 else {
                     alert('Update failed: ' + (response.message || 'Unknown error'));
@@ -196,24 +219,66 @@
             .catch(err => {
                 console.error(err);
                 alert('Network error');
-                item.innerHTML = item.dataset.originalValue;
+                if (idName === 'productCat') {
+                    item.innerHTML = catName;
+                }
+                else {
+                    item.innerHTML = item.dataset.originalValue;
+                }
                 currentlyEditing = null;
             })
             .finally(() => {
                 isSaving = false;
                 currentlyEditing = null;
             });
+
+        item.classList.remove('editing');
     }
 
     function cancelEdit(td) {
-        td.innerHTML = td.dataset.originalValue;
+        const idSplit = td.id.split('_');
+        if (idSplit[0] === 'productCat') {
+            <?php foreach ($categories as $category) : ?>
+                if (td.dataset.originalValue === '<?php echo $category['category_name'] ?>') {
+                    td.innerHTML = '<?php echo $category['category_name'] ?>';
+                }
+            <?php endforeach ?>
+        }
+        else {
+            td.innerHTML = td.dataset.originalValue;
+        }
         currentlyEditing = null;
+        td.classList.remove('editing');
     }
+
+    document.addEventListener('click', (event) => {
+        const editingTds = document.querySelectorAll('td.editing');
+        editingTds.forEach(td => {
+            if (td.contains(event.target)) return;
+            cancelEdit(td);
+        });
+
+    })
 
 </script>
 <style>
+    td.noEdit {
+        color: var(--bs-gray-600);
+    }
     td:not(.noEdit) {
         cursor:pointer;
+    }
+
+    td:not(.noEdit):hover::after {
+        content:'✎';
+        font-size: .75em;
+        color: var(--bs-gray-600);
+        margin-left: .375rem;
+    }
+
+    td.editing:not(.noEdit):hover::after {
+        content:none;
+        margin-left: 0;
     }
 
     .bg-lion-orange {
