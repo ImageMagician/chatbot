@@ -9,6 +9,7 @@ use PHPMailer\PHPMailer\PHPMailer;
 use App\Core\Flash;
 use JetBrains\PhpStorm\NoReturn;
 use App\Controllers\MessagesController;
+use App\Controllers\CategoriesController;
 
 class AdminController extends Controller
 {
@@ -18,7 +19,7 @@ class AdminController extends Controller
 
         $system_messages = new MessagesController();
         $general_messages = $system_messages->getGeneralMessages();
-        $categories = $system_messages->getCategories();
+        $categories = CategoriesController::getCategories();
         $products = $system_messages->getProducts();
         $discontinued = $system_messages->getDiscontinuedProducts();
         $this->renderAdminView('index', [

@@ -1,0 +1,101 @@
+<div class="d-flex justify-content-between">
+    <h2 class="h3">Categories</h2>
+    <button id="addNew" class="btn btn-secondary">+</button>
+</div>
+<div id="formContainer" class="my-3 p-4 border rounded-3 d-none"></div>
+
+<?php if (empty($categories)) : ?>
+    <p>No categories were found.</p>
+<?php else : ?>
+
+    <table class="table table-striped">
+    <thead>
+        <tr>
+            <th></th>
+            <th>Category</th>
+            <th>Associated Products</th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($categories as $category) : ?>
+        <tr>
+            <td>
+                <form method="post" action="/admin/categories/delete/<?php echo $category['id'] ?>">
+                    <button type="submit" name="submit" class="btn btn-secondary btn-small">&#10005;</button>
+                </form>
+            </td>
+            <td class="text-nowrap">
+                <?php echo $category['category_name'] ?>
+            </td>
+            <td>
+                <?php foreach ($products as $product) : ?>
+                <?php if ($product['category'] == $category['id']) : ?>
+                    <a href="/admin/products/<?php echo $product['id']; ?>" class="mx-2 btn-small btn-simple btn"
+                        ><?php
+                            echo $product['product_name'];
+                    ?></a>
+                <?php endif; ?>
+                <?php endforeach; ?>
+            </td>
+        </tr>
+        <?php endforeach ?>
+    </tbody>
+</table>
+<?php endif; ?>
+
+<?php if (!empty($productsNoCategories)) : ?>
+    <h3>Products without a category</h3>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Product</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($productsNoCategories as $product) : ?>
+            <tr>
+                <td>
+                    <a href="/admin/products/<?php echo $product['id']; ?>" class="mx-2 btn-small btn-simple btn"
+                        ><?php
+                            echo $product['product_name'];
+                    ?></a>
+                </td>
+            </tr>
+            <?php endforeach ?>
+        </tbody>
+    </table>
+<?php endif; ?>
+
+<script>
+    const addNew = document.getElementById('addNew');
+    addNew.addEventListener('click', () => {
+        const addNewForm = document.createElement('form');
+        addNewForm.method = 'post';
+        addNewForm.action = '/admin/categories/new';
+
+        const h3 = document.createElement('h3');
+        h3.classList.add('h5');
+        h3.innerText = 'Add New Category';
+
+        const input1 = document.createElement('input');
+        input1.name = 'category_name';
+        input1.type = 'text';
+        input1.classList.add('form-control');
+        input1.placeholder = 'Category Name';
+        input1.required = true;
+
+        const input2 = document.createElement('input');
+        input2.name = 'submit';
+        input2.type = 'submit';
+        input2.classList.add('btn', 'btn-primary', 'my-2');
+        input2.value = 'Add';
+
+        addNewForm.appendChild(h3);
+        addNewForm.appendChild(input1);
+        addNewForm.appendChild(input2);
+
+        const formContainer = document.getElementById('formContainer');
+        formContainer.appendChild(addNewForm);
+        formContainer.classList.remove('d-none');
+    })
+</script>

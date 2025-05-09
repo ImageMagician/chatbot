@@ -196,12 +196,6 @@ class MessagesController extends Controller {
         header('location: /admin');
     }
 
-    public function getCategories() : array {
-        $stmt = $this->pdo()->prepare("SELECT * FROM categories");
-        $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
-
     public function convertCategories() : string {
         $categories = $this->pullCategoriesProductsSpecs();
 
@@ -221,16 +215,7 @@ class MessagesController extends Controller {
     }
 
     public function newCategory() : void {
-        try {
-            $stmt = $this->pdo()->prepare("INSERT INTO categories (category_name) values (:category_name)");
-            $stmt->bindValue(':category_name', $_POST['message']);
-            $stmt->execute();
-            Flash::set('success', 'New category has been added.');
-        }
-        catch(Exception $e) {
-            Flash::set('error', 'There was an error when trying to add a new category: ' . $e->getMessage());
-        }
-        header('location: /admin');
+
     }
 
     public function editCategory() : void {

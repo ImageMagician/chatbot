@@ -55,3 +55,49 @@
 .inline-block {
     display:inline-block;
 }
+
+.breadcrumb {
+    padding:.75rem 1rem;
+    border-radius:.4125rem;
+    --bs-breadcrumb-bg: var(--bs-gray-200);
+    font-size:.875rem;
+}
+.breadcrumb-item+.breadcrumb-item::before {
+    content: var(--bs-breadcrumb-divider, "\203A");
+}
+.breadcrumb a {
+    text-decoration: none;
+}
+
+.btn-secondary {
+    background: white;
+    border-color: var(--bs-gray-400);
+    color: var(--bs-gray-600);
+}
+
+.btn-secondary:hover {
+    background: var(--bs-gray-200);
+    border-color: var(--bs-gray-400);
+    color: black;
+}
+
+.btn-simple {
+    background:transparent;
+    border-color:transparent;
+    color: var(--bs-gray-600);
+}
+
+.btn-simple:hover {
+    background:var(--bs-gray-400);
+    color: black;
+}
+
+.btn-small {
+    padding: .375rem;
+    line-height: 1;
+}
+
+.mx-height-300 {
+    max-height: 300px;
+    overflow-y: auto;
+}

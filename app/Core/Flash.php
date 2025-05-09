@@ -8,6 +8,10 @@ class Flash
         $_SESSION['flash'][$key] = $message;
     }
 
+    public static function setArray(string $key, array $message) : void {
+        $_SESSION['flash'][$key] = $message;
+    }
+
     public static function get(string $key) : ?string {
         if (isset($_SESSION['flash'][$key])) {
             $message = $_SESSION['flash'][$key];

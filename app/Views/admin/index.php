@@ -1,114 +1,97 @@
-        <div class="flex align-items-center">
-            <h2 class="flex-grow">System Messages</h2>
-            <button class="new-button" id="newSystemMessage">New System Message</button>
-        </div>
-        <table>
-            <thead>
-            <tr>
-                <th></th>
-                <th>Message</th>
-            </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($general_messages as $message): ?>
-                <tr>
-                    <td style="white-space: nowrap">
-                        <button id="editSystemMessage_<?php echo $message['id'] ?>" class="editSystemMessage">Edit</button>
-                        <form action="/admin/system_message/delete" method="post" class="inline-block">
-                            <input type="hidden" name="id" value="<?php echo $message['id'] ?>">
-                            <input type="hidden" name="csrf" value="<?php echo $_SESSION['csrf']; ?>">
-                            <button type="submit" name="submit">Delete</button>
-                        </form>
-                    </td>
-                    <td>
-                        <span id="systemMessage_<?php echo $message['id'] ?>">
-                            <?php echo $message['message'] ?>
-                        </span>
-                    </td>
-                </tr>
-                <?php endforeach ?>
-            </tbody>
-        </table>
-        <div class="flex align-items-center">
-            <h2 class="flex-grow">Categories</h2>
-            <button class="new-button" id="newCategory">New Category</button>
-        </div>
-        <table>
-            <thead>
-                <tr>
-                    <th></th>
-                    <th>Categories</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($categories as $category): ?>
-                <tr>
-                    <td style="white-space: nowrap">
-                        <button class="editCategory" id="editCategory_<?php echo $category['id'] ?>">Edit</button>
-                        <form action="/admin/category/delete" method="post" class="inline-block">
-                            <input type="hidden" name="category_id" value="<?php echo $category['id'] ?>">
-                            <input type="hidden" name="csrf" value="<?php echo $_SESSION['csrf']; ?>">
-                            <button type="submit" name="submit">Delete</button>
-                        </form>
-                    </td>
-                    <td id="category_<?php echo $category['id'] ?>">
-                        <?php echo $category['category_name'] ?>
-                    </td>
-                </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
-        <div class="flex align-items-center">
-            <h2 class="flex-grow">Products</h2>
-            <button class="new-button" id="newProduct">New Product</button>
-        </div>
-        <table>
-            <tbody>
-                <?php foreach ($products as $product): ?>
+<div class="container">
+    <div class="row my-3">
+        <div class="col-12">
+            <div class="flex align-items-center mb-2">
+                <h2 class="flex-grow h4">System Messages</h2>
+                <button class="new-button btn btn-secondary" id="newSystemMessage" title="Add a new system message" aria-label="Add a new system message">
+                        +
+                </button>
+            </div>
+            <table class="table table-striped">
+                <tbody>
+                    <?php foreach ($general_messages as $message): ?>
                     <tr>
                         <td style="white-space: nowrap">
-                            <a href="/admin/product/<?php echo $product['id']?>" class="editProduct" id="editProduct_<?php echo $product['id']; ?>">Edit</a>
-                            <form action="/admin/product/delete" method="post" class="inline-block">
-                                <input type="hidden" name="product_id" value="<?php echo $product['id'] ?>">
+                            <button id="editSystemMessage_<?php echo $message['id'] ?>" class="editSystemMessage btn btn-secondary btn-small">&#9998;</button>
+                            <form action="/admin/system_message/delete" method="post" class="inline-block">
+                                <input type="hidden" name="id" value="<?php echo $message['id'] ?>">
                                 <input type="hidden" name="csrf" value="<?php echo $_SESSION['csrf']; ?>">
-                                <button type="submit" name="submit">Delete</button>
+                                <button type="submit" name="submit" class="btn btn-secondary btn-small">&#10005;</button>
                             </form>
                         </td>
-                        <td id="productTitle_<?php echo $product['id'] ?>">
-                            <?php echo $product['product_name'] ?>
-                        </td>
-                        <?php foreach ($categories as $category): ?>
-                            <?php if ($category['id'] == $product['category']): ?>
-                                <td id="productCat_<?php echo $product['id'] ?>">
-                                    <span id="productCatId_<?php echo $product['category'] ?>"><?php echo $category['category_name'] ?></span>
-                                </td>
-                            <?php endif; ?>
-                        <?php endforeach; ?>
-                        <td id="productLink_<?php echo $product['id'] ?>">
-                            <?php echo $product['product_link']; ?>
+                        <td>
+                            <span id="systemMessage_<?php echo $message['id'] ?>">
+                                <?php echo $message['message'] ?>
+                            </span>
                         </td>
                     </tr>
-                <?php endforeach ?>
-            </tbody>
-        </table>
+                    <?php endforeach ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 col-sm-6">
+            <div class="h-100 bg-light border rounded-3 mb-3 mb-md-3 py-3 px-4">
+                <div class="flex align-items-center">
+                    <h2 class="flex-grow h4"><a href="/admin/categories" class="text-decoration-none">Categories</a></h2>
+                </div>
+                <div class="mx-height-300">
+                    <table>
+                         <tbody>
+                        <?php foreach ($categories as $category): ?>
+                            <tr>
+                                <td id="category_<?php echo $category['id'] ?>">
+                                    <?php echo $category['category_name'] ?>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-6">
+            <div class="h-100 bg-light border rounded-3 mb-3 mb-md-3 py-3 px-4">
+                <h2 class="h4"><a href="/admin/products" class="text-decoration-none">Products</a></h2>
+                <div class="mx-height-300">
+                <table>
+                    <tbody>
+                    <?php foreach ($products as $product): ?>
+                        <tr>
+                            <td id="productTitle_<?php echo $product['id'] ?>">
+                                <?php echo $product['product_name'] ?>
+                            </td>
+                        </tr>
+                    <?php endforeach ?>
+                    </tbody>
+                </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-6">
+            <div class="h-100 bg-light border rounded-3 mb-3 mb-md-3 py-3 px-4">
+                <h2 class="h4"><a href="/admin/discontinued" class="text-decoration-none">Discontinued Products</a></h2>
+                <div class="mx-height-300">
+                    <table>
+                        <tbody>
+                            <?php foreach ($discontinued as $dis): ?>
+                            <tr>
+                                <td>
+                                    <?php echo $dis['product_name'] ?>
+                                </td>
+                            </tr>
+                            <?php endforeach ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
 
-        <h2>Discontinued Products</h2>
-        <table>
-            <tbody>
-                <?php foreach ($discontinued as $dis): ?>
-                <tr>
-                    <td style="white-space: nowrap">
-                        <a href="edit.php">Edit</a>
-                        <a href="delete.php">Delete</a>
-                    </td>
-                    <td>
-                        <?php echo $dis['product_name'] ?>
-                    </td>
-                </tr>
-                <?php endforeach ?>
-            </tbody>
-        </table>
-        <script>
+</div>
+
+<script>
             const product_list = {
                 <?php foreach ($products as $product): ?>
                 "<?php echo $product['id'] ?>": "<?php echo $product['product_name'] ?>",
