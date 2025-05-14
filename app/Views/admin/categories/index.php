@@ -2,7 +2,7 @@
     <h2 class="h3">Categories</h2>
     <button id="addNew" class="btn btn-secondary btn-small">New Category</button>
 </div>
-<div id="formContainer" class="my-3 p-4 border rounded-3 d-none"></div>
+<div id="addNewForm" class="my-3 p-4 rounded-3 d-none" style="border:3px solid #ffcf51"></div>
 
 <?php if (empty($categories)) : ?>
     <p>No categories were found.</p>
@@ -21,7 +21,7 @@
         <tr>
             <td>
                 <form class="deleteButton" method="post" action="/admin/categories/delete/<?php echo $category['id'] ?>">
-                    <button type="submit" name="submit" class="btn btn-secondary btn-small btn-square">&#10005;</button>
+                    <button type="submit" name="submit" class="btn btn-secondary btn-small btn-square"><i class="fa-solid fa-xmark"></i></button>
                 </form>
             </td>
             <td id="categories-category_name-<?php echo $category['id'] ?>" class="text-nowrap editable">
@@ -87,14 +87,14 @@
         const input2 = document.createElement('input');
         input2.name = 'submit';
         input2.type = 'submit';
-        input2.classList.add('btn', 'btn-primary', 'my-2');
+        input2.classList.add('btn', 'btn-primary', 'mt-3');
         input2.value = 'Add';
 
         addNewForm.appendChild(h3);
         addNewForm.appendChild(input1);
         addNewForm.appendChild(input2);
 
-        const formContainer = document.getElementById('formContainer');
+        const formContainer = document.getElementById('addNewForm');
         formContainer.appendChild(addNewForm);
         formContainer.classList.remove('d-none');
     })

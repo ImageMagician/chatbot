@@ -70,11 +70,11 @@
                 <?php foreach ($general_messages as $message): ?>
                     <tr>
                         <td style="white-space: nowrap">
-                            <button id="editSystemMessage_<?php echo $message['id'] ?>" class="editSystemMessage btn btn-secondary btn-small btn-square">&#9998;</button>
+                            <button id="editSystemMessage_<?php echo $message['id'] ?>" class="editSystemMessage btn btn-secondary btn-small btn-square"><i class="fa-solid fa-pencil"></i></button>
                             <form action="/admin/system_message/delete" method="post" class="inline-block">
                                 <input type="hidden" name="id" value="<?php echo $message['id'] ?>">
                                 <input type="hidden" name="csrf" value="<?php echo $_SESSION['csrf']; ?>">
-                                <button type="submit" name="submit" class="btn btn-secondary btn-small btn-square">&#10005;</button>
+                                <button type="submit" name="submit" class="btn btn-secondary btn-small btn-square"><i class="fa-solid fa-xmark"></i></button>
                             </form>
                         </td>
                         <td>

@@ -7,9 +7,6 @@ use Random\RandomException;
 use PHPMailer\PHPMailer\Exception;
 use PHPMailer\PHPMailer\PHPMailer;
 use App\Core\Flash;
-use JetBrains\PhpStorm\NoReturn;
-use App\Controllers\MessagesController;
-use App\Controllers\CategoriesController;
 
 class AdminController extends Controller
 {
@@ -51,7 +48,7 @@ class AdminController extends Controller
         $this->renderAdminView('resetPassword', ['title' => 'Reset Password', 'email' => $email, 'token' => $token]);
     }
 
-    #[NoReturn] public function passwordResetProcess() : void {
+    public function passwordResetProcess() : void {
         $email            = $_POST['email'] ?? '';
         $password         = $_POST['password'] ?? '';
         $confirm_password = $_POST['confirm_password'] ?? '';
@@ -94,11 +91,7 @@ class AdminController extends Controller
     }
 
 
-    /**
-     * @throws RandomException
-     * @throws Exception
-     */
-    #[NoReturn] public function passwordResetEmail() : void {
+    public function passwordResetEmail() : void {
         $email = $_POST['email'] ?? '';
         $csrf = $_POST['csrf'] ?? '';
         $_SESSION['csrf'] = $_SESSION['csrf'] ?? '';
@@ -130,11 +123,10 @@ class AdminController extends Controller
     }
 
     /**
-     * @throws Exception
      * @throws RandomException
      */
     public function newUserNotification(array $user) : void {
-        $token = $this->generateToken();
+        $token = Controller::generateToken();
         $http_query = http_build_query(['token'=>$token, 'email'=>$user['email']]);
 
         $subject = 'Verify your email address';
@@ -162,7 +154,7 @@ class AdminController extends Controller
     /**
      * @throws RandomException
      */
-    #[NoReturn] public function userLogin() : void {
+    public function userLogin() : void {
 
         $email = $_POST['email'] ?? '';
         $password = $_POST['password'] ?? '';
@@ -185,7 +177,7 @@ class AdminController extends Controller
         ];
         Flash::set('success','you are now logged in');
 
-        $token = $this->generateToken();
+//        $token = $this->generateToken();
 
 //        $stmt = $this->pdo->prepare("INSERT INTO `user_login_tokens` (`user_id`, `token`) VALUES (:id, :token) on duplicate key update `token` = :token");
 //        $stmt->execute(['id' => $_SESSION['admin_id'], 'token' => $token]);
@@ -195,16 +187,12 @@ class AdminController extends Controller
         header('location: /admin');
     }
 
-    #[NoReturn] public function userLogout() : void {
+    public function userLogout() : void {
         unset($_SESSION['user']);
         header("location: /admin/login");
         exit;
     }
 
-
-    /**
-     * @throws Exception
-     */
     public function sendEmailVerification($user, $subject, $msg) :bool {
         // Get smtp credentials
         $stmt = $this->pdo()->prepare("SELECT * FROM `api_key` WHERE `name` like :name");

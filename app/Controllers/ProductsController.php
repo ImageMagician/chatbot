@@ -2,11 +2,11 @@
 
 namespace App\Controllers;
 
-use App\Controllers\CategoriesController;
 use App\Core\Database;
 use App\Core\Flash;
 use Exception;
 use PDO;
+use PDOException;
 
 class ProductsController extends Controller
 {
@@ -48,6 +48,35 @@ class ProductsController extends Controller
         $specs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         $this->renderAdminView('products/product', ['title' => 'Edit Product', 'product' => $product, 'specs' => $specs, 'categories' => $categories]);;
+    }
+
+    public function store() {
+        var_dump($_POST);
+        var_dump($_SESSION['csrf']);
+        die();
+        $product_name = $_POST['product_name'] ?? '';
+        $category     = $_POST['category'] ?? '';
+        $product_link = $_POST['product_link'] ?? '';
+        $csrf         = $_POST['csrf'] ?? '';
+
+        if (empty($product_name) || empty($category) || empty($product_link) || empty($csrf) || $csrf !== $_SESSION['csrf']) {
+            Flash::set('error','All fields are required');
+            header('location:/admin/products');
+            exit;
+        }
+
+        try {
+            $stmt = $this->pdo()->prepare("INSERT INTO products (product_name, category, product_link) VALUES (:product_name, :category, :product_link)");
+            $stmt->bindParam(':product_name', $product_name);
+            $stmt->bindParam(':category', $category);
+            $stmt->bindParam(':product_link', $product_link);
+            $stmt->execute();
+            Flash::set('success','Product added successfully');
+        }
+        catch (PDOException $e) {
+            Flash::set('error','There was an error adding the new product: '.$e->getMessage());
+        }
+        header('location:/admin/products');
     }
 
     /**
