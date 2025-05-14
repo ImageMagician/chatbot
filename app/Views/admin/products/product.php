@@ -4,10 +4,18 @@
     <div class="row">
         <div class="col-12">
             <div class="d-flex justify-content-between align-items-center">
-                <h1 class="h3"><?php echo $product['product_name'] ?></h1>
+                <h1 class="h3 flex-grow"><?php echo $product['product_name'] ?></h1>
+                <form class="deleteButton" action="/admin/products/delete/<?php echo $product['id'] ?>" method="post">
+                    <input type="hidden" name="csrf" value="<?php echo $_SESSION['csrf']; ?>">
+                    <button type="submit" class="btn btn-secondary btn-small me-3">Delete</button>
+                </form>
                 <button id="addNewSpec" class="btn btn-secondary btn-small">New Spec</button>
             </div>
-            <div id="newSpecForm" class="my-3 border rounded-3 p-3 d-none">
+            <div id="addNewForm" class="my-3 rounded-3 p-3 d-none">
+                <div class="d-flex justify-content-between">
+                    <h2 class="h5">Add Specification</h2>
+                    <button id="formClose" class="btn btn-secondary btn-small btn-square">&#10005;</button>
+                </div>
                 <form action="/admin/spec/new" method="post">
                     <div class="form-group mb-2">
                         <label for="spec_key">Name</label>
@@ -294,16 +302,11 @@
     })
 
     // Add a new spec form
-    const addNewSpec = document.getElementById('addNewSpec');
-    addNewSpec.addEventListener('click', () => {
-        const newSpecForm = document.getElementById('newSpecForm');
-        if (newSpecForm.classList.contains('d-none')) {
-            newSpecForm.classList.remove('d-none');
-        }
-        else {
-            newSpecForm.classList.add('d-none');
-        }
-    });
+    document.getElementById('addNewSpec').addEventListener('click', formToggle, false);
+    document.getElementById('formClose').addEventListener('click', formToggle, false);
+    function formToggle() {
+        document.getElementById('addNewForm').classList.toggle('d-none');
+    }
 
 </script>
 <script src="/js/deleteVerify.js"></script>

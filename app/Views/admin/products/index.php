@@ -1,6 +1,3 @@
-<?php
-var_dump($_SESSION['csrf']);
-?>
 <div class="container">
     <div class="d-flex justify-content-between align-items-center">
         <h1 class="h3">Products List</h1>

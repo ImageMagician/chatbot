@@ -46,7 +46,7 @@ $postRoutes = [
     // Products
     'admin/products/new' =>             [ProductsController::class, 'store', [AuthMiddleware::class]],
     'admin/products/update/{id}' =>     [ProductsController::class, 'editProduct', [AuthMiddleware::class]],
-    'admin/products/delete' =>          [MessagesController::class, 'deleteProduct', [AuthMiddleware::class]],
+    'admin/products/delete/{id}' =>          [ProductsController::class, 'delete', [AuthMiddleware::class]],
 
     // Specifications
     'admin/spec/new' =>                 [ProductsController::class, 'addProductSpec', [AuthMiddleware::class]],

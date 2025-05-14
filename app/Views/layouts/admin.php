@@ -5,7 +5,6 @@
 use App\Core\Flash;
 use App\Controllers\Controller;
 
-$_SESSION['csrf'] = Controller::generateToken();
 ?>
 <!doctype html>
 <html lang="en">

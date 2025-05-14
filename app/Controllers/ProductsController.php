@@ -7,15 +7,20 @@ use App\Core\Flash;
 use Exception;
 use PDO;
 use PDOException;
+use Random\RandomException;
 
 class ProductsController extends Controller
 {
+    /**
+     * @throws RandomException
+     */
     public function index() : void {
         $stmt = $this->pdo()->prepare("SELECT * FROM products");
         $stmt->execute();
         $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         $categories = CategoriesController::getCategories();
+        $_SESSION['csrf'] = Controller::generateToken();
 
         $this->renderAdminView('products/index', ['title' => 'Products', 'products' => $products, 'categories' => $categories]);
     }
@@ -23,12 +28,17 @@ class ProductsController extends Controller
         $this->renderAdminView('products/add', ['title' => 'Add Product']);
     }
 
+    /**
+     * @throws RandomException
+     */
     public function showSingleProduct($id) : void {
         // Get product
         $stmt = $this->pdo()->prepare("SELECT * FROM products WHERE id = :id");
         $stmt->bindValue(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
         $product = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        $_SESSION['csrf'] = Controller::generateToken();
 
         if (!$product) {
             http_response_code(404);
@@ -51,9 +61,6 @@ class ProductsController extends Controller
     }
 
     public function store() {
-        var_dump($_POST);
-        var_dump($_SESSION['csrf']);
-        die();
         $product_name = $_POST['product_name'] ?? '';
         $category     = $_POST['category'] ?? '';
         $product_link = $_POST['product_link'] ?? '';
@@ -75,6 +82,26 @@ class ProductsController extends Controller
         }
         catch (PDOException $e) {
             Flash::set('error','There was an error adding the new product: '.$e->getMessage());
+        }
+        header('location:/admin/products');
+    }
+
+    public function delete($id) : void {
+        $csrf = $_POST['csrf'] ?? '';
+        $id = (int) $id ?? null;
+        if (empty($id) || $csrf !== $_SESSION['csrf']) {
+            flash::set('error','All fields are required');
+            header('location:/admin/products');
+            exit;
+        }
+        try {
+            $stmt = $this->pdo()->prepare("DELETE FROM products WHERE id = :id");
+            $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+            $stmt->execute();
+            Flash::set('success','Product deleted successfully');
+        }
+        catch (PDOException $e) {
+            Flash::set('error','There was an error deleting the product: '.$e->getMessage());
         }
         header('location:/admin/products');
     }
