@@ -9,6 +9,7 @@ use App\Middleware\GuestOnlyMiddleware;
 use App\Controllers\ApiController;
 use App\Controllers\MessagesController;
 use App\Controllers\ProductsController;
+use App\Controllers\SystemPromptsController;
 
 // .htaccess to convert param-based uri to slash-based uri
 $request = trim( $_GET['url'] ?? '', '/');
@@ -45,7 +46,9 @@ $postRoutes = [
     'admin/system_message/edit' =>      [MessagesController::class, 'editSystemMessage', [AuthMiddleware::class]],
     'admin/system_message/delete' =>    [MessagesController::class, 'deleteSystemMessage', [AuthMiddleware::class]],
 
-    'admin/general_messages/update/{id}' =>    [MessagesController::class, 'edit', [AuthMiddleware::class]],
+    'admin/general_messages/new'         => [SystemPromptsController::class, 'store', [AuthMiddleware::class]],
+    'admin/general_messages/update/{id}' => [SystemPromptsController::class, 'edit', [AuthMiddleware::class]],
+    'admin/general_messages/delete/{id}' => [SystemPromptsController::class, 'delete', [AuthMiddleware::class]],
 
     // Products
     'admin/products/new' =>             [ProductsController::class, 'store', [AuthMiddleware::class]],

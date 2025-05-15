@@ -1,3 +1,7 @@
+<?php
+
+?>
+
 <div class="container">
     <div class="row">
         <div class="col-md-4 col-sm-6">
@@ -65,9 +69,9 @@
                     New Message
                 </button>
             </div>
-            <div id="addNewForm" class="hidden">
-                <form action="/admin/system_message/new" method="post">
-                    <div class="d-flex p-3 rounded-3 align-items-center">
+            <div id="addNewForm" class="p-3 mb-3 rounded-3 d-none">
+                <form action="/admin/general_messages/new" method="post">
+                    <div class="d-flex align-items-center">
                         <h3 class="h5 strong flex-grow">Add New Message</h3>
                         <button id="formClose" class="btn btn-secondary btn-small btn-square"><i class="local-delete"></i></button>
                     </div>
@@ -75,7 +79,8 @@
                         <label for="message"><strong>Message</strong></label>
                         <input type="text" id="message" name="message" class="form-control" placeholder="Enter a new system message" required>
                     </div>
-                    <button type="submit" name="submit" class="btn btn-secondary btn-small btn-square"><i class="local-edit"></i></button>
+                    <input type="hidden" name="csrf" value="<?php echo $_SESSION['csrf']; ?>">
+                    <button type="submit" name="submit" class="btn btn-primary btn-small">Add New Message</button>
                 </form>
             </div>
             <table class="table table-striped">
@@ -83,9 +88,7 @@
                 <?php foreach ($general_messages as $message): ?>
                     <tr>
                         <td style="white-space: nowrap">
-                            <button id="editSystemMessage_<?php echo $message['id'] ?>" class="editSystemMessage btn btn-secondary btn-small btn-square"><i class="local-edit"></i></button>
-                            <form action="/admin/system_message/delete" method="post" class="inline-block">
-                                <input type="hidden" name="id" value="<?php echo $message['id'] ?>">
+                            <form class="deleteButton" action="/admin/general_messages/delete/<?php echo $message['id'] ?>" method="post" class="inline-block">
                                 <input type="hidden" name="csrf" value="<?php echo $_SESSION['csrf']; ?>">
                                 <button type="submit" name="submit" class="btn btn-secondary btn-small btn-square"><i class="local-delete"></i></button>
                             </form>
@@ -102,22 +105,16 @@
 </div>
 
 <script>
-    const product_list = {
-        <?php foreach ($products as $product): ?>
-        "<?php echo $product['id'] ?>": "<?php echo $product['product_name'] ?>",
-        <?php endforeach ?>
-    };
-
-    const category_list = {
-        <?php foreach($categories as $category): ?>
-        "<?php echo $category['id'] ?>": "<?php echo $category['category_name'] ?>",
-        <?php endforeach; ?>
-    }
-
     document.getElementById('addNew').addEventListener('click', formToggle);
     document.getElementById('formClose').addEventListener('click', formToggle);
     function formToggle() {
-        document.getElementById('addNewForm').classList.toggle('d-none');
+        const formContainer = document.getElementById('addNewForm');
+        formContainer.classList.toggle('d-none');
+
+        if (!formContainer.classList.contains('d-none')) {
+            document.getElementById('message').focus();
+        }
     }
 </script>
 <script src="/js/inlineEdit.js"></script>
+<script src="/js/deleteVerify.js"></script>

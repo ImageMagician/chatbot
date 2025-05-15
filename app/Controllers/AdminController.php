@@ -11,8 +11,11 @@ use App\Core\Flash;
 class AdminController extends Controller
 {
     // Routes
+    /**
+     * @throws RandomException
+     */
     public function index() : void {
-        $users = $this->getAllUsers();
+        $_SESSION['csrf'] = Controller::generateToken();
 
         $system_messages = new MessagesController();
         $general_messages = $system_messages->getGeneralMessages();
@@ -25,7 +28,6 @@ class AdminController extends Controller
             'categories' => $categories,
             'products' => $products,
             'discontinued' => $discontinued,
-            'users' => $users,
         ]);
     }
 

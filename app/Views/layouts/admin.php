@@ -62,6 +62,6 @@ use App\Controllers\Controller;
             <?php echo $content ?>
         </div>
     </main>
-    <script type="text/javascript" src="/js/admin.js"></script>
+    <?php //  <script type="text/javascript" src="/js/admin.js"></script> ?>
 </body>
 </html>
