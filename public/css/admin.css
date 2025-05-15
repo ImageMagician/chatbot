@@ -107,6 +107,7 @@
     width:1.625rem !important;
     height:1.625rem !important;
     color: var(--bs-gray-600);
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 .mx-height-300 {
@@ -121,11 +122,12 @@
 td.noEdit {
     color: var(--bs-gray-600);
 }
-td.editable {
+.editable {
     cursor:pointer;
+    padding-right: 1.5rem;
 }
 
-td.editable:after {
+.editable:after {
     content: '✎';
     font-family:Arial, Helvetica, 'sans-serif';
     margin-left: .375rem;
@@ -135,11 +137,11 @@ td.editable:after {
     display: inline-block;
 }
 
-td.editable:hover::after {
+.editable:hover::after {
     visibility: visible;
 }
 
-td.editing.editable:after {
+.editing.editable:after {
     display: none;
 }
 
@@ -153,4 +155,14 @@ td.editing.editable:after {
 
 #addNewForm {
     border:3px solid var(--bs-lion-orange);
+}
+
+.local-edit:after {
+    content: '\270E';
+    font-style: normal;
+}
+
+.local-delete:after {
+    content: '\2715';
+    font-style: normal;
 }

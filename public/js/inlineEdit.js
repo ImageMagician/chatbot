@@ -1,4 +1,4 @@
-const tds = document.querySelectorAll('td.editable');
+const tds = document.querySelectorAll('.editable');
 tds.forEach(td => {
     td.addEventListener('click', setEditForm, true);
 });
@@ -29,7 +29,9 @@ function setEditForm(e) {
     const eSplit = item.id.split('-');
     const dbTable = eSplit[0];
     const dbColumn = eSplit[1];
-    const id = eSplit[2];
+    const id = eSplit[2]
+
+    console.log(dbTable, dbColumn, id);
 
     /** @type {HTMLInputElement} */
     const input1 = document.createElement('input');
@@ -61,6 +63,8 @@ function setEditForm(e) {
 function finishEdit(item, id, dbTable, dbColumn, content) {
     const fetchUrl = `/admin/${dbTable}/update/${id}`;
 
+    console.log(item, id, dbTable, dbColumn, content);
+
     if (content === item.dataset.originalValue) {
         item.innerHTML = content;
         currentlyEditing = null;
@@ -91,7 +95,8 @@ function finishEdit(item, id, dbTable, dbColumn, content) {
             }
         })
         .catch(err => {
-            alert('Network error');
+            console.error(err.stack);
+            alert('Network error: ' + err.message);
             item.innerHTML = item.dataset.originalValue;
             currentlyEditing = null;
         })

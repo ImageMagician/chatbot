@@ -40,7 +40,7 @@
         </div>
         <div class="col-md-4 col-sm-6">
             <div class="h-100 bg-light border rounded-3 mb-3 mb-md-3 py-3 px-4">
-                <h2 class="h4"><a href="/admin/discontinued" class="text-decoration-none">Discontinued Products</a></h2>
+                <h2 class="h4"><a href="/admin/discontinued_products" class="text-decoration-none">Discontinued Products</a></h2>
                 <div class="mx-height-300">
                     <table>
                         <tbody>
@@ -61,26 +61,37 @@
         <div class="col-12">
             <div class="flex align-items-center mb-2">
                 <h2 class="flex-grow h4">System Messages</h2>
-                <button class="new-button btn btn-secondary" id="newSystemMessage" title="Add a new system message" aria-label="Add a new system message">
-                    +
+                <button id="addNew" class="new-button btn btn-secondary btn-small" id="newSystemMessage" title="Add a new system message" aria-label="Add a new system message">
+                    New Message
                 </button>
+            </div>
+            <div id="addNewForm" class="hidden">
+                <form action="/admin/system_message/new" method="post">
+                    <div class="d-flex p-3 rounded-3 align-items-center">
+                        <h3 class="h5 strong flex-grow">Add New Message</h3>
+                        <button id="formClose" class="btn btn-secondary btn-small btn-square"><i class="local-delete"></i></button>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="message"><strong>Message</strong></label>
+                        <input type="text" id="message" name="message" class="form-control" placeholder="Enter a new system message" required>
+                    </div>
+                    <button type="submit" name="submit" class="btn btn-secondary btn-small btn-square"><i class="local-edit"></i></button>
+                </form>
             </div>
             <table class="table table-striped">
                 <tbody>
                 <?php foreach ($general_messages as $message): ?>
                     <tr>
                         <td style="white-space: nowrap">
-                            <button id="editSystemMessage_<?php echo $message['id'] ?>" class="editSystemMessage btn btn-secondary btn-small btn-square"><i class="fa-solid fa-pencil"></i></button>
+                            <button id="editSystemMessage_<?php echo $message['id'] ?>" class="editSystemMessage btn btn-secondary btn-small btn-square"><i class="local-edit"></i></button>
                             <form action="/admin/system_message/delete" method="post" class="inline-block">
                                 <input type="hidden" name="id" value="<?php echo $message['id'] ?>">
                                 <input type="hidden" name="csrf" value="<?php echo $_SESSION['csrf']; ?>">
-                                <button type="submit" name="submit" class="btn btn-secondary btn-small btn-square"><i class="fa-solid fa-xmark"></i></button>
+                                <button type="submit" name="submit" class="btn btn-secondary btn-small btn-square"><i class="local-delete"></i></button>
                             </form>
                         </td>
-                        <td>
-                            <span id="systemMessage_<?php echo $message['id'] ?>">
+                        <td id="general_messages-message-<?php echo $message['id'] ?>" class="editable">
                                 <?php echo $message['message'] ?>
-                            </span>
                         </td>
                     </tr>
                 <?php endforeach ?>
@@ -91,15 +102,22 @@
 </div>
 
 <script>
-            const product_list = {
-                <?php foreach ($products as $product): ?>
-                "<?php echo $product['id'] ?>": "<?php echo $product['product_name'] ?>",
-                <?php endforeach ?>
-            };
+    const product_list = {
+        <?php foreach ($products as $product): ?>
+        "<?php echo $product['id'] ?>": "<?php echo $product['product_name'] ?>",
+        <?php endforeach ?>
+    };
 
-            const category_list = {
-                <?php foreach($categories as $category): ?>
-                "<?php echo $category['id'] ?>": "<?php echo $category['category_name'] ?>",
-                <?php endforeach; ?>
-            }
-        </script>
+    const category_list = {
+        <?php foreach($categories as $category): ?>
+        "<?php echo $category['id'] ?>": "<?php echo $category['category_name'] ?>",
+        <?php endforeach; ?>
+    }
+
+    document.getElementById('addNew').addEventListener('click', formToggle);
+    document.getElementById('formClose').addEventListener('click', formToggle);
+    function formToggle() {
+        document.getElementById('addNewForm').classList.toggle('d-none');
+    }
+</script>
+<script src="/js/inlineEdit.js"></script>

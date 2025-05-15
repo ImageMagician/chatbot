@@ -24,6 +24,7 @@ class ProductsController extends Controller
 
         $this->renderAdminView('products/index', ['title' => 'Products', 'products' => $products, 'categories' => $categories]);
     }
+
     public function addProduct() : void {
         $this->renderAdminView('products/add', ['title' => 'Add Product']);
     }
@@ -137,9 +138,9 @@ class ProductsController extends Controller
     private function updateProductField($id, $column, $value) : bool {
 
         // Make sure $column is a valid column name
-        $allowedColumns = ['category', 'product_link'];
+        $allowedColumns = ['product_name', 'category', 'product_link'];
         if (!in_array($column, $allowedColumns)) {
-            throw new Exception("invalid column key");
+            throw new Exception("invalid column key: $column");
         }
 
         $stmt = $this->pdo()->prepare("SELECT count(*) as count FROM `products` WHERE `id` = :id");

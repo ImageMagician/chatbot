@@ -162,20 +162,54 @@ class MessagesController extends Controller {
 
         header('location: /admin');
     }
-    public function editSystemMessage() : void {
+
+
+    /**
+     * @throws Exception
+     */
+    public function edit($id) : void {
+        $data = json_decode(file_get_contents('php://input'), true);
+        $column = $data['property'] ?? null;
+        $value = $data['value'] ?? null;
+
+        if (!$column) {
+            echo json_encode(['error' => 'No column provided.', 'column' => $column, 'value' => $value]);
+            return;
+        }
+        if (!$value) {
+            echo json_encode(['error' => 'No value provided.']);
+            return;
+        }
+
+        $updated = $this->updateGeneralMessage($id, $column, $value);
+
+        echo json_encode([
+            'success' => $updated,
+            'message' => $updated ? 'Updated successfully' : 'DB update failed'
+        ]);
+    }
+
+    public function updateGeneralMessage($id, $column, $value) : bool {
+
+        $accepted_columns = ['message'];
+        if (!in_array($column, $accepted_columns)) {
+            Flash::set('error', 'Invalid column provided.');
+            return false;
+        }
 
         try {
             $stmt = $this->pdo()->prepare("UPDATE general_messages SET `message` = :message WHERE `id` = :id");
-            $stmt->bindValue(':message', $_POST['message']);
-            $stmt->bindValue(':id', $_POST['message_id']);
+            $stmt->bindValue(':message', $value);
+            $stmt->bindValue(':id', $id);
             $stmt->execute();
             Flash::set('success','Message updated');
+            return true;
         }
         catch(Exception $e) {
-            Flash::set('error', 'Error edting message: ' . $e->getMessage());
+            Flash::set('error', 'Error editing message: ' . $e->getMessage());
+            return false;
         }
 
-        header('location: /admin');
     }
 
     public function deleteSystemMessage() : void {

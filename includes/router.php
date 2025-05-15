@@ -1,6 +1,7 @@
 <?php
 
 use App\Controllers\CategoriesController;
+use App\Controllers\DiscontinuedController;
 use App\Controllers\HomeController;
 use App\Controllers\AdminController;
 use App\Middleware\AuthMiddleware;
@@ -28,6 +29,7 @@ $getRoutes = [
 
     'admin/categories' =>               [CategoriesController::class, 'index', [AuthMiddleware::class]],
     'admin/categories/{id}' =>          [CategoriesController::class, 'showSingleCategory', [AuthMiddleware::class]],
+    'admin/discontinued_products' =>             [DiscontinuedController::class, 'index', [AuthMiddleware::class]],
 ];
 
 $postRoutes = [
@@ -43,21 +45,28 @@ $postRoutes = [
     'admin/system_message/edit' =>      [MessagesController::class, 'editSystemMessage', [AuthMiddleware::class]],
     'admin/system_message/delete' =>    [MessagesController::class, 'deleteSystemMessage', [AuthMiddleware::class]],
 
+    'admin/general_messages/update/{id}' =>    [MessagesController::class, 'edit', [AuthMiddleware::class]],
+
     // Products
     'admin/products/new' =>             [ProductsController::class, 'store', [AuthMiddleware::class]],
     'admin/products/update/{id}' =>     [ProductsController::class, 'editProduct', [AuthMiddleware::class]],
     'admin/products/delete/{id}' =>          [ProductsController::class, 'delete', [AuthMiddleware::class]],
 
     // Specifications
-    'admin/spec/new' =>                 [ProductsController::class, 'addProductSpec', [AuthMiddleware::class]],
-    'admin/spec/update/{id}' =>         [ProductsController::class, 'editProductSpec', [AuthMiddleware::class]],
-    'admin/spec/delete/{id}' =>         [ProductsController::class, 'deleteProductSpec', [AuthMiddleware::class]],
+    'admin/specifications/new' =>                 [ProductsController::class, 'addProductSpec', [AuthMiddleware::class]],
+    'admin/specifications/update/{id}' =>         [ProductsController::class, 'editProductSpec', [AuthMiddleware::class]],
+    'admin/specifications/delete/{id}' =>         [ProductsController::class, 'deleteProductSpec', [AuthMiddleware::class]],
 
     // Categories
     'admin/categories/new' =>           [CategoriesController::class, 'store', [AuthMiddleware::class]],
     'admin/categories/edit/{id}' =>     [CategoriesController::class, 'edit', [AuthMiddleware::class]],
     'admin/categories/update/{id}' =>   [CategoriesController::class, 'update', [AuthMiddleware::class]],
     'admin/categories/delete/{id}' =>   [CategoriesController::class, 'delete', [AuthMiddleware::class]],
+
+    // Discontinued
+    'admin/discontinued_products/new' =>         [DiscontinuedController::class, 'store', [AuthMiddleware::class]],
+    'admin/discontinued_products/update/{id}' =>   [DiscontinuedController::class, 'edit', [AuthMiddleware::class]],
+    'admin/discontinued_products/delete/{id}' =>   [DiscontinuedController::class, 'delete', [AuthMiddleware::class]],
 ];
 
 $routes = ($method === "POST") ? $postRoutes : $getRoutes;

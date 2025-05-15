@@ -5,21 +5,25 @@
     </div>
     <div id="addNewForm" class="my-3 p-3 rounded-3 d-none">
         <form action="/admin/products/new" method="post">
-            <div class="form-group mb-2">
-                <label for="product_name">Product Name</label>
+            <div class="d-flex align-items-center">
+                <h2 class="h4 flex-grow">Add New Product</h2>
+                <button type="button" class="btn btn-secondary btn-small btn-square" id="closeAddNewForm"><i class="local-delete"></i></button>
+            </div>
+            <div class="form-group mb-3">
+                <label for="product_name"><strong>Product Name</strong></label>
                 <input type="text" name="product_name" id="product_name" class="form-control">
             </div>
-            <div class="form-group mb-2">
-                <label for="category">Category</label>
-                <select name="category" id="category" class="form-control">
+            <div class="form-group mb-3">
+                <label for="category"><strong>Category</strong></label>
+                <select name="category" id="category" class="form-select">
                     <option value="">Please select...</option>
                     <?php foreach ($categories as $category) : ?>
                         <option value="<?php echo $category['id'] ?>"><?php echo $category['category_name'] ?></option>
                     <?php endforeach; ?>
                 </select>
             </div>
-            <div class="form-group mb-2">
-                <label for="product_link">Product Web Link</label>
+            <div class="form-group mb-3">
+                <label for="product_link"><strong>Product Web Link</strong></label>
                 <input type="text" name="product_link" id="product_link" class="form-control">
             </div>
             <input type="hidden" name="csrf" value="<?php echo $_SESSION['csrf'] ?>">
@@ -57,14 +61,9 @@
 </div>
 
 <script>
-    const addNewBtn = document.getElementById('addNewProduct');
-    addNewBtn.addEventListener('click', ()=> {
-        const form = document.getElementById('addNewForm');
-        if (form.classList.contains('d-none')) {
-            form.classList.remove('d-none');
-        }
-        else {
-            form.classList.add('d-none');
-        }
-    })
+    document.getElementById('addNewProduct').addEventListener('click', formToggle);
+    document.getElementById('closeAddNewForm').addEventListener('click', formToggle);
+    function formToggle() {
+        document.getElementById('addNewForm').classList.toggle('d-none');
+    }
 </script>

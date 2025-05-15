@@ -38,11 +38,12 @@ use App\Controllers\Controller;
                 $uri = array_filter($uri, fn($value) => $value !== '');
                 $crumb = ''; ?>
                 <?php foreach ($uri as $segment) : ?>
+                    <?php $segDisplay = ucwords(str_replace('_', ' ', $segment)); ?>
                     <?php if ($segment !== end($uri)) : ?>
                         <?php $crumb .= '/' . $segment; ?>
-                        <li class="breadcrumb-item"><a href="<?= $crumb ?>"><?php echo ucfirst($segment) ?></a></li>
+                        <li class="breadcrumb-item"><a href="<?= $crumb ?>"><?php echo $segDisplay ?></a></li>
                     <?php else : ?>
-                        <li class="breadcrumb-item active" aria-current="page"><span><?php echo ucfirst($segment) ?></span></li>
+                        <li class="breadcrumb-item active" aria-current="page"><span><?php echo $segDisplay ?></span></li>
                     <?php endif; ?>
                 <?php endforeach; ?>
                 </ol>
