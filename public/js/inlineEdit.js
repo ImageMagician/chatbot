@@ -104,17 +104,17 @@ function finishEdit(item, id, dbTable, dbColumn, content) {
     item.classList.remove('editing');
 }
 
-function cancelEdit(td) {
-    td.innerHTML = td.dataset.originalValue;
+function cancelEdit(item) {
+    item.innerHTML = item.dataset.originalValue;
 
     currentlyEditing = null;
-    td.classList.remove('editing');
+    item.classList.remove('editing');
 }
 
 document.addEventListener('click', (event) => {
-    const editingTds = document.querySelectorAll('td.editing');
-    editingTds.forEach(td => {
-        if (td.contains(event.target)) return;
-        cancelEdit(td);
+    const editingItems = document.querySelectorAll('.editing');
+    editingItems.forEach(item => {
+        if (item.contains(event.target)) return;
+        cancelEdit(item);
     });
 })
