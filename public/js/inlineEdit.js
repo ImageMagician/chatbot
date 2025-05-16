@@ -1,6 +1,6 @@
-const tds = document.querySelectorAll('.editable');
-tds.forEach(td => {
-    td.addEventListener('click', setEditForm, true);
+const editable = document.querySelectorAll('.editable');
+editable.forEach(item => {
+    item.addEventListener('click', setEditForm, true);
 });
 
 let currentlyEditing = null;
