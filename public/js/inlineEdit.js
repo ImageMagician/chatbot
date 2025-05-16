@@ -29,32 +29,71 @@ function setEditForm(e) {
     const eSplit = item.id.split('-');
     const dbTable = eSplit[0];
     const dbColumn = eSplit[1];
-    const id = eSplit[2]
+    const id = eSplit[2];
+    let input1;
+    let timeOutTime = 0;
 
-    /** @type {HTMLInputElement} */
-    const input1 = document.createElement('input');
+    // Need a drop-down of existing categories instead of inline-edit here
+    if (dbTable === 'products' && dbColumn === 'category') {
+        input1 = document.createElement('select');
+        input1.id = 'categoryDropDown';
 
-    input1.value = tdContent;
+        fetch('/api/fetch-categories')
+            .then(response => response.json())
+            .then(data => {
+                data.forEach((item) => {
+                    const option = document.createElement('option');
+                    option.value = item.id;
+                    option.textContent = item.category_name;
+                    if ( item.category_name === tdContent) {
+                        option.setAttribute('selected', 'selected');
+                    }
+                    input1.appendChild(option);
+                })
+            })
+            .catch(error => console.error('Error fetching categories: ', error));
+    }
+    else {
+        input1 = document.createElement('input');
+
+        input1.value = tdContent;
+        input1.name = dbColumn;
+    }
+
     input1.classList.add('w-100', 'border-0', 'bg-lion-orange', 'px-2');
-    input1.name = dbColumn;
     item.appendChild(input1);
     input1.focus();
 
     currentlyEditing = item;
 
-    input1.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-            e.preventDefault();
+    // Set Event Listeners
+    if (input1 instanceof HTMLSelectElement) {
+        timeOutTime = 1000;
+
+        input1.addEventListener('change', () => {
+            console.log('select->change');
             finishEdit(item, id, dbTable, dbColumn, input1.value);
-        }
-        if (e.key === 'Escape') {
-            cancelEdit(item);
-        }
-    });
+        });
+    }
+    else {
+        input1.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                console.log('enter');
+                e.preventDefault();
+                finishEdit(item, id, dbTable, dbColumn, input1.value);
+            }
+            if (e.key === 'Escape') {
+                console.log('escape');
+                cancelEdit(item);
+            }
+        });
+    }
+
     input1.addEventListener('blur', () => {
         setTimeout(() => {
+            console.log('blur');
             finishEdit(item, id, dbTable, dbColumn, input1.value);
-        }, 0);
+        }, timeOutTime);
     });
 }
 

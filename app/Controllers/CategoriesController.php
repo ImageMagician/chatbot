@@ -138,4 +138,12 @@ class CategoriesController extends Controller
             return false;
         }
     }
+
+    public function fetchCategories() : array {
+        $categories = $this->getCategories();
+
+        header('Content-Type: application/json');
+        echo json_encode($categories);
+        exit;
+    }
 }

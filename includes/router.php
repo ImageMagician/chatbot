@@ -17,20 +17,22 @@ $method  = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 // Set Routes
 $getRoutes = [
-    '' =>                               [HomeController::class, 'index'],
-    'admin/login' =>                    [AdminController::class, 'login', [GuestOnlyMiddleware::class]],
-    'admin/verify' =>                   [AdminController::class, 'verify', [GuestOnlyMiddleware::class]],
-    'admin/forgot' =>                   [AdminController::class, 'forgot', [GuestOnlyMiddleware::class]],
-    'admin/reset' =>                    [AdminController::class, 'resetPasswordForm', [GuestOnlyMiddleware::class]],
+    ''                              =>  [HomeController::class, 'index'],
+    'admin/login'                   =>  [AdminController::class, 'login', [GuestOnlyMiddleware::class]],
+    'admin/verify'                  =>  [AdminController::class, 'verify', [GuestOnlyMiddleware::class]],
+    'admin/forgot'                  =>  [AdminController::class, 'forgot', [GuestOnlyMiddleware::class]],
+    'admin/reset'                   =>  [AdminController::class, 'resetPasswordForm', [GuestOnlyMiddleware::class]],
 
-    'admin' =>                          [AdminController::class, 'index', [AuthMiddleware::class]],
+    'admin'                         =>  [AdminController::class, 'index', [AuthMiddleware::class]],
 
-    'admin/products' =>                 [ProductsController::class, 'index', [AuthMiddleware::class]],
-    'admin/products/{id}' =>            [ProductsController::class, 'showSingleProduct', [AuthMiddleware::class]],
+    'admin/products'                =>  [ProductsController::class, 'index', [AuthMiddleware::class]],
+    'admin/products/{id}'           =>  [ProductsController::class, 'showSingleProduct', [AuthMiddleware::class]],
 
-    'admin/categories' =>               [CategoriesController::class, 'index', [AuthMiddleware::class]],
-    'admin/categories/{id}' =>          [CategoriesController::class, 'showSingleCategory', [AuthMiddleware::class]],
-    'admin/discontinued_products' =>             [DiscontinuedController::class, 'index', [AuthMiddleware::class]],
+    'admin/categories'              =>  [CategoriesController::class, 'index', [AuthMiddleware::class]],
+    'admin/categories/{id}'         =>  [CategoriesController::class, 'showSingleCategory', [AuthMiddleware::class]],
+    'admin/discontinued_products'   =>  [DiscontinuedController::class, 'index', [AuthMiddleware::class]],
+
+    'api/fetch-categories'          =>  [CategoriesController::class, 'fetchCategories', [AuthMiddleware::class]],
 ];
 
 $postRoutes = [
