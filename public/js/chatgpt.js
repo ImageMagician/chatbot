@@ -302,7 +302,6 @@ function checkOverflow()  {
 
 function checkScrollPosition() {
     const scrollCheck = parentChat.scrollTop + parentChat.clientHeight;
-    console.log(scrollCheck, chatMessages.scrollHeight);
     if ( scrollCheck >= chatMessages.scrollHeight) {
         scrollButton.classList.add('hidden');
     }
