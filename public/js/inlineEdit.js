@@ -31,8 +31,6 @@ function setEditForm(e) {
     const dbColumn = eSplit[1];
     const id = eSplit[2]
 
-    console.log(dbTable, dbColumn, id);
-
     /** @type {HTMLInputElement} */
     const input1 = document.createElement('input');
 
@@ -62,8 +60,6 @@ function setEditForm(e) {
 
 function finishEdit(item, id, dbTable, dbColumn, content) {
     const fetchUrl = `/admin/${dbTable}/update/${id}`;
-
-    console.log(item, id, dbTable, dbColumn, content);
 
     if (content === item.dataset.originalValue) {
         item.innerHTML = content;
