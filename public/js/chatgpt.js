@@ -99,7 +99,7 @@ async function runSearch () {
             appendMessage('ChatGPT', formattedText);
         } catch (error) {
             console.error('Error communicating with ChatGPT:', error);
-            appendMessage('ChatGPT', 'Oops! Something went wrong.');
+            appendMessage('ChatGPT', `Oops! Something went wrong: ${error.message}` );
         }
     }
 }
@@ -114,24 +114,29 @@ async function sendMessageToChatGPT(message) {
             body: JSON.stringify({ messages: chatHistory })
         });
 
-        if (!response.ok) {
-            throw new Error(`HTTP error: Status: ${response.status}`);
-        }
-
-        // const data = await response.json();
         const data = await response.json();
 
+        if (!response.ok) {
+            const errorMsg = data.error?.message || data.error || 'API request failed';
+            throw new Error(errorMsg);
+        }
+
+        // Successful response handling
         if (data.choices && data.choices[0]?.message?.content) {
             const reply = data.choices[0].message.content;
             chatHistory.push({ role: "assistant", content: reply }); // Save AI response
             return reply;
-        } else {
-            throw new Error("Unexpected response format from API");
+        } else if (data.error) {
+            // Handle OpenAI API errors
+            throw new Error(data.error.message || "API returned an error.");
+        }
+        else {
+            throw new Error('Unexpected response format from API');
         }
     }
     catch(error) {
-        console.error('sendMessageToChatGPT: ', error.stack);
-        return { error: "Failed to fetch data" };
+        console.error('sendMessageToChatGPT error: ', error.stack);
+        return "Sorry, I encountered an error processing your request. Please try again later.";
     }
 }
 

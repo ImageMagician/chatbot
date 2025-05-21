@@ -95,20 +95,23 @@ class ApiController
         // Execute the request
         $response = curl_exec($ch);
 
-        // Handle errors
-        if ($response === false) {
-            http_response_code(500);
-            echo json_encode(['error' => 'cURL failed to fetch data']);
-            exit;
-        }
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 
         // Close the cURL session
         curl_close($ch);
 
-        if (!$response) {
+        if ($httpCode >= 400) {
+            http_response_code($httpCode);
+            echo $response;
+            exit;
+        }
+
+        // Proceed if successful response
+        $responseData = json_decode($response, true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
             http_response_code(500);
-            echo json_encode(['error' => 'cURL failed to fetch data']);
-            return;
+            echo json_encode(['error' => 'Invalid JSON response from API']);
+            exit;
         }
 
         echo $response;
