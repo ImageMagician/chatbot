@@ -4,15 +4,15 @@
     $discontinued = $discontinued ?? array();
     $general_messages = $general_messages ?? array();
 ?>
-<div class="row mb-3">
-    <div class="col-md-4 col-sm-6">
+<div class="row mb-4">
+    <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
         <div class="h-100 bg-light border">
             <div class="flex align-items-center justify-content-between p-3 border-bottom">
                 <h2 class="flex-grow h6 mb-0">CATEGORIES</h2>
                 <a href="/admin/categories" class="btn btn-secondary btn-small">View All</a>
             </div>
             <div class="mx-height-panels">
-                <table class="table table-striped">
+                <table class="table table-striped mb-0">
                      <tbody>
                     <?php foreach ($categories as $category): ?>
                         <tr>
@@ -26,7 +26,7 @@
             </div>
         </div>
     </div>
-    <div class="col-md-4 col-sm-6">
+    <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
         <div class="h-100 bg-light border">
             <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
                 <h2 class="h6 mb-0">
@@ -35,7 +35,7 @@
                 <a href="/admin/products" class="btn btn-secondary btn-small">View All</a>
             </div>
             <div class="mx-height-panels">
-                <table class="table table-striped">
+                <table class="table table-striped mb-0">
                     <tbody>
                     <?php foreach ($products as $product): ?>
                         <tr>
@@ -49,7 +49,7 @@
             </div>
         </div>
     </div>
-    <div class="col-md-4 col-sm-6">
+    <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
         <div class="h-100 bg-light border">
             <div class="flex justify-content-between align-items-center p-3 border-bottom">
                 <h2 class="h6 mb-0">DISCONTINUED PRODUCTS</h2>
@@ -71,7 +71,7 @@
         </div>
     </div>
 </div>
-<div class="row mb-3">
+<div class="row mb-4">
     <div class="col-12">
         <div class="flex align-items-center mb-2">
             <h2 class="flex-grow h4">System Messages</h2>
