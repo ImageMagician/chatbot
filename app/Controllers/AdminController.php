@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use PDO;
+use PDOException;
 use Random\RandomException;
 use PHPMailer\PHPMailer\Exception;
 use PHPMailer\PHPMailer\PHPMailer;
@@ -32,7 +33,7 @@ class AdminController extends Controller
     }
 
     public function login() : void {
-        $this->renderAdminView('login',['title' => "Admin Login"]);
+        $this->renderAdminView('login', ['title' => "Admin Login"]);
     }
 
     public function forgot() : void {
@@ -49,6 +50,19 @@ class AdminController extends Controller
         }
         $this->renderAdminView('resetPassword', ['title' => 'Reset Password', 'email' => $email, 'token' => $token]);
     }
+
+    public function users() : void {
+        $users = $this->getAllUsers();
+        $csrf = $this::generateToken();
+        $_SESSION['csrf'] = $csrf;
+
+        $this->renderAdminView('users', ['title' => 'Admin Users', 'users' => $users, 'csrf' => $csrf]);
+    }
+
+
+    /*
+     * METHODS
+     */
 
     public function passwordResetProcess() : void {
         $email            = $_POST['email'] ?? '';
@@ -179,13 +193,6 @@ class AdminController extends Controller
         ];
         Flash::set('success','You are now logged in.');
 
-//        $token = $this->generateToken();
-
-//        $stmt = $this->pdo->prepare("INSERT INTO `user_login_tokens` (`user_id`, `token`) VALUES (:id, :token) on duplicate key update `token` = :token");
-//        $stmt->execute(['id' => $_SESSION['admin_id'], 'token' => $token]);
-//
-//        setcookie('lefaqadmin', $token, time() + (86400 * 30), "/");
-
         header('location: /admin');
     }
 
@@ -193,6 +200,59 @@ class AdminController extends Controller
         unset($_SESSION['user']);
         header("location: /admin/login");
         exit;
+    }
+
+    public function addNewUser() {
+        $firstName = $_POST['firstName'] ?? '';
+        $lastName = $_POST['lastName'] ?? '';
+        $email = $_POST['email'] ?? '';
+        $csrf = $_POST['csrf'] ?? '';
+
+        if (empty($email) || empty($firstName) || empty($lastName) || empty($csrf) || $csrf !== $_SESSION['csrf']) {
+            Flash::set('error','Please make sure all fields are filled out.');
+            header('location:/admin/users');
+            exit;
+        }
+
+        $userCheck = $this->getSingleUser($email);
+        if (!empty($userCheck)) {
+            Flash::set('error','The email account ' . $email . ' is already registered.');
+            header('location:/admin/users');
+            exit;
+        }
+
+        $stmt = $this->pdo()->prepare('INSERT INTO `users` (first_name, last_name, email) VALUES (:firstName, :lastName, :email)');
+        $stmt->bindParam(':firstName', $firstName);
+        $stmt->bindParam(':lastName', $lastName);
+        $stmt->bindParam(':email', $email);
+        if (!$stmt->execute()) {
+            Flash::set('error','There was an error sending email.');
+        }
+        else {
+            Flash::set('success', 'New user has been created.');
+        }
+        header('location:/admin/users');
+    }
+
+    public function deleteUser() : void {
+        $id = $_POST['id'] ?? '';
+        $csrf = $_POST['csrf'] ?? '';
+
+        if (empty($id) || empty($csrf) || $csrf !== $_SESSION['csrf']) {
+            Flash::set('error','Please make sure all fields are filled out.');
+            header('location:/admin/users');
+            exit;
+        }
+
+        try {
+            $stmt = $this->pdo()->prepare('DELETE FROM `users` WHERE `id` = :id');
+            $stmt->execute(['id' => $id]);
+            Flash::set('success','User has been deleted.');
+        }
+        catch (PDOException $e) {
+            Flash::set('The user could not be deleted: ',$e->getMessage());
+        }
+        header('location:/admin/users');
     }
 
     public function sendEmailVerification($user, $subject, $msg) :bool {

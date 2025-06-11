@@ -4,6 +4,7 @@ use App\Controllers\CategoriesController;
 use App\Controllers\DiscontinuedController;
 use App\Controllers\HomeController;
 use App\Controllers\AdminController;
+use App\Controllers\UsersController;
 use App\Middleware\AuthMiddleware;
 use App\Middleware\GuestOnlyMiddleware;
 use App\Controllers\ApiController;
@@ -24,6 +25,7 @@ $getRoutes = [
     'admin/reset'                   =>  [AdminController::class, 'resetPasswordForm', [GuestOnlyMiddleware::class]],
 
     'admin'                         =>  [AdminController::class, 'index', [AuthMiddleware::class]],
+    'admin/users'                   =>  [AdminController::class, 'users', [AuthMiddleware::class]],
 
     'admin/products'                =>  [ProductsController::class, 'index', [AuthMiddleware::class]],
     'admin/products/{id}'           =>  [ProductsController::class, 'showSingleProduct', [AuthMiddleware::class]],
@@ -37,36 +39,40 @@ $getRoutes = [
 
 $postRoutes = [
     // Proxy file for ChatGPT processing
-    'api/proxy' =>                      [ApiController::class, 'proxy'],
+    'api/proxy'                         => [ApiController::class, 'proxy'],
 
-    'admin/signin' =>                   [AdminController::class, 'userLogin'],
-    'admin/logout' =>                   [AdminController::class, 'userLogout'],
-    'admin/forgot/process' =>           [AdminController::class, 'passwordResetEmail', [GuestOnlyMiddleware::class]],
-    'admin/reset/process' =>            [AdminController::class, 'passwordResetProcess', [GuestOnlyMiddleware::class]],
+    'admin/signin'                      => [AdminController::class, 'userLogin'],
+    'admin/logout'                      => [AdminController::class, 'userLogout'],
+    'admin/forgot/process'              => [AdminController::class, 'passwordResetEmail', [GuestOnlyMiddleware::class]],
+    'admin/reset/process'               => [AdminController::class, 'passwordResetProcess', [GuestOnlyMiddleware::class]],
 
-    'admin/system_message/new' =>       [MessagesController::class, 'newSystemMessage', [AuthMiddleware::class]],
-    'admin/system_message/edit' =>      [MessagesController::class, 'editSystemMessage', [AuthMiddleware::class]],
-    'admin/system_message/delete' =>    [MessagesController::class, 'deleteSystemMessage', [AuthMiddleware::class]],
+    'admin/system_message/new'          => [MessagesController::class, 'newSystemMessage', [AuthMiddleware::class]],
+    'admin/system_message/edit'         => [MessagesController::class, 'editSystemMessage', [AuthMiddleware::class]],
+    'admin/system_message/delete'       => [MessagesController::class, 'deleteSystemMessage', [AuthMiddleware::class]],
 
     'admin/general_messages/new'         => [SystemPromptsController::class, 'store', [AuthMiddleware::class]],
     'admin/general_messages/update/{id}' => [SystemPromptsController::class, 'edit', [AuthMiddleware::class]],
     'admin/general_messages/delete/{id}' => [SystemPromptsController::class, 'delete', [AuthMiddleware::class]],
 
+    // Users
+    'admin/users/new'                   => [AdminController::class, 'addNewUser', [AuthMiddleware::class]],
+    'admin/users/delete'                => [AdminController::class, 'deleteUser', [AuthMiddleware::class]],
+
     // Products
-    'admin/products/new' =>             [ProductsController::class, 'store', [AuthMiddleware::class]],
-    'admin/products/update/{id}' =>     [ProductsController::class, 'editProduct', [AuthMiddleware::class]],
-    'admin/products/delete/{id}' =>          [ProductsController::class, 'delete', [AuthMiddleware::class]],
+    'admin/products/new'                => [ProductsController::class, 'store', [AuthMiddleware::class]],
+    'admin/products/update/{id}'        => [ProductsController::class, 'editProduct', [AuthMiddleware::class]],
+    'admin/products/delete/{id}'        => [ProductsController::class, 'delete', [AuthMiddleware::class]],
 
     // Specifications
-    'admin/specifications/new' =>                 [ProductsController::class, 'addProductSpec', [AuthMiddleware::class]],
-    'admin/specifications/update/{id}' =>         [ProductsController::class, 'editProductSpec', [AuthMiddleware::class]],
-    'admin/specifications/delete/{id}' =>         [ProductsController::class, 'deleteProductSpec', [AuthMiddleware::class]],
+    'admin/specifications/new'          => [ProductsController::class, 'addProductSpec', [AuthMiddleware::class]],
+    'admin/specifications/update/{id}'  => [ProductsController::class, 'editProductSpec', [AuthMiddleware::class]],
+    'admin/specifications/delete/{id}'  => [ProductsController::class, 'deleteProductSpec', [AuthMiddleware::class]],
 
     // Categories
-    'admin/categories/new' =>           [CategoriesController::class, 'store', [AuthMiddleware::class]],
-    'admin/categories/edit/{id}' =>     [CategoriesController::class, 'edit', [AuthMiddleware::class]],
-    'admin/categories/update/{id}' =>   [CategoriesController::class, 'update', [AuthMiddleware::class]],
-    'admin/categories/delete/{id}' =>   [CategoriesController::class, 'delete', [AuthMiddleware::class]],
+    'admin/categories/new'              => [CategoriesController::class, 'store', [AuthMiddleware::class]],
+    'admin/categories/edit/{id}'        => [CategoriesController::class, 'edit', [AuthMiddleware::class]],
+    'admin/categories/update/{id}'      => [CategoriesController::class, 'update', [AuthMiddleware::class]],
+    'admin/categories/delete/{id}'      => [CategoriesController::class, 'delete', [AuthMiddleware::class]],
 
     // Discontinued
     'admin/discontinued_products/new' =>         [DiscontinuedController::class, 'store', [AuthMiddleware::class]],
