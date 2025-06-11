@@ -6,7 +6,7 @@
 ?>
 <div class="row mb-3">
     <div class="col-md-4 col-sm-6">
-        <div class="bg-light border">
+        <div class="h-100 bg-light border">
             <div class="flex align-items-center justify-content-between p-3 border-bottom">
                 <h2 class="flex-grow h6 mb-0">CATEGORIES</h2>
                 <a href="/admin/categories" class="btn btn-secondary btn-small">View All</a>
@@ -27,7 +27,7 @@
         </div>
     </div>
     <div class="col-md-4 col-sm-6">
-        <div class="bg-light border">
+        <div class="h-100 bg-light border">
             <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
                 <h2 class="h6 mb-0">
                     PRODUCTS
@@ -50,7 +50,7 @@
         </div>
     </div>
     <div class="col-md-4 col-sm-6">
-        <div class="bg-light border">
+        <div class="h-100 bg-light border">
             <div class="flex justify-content-between align-items-center p-3 border-bottom">
                 <h2 class="h6 mb-0">DISCONTINUED PRODUCTS</h2>
                 <a href="/admin/discontinued_products" class="btn btn-secondary btn-small">View All</a>
