@@ -177,7 +177,7 @@ class AdminController extends Controller
             'last_name' => $user['last_name'],
             'email' > $email
         ];
-        Flash::set('success','you are now logged in');
+        Flash::set('success','You are now logged in.');
 
 //        $token = $this->generateToken();
 
