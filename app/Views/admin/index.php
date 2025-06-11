@@ -1,7 +1,10 @@
 <?php
-
+    $categories = $categories ?? array();
+    $products = $products ?? array();
+    $discontinued = $discontinued ?? array();
+    $general_messages = $general_messages ?? array();
 ?>
-<div class="row">
+<div class="row mb-3">
     <div class="col-md-4 col-sm-6">
         <div class="h-100 bg-light border">
             <div class="flex align-items-center justify-content-between p-3 border-bottom">
@@ -68,11 +71,11 @@
         </div>
     </div>
 </div>
-<div class="row my-3">
+<div class="row mb-3">
     <div class="col-12">
         <div class="flex align-items-center mb-2">
             <h2 class="flex-grow h4">System Messages</h2>
-            <button id="addNew" class="new-button btn btn-secondary btn-small" id="newSystemMessage" title="Add a new system message" aria-label="Add a new system message">
+            <button id="addNew" class="new-button btn btn-secondary btn-small" title="Add a new system message" aria-label="Add a new system message">
                 New Message
             </button>
         </div>
@@ -95,7 +98,7 @@
             <?php foreach ($general_messages as $message): ?>
                 <tr>
                     <td style="white-space: nowrap">
-                        <form class="deleteButton" action="/admin/general_messages/delete/<?php echo $message['id'] ?>" method="post" class="inline-block">
+                        <form class="deleteButton inline-block" action="/admin/general_messages/delete/<?php echo $message['id'] ?>" method="post">
                             <input type="hidden" name="csrf" value="<?php echo $_SESSION['csrf']; ?>">
                             <button type="submit" name="submit" class="btn btn-secondary btn-small btn-square"><i class="local-delete"></i></button>
                         </form>
