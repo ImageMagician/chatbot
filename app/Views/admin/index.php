@@ -3,17 +3,18 @@
 ?>
 <div class="row">
     <div class="col-md-4 col-sm-6">
-        <div class="h-100 bg-light border rounded-3 mb-3 mb-md-3 py-3 px-4">
-            <div class="flex align-items-center">
-                <h2 class="flex-grow h4"><a href="/admin/categories" class="text-decoration-none">Categories</a></h2>
+        <div class="h-100 bg-light border">
+            <div class="flex align-items-center justify-content-between p-3 border-bottom">
+                <h2 class="flex-grow h6 mb-0">CATEGORIES</h2>
+                <a href="/admin/categories" class="btn btn-secondary btn-small" style="font-size:0.675rem">VIEW ALL</a>
             </div>
-            <div class="mx-height-300">
+            <div class="mx-height-panels">
                 <table class="table table-striped">
                      <tbody>
                     <?php foreach ($categories as $category): ?>
                         <tr>
                             <td id="category_<?php echo $category['id'] ?>">
-                                <?php echo $category['category_name'] ?>
+                                <a href="/admin/products/<?= $category['id'] ?>" class="text-decoration-none"><?php echo $category['category_name'] ?></a>
                             </td>
                         </tr>
                     <?php endforeach; ?>
@@ -23,33 +24,41 @@
         </div>
     </div>
     <div class="col-md-4 col-sm-6">
-        <div class="h-100 bg-light border rounded-3 mb-3 mb-md-3 py-3 px-4">
-            <h2 class="h4"><a href="/admin/products" class="text-decoration-none">Products</a></h2>
-            <div class="mx-height-300">
-            <table class="table table-striped">
-                <tbody>
-                <?php foreach ($products as $product): ?>
-                    <tr>
-                        <td id="productTitle_<?php echo $product['id'] ?>">
-                            <?php echo $product['product_name'] ?>
-                        </td>
-                    </tr>
-                <?php endforeach ?>
-                </tbody>
-            </table>
+        <div class="h-100 bg-light border">
+            <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
+                <h2 class="h6 mb-0">
+                    PRODUCTS
+                </h2>
+                <a href="/admin/products" class="btn btn-secondary btn-small" style="font-size:0.675rem">VIEW ALL</a>
+            </div>
+            <div class="mx-height-panels">
+                <table class="table table-striped">
+                    <tbody>
+                    <?php foreach ($products as $product): ?>
+                        <tr>
+                            <td id="productTitle_<?php echo $product['id'] ?>">
+                                <a class="text-decoration-none" href="/admin/products/<?= $product['id'] ?>"><?php echo $product['product_name'] ?></a>
+                            </td>
+                        </tr>
+                    <?php endforeach ?>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
     <div class="col-md-4 col-sm-6">
-        <div class="h-100 bg-light border rounded-3 mb-3 mb-md-3 py-3 px-4">
-            <h2 class="h4"><a href="/admin/discontinued_products" class="text-decoration-none">Discontinued Products</a></h2>
-            <div class="mx-height-300">
-                <table class="table table-striped">
+        <div class="h-100 bg-light border mb-3 mb-md-3">
+            <div class="flex justify-content-between align-items-center p-3 border-bottom">
+                <h2 class="h6 mb-0">DISCONTINUED PRODUCTS</h2>
+                <a href="/admin/discontinued_products" class="btn btn-secondary btn-small" style="font-size:0.675rem">VIEW ALL</a>
+            </div>
+            <div class="mx-height-panels">
+                <table class="table table-striped mb-0">
                     <tbody>
                         <?php foreach ($discontinued as $dis): ?>
                         <tr>
                             <td>
-                                <?php echo $dis['product_name'] ?>
+                                <a href="/admin/products/<?= $dis['id'] ?>" class="text-decoration-none"><?php echo $dis['product_name'] ?></a>
                             </td>
                         </tr>
                         <?php endforeach ?>
