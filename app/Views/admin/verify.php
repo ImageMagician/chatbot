@@ -1,4 +1,7 @@
 <?php
+
+use App\Controllers\UsersController;
+
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
@@ -9,7 +12,7 @@ if (!$_GET['token'] && !$_GET['email']) {
 
 require_once __DIR__ . '/../src/Users.php';
 require_once __DIR__ . '/../src/Csrf.php';
-$User = new Users();
+$User = new UsersController();
 $Csrf = new Csrf();
 
 $user = $User->userEmailVerification($_GET['email'], $_GET['token']);
@@ -46,7 +49,7 @@ No user found. Please review your email verification link and try again.
         <?php echo $_SESSION['error']; ?>
     </p>
 <?php endif; ?>
-<form action="process.php" method="post">
+<form action="" method="post">
     <p>
         <label for="email">Email</label>
         <input type="text" id="email" name="email" value="<?php echo $user['email'] ?>" readonly tabindex="2">
