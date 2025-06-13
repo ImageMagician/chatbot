@@ -1,5 +1,14 @@
 :root {
-    --bs-lion-orange: #ffcf51;
+    --bg-lion-orange: #ffcf51;
+    --bg-gray-900: rgb(230,230,230);
+    --bg-gray-800: rgb(205,205,205);
+    --bg-gray-700: rgb(180,180,180);
+    --bg-gray-600: rgb(155,155,155);
+    --bg-gray-500: rgb(130,130,130);
+    --bg-gray-400: rgb(105,105,105);
+    --bg-gray-300: rgb(80,80,80);
+    --bg-gray-200: rgb(55,55,55);
+    --bg-gray-100: rgb(30,30,30);
 }
 
 .container {
@@ -63,11 +72,11 @@
 .breadcrumb {
     padding:.75rem 1rem;
     border-radius:.4125rem;
-    --bs-breadcrumb-bg: var(--bs-gray-200);
+    --bg-breadcrumb---bg: var(--bg-gray-200);
     font-size:.875rem;
 }
 .breadcrumb-item+.breadcrumb-item::before {
-    content: var(--bs-breadcrumb-divider, "\203A");
+    content: var(--bg-breadcrumb-divider, "\203A");
 }
 .breadcrumb a {
     text-decoration: none;
@@ -75,24 +84,24 @@
 
 .btn-secondary {
     background: white;
-    border-color: var(--bs-gray-400);
-    color: var(--bs-gray-600);
+    border-color: var(--bg-gray-600);
+    color: var(--bg-gray-600);
 }
 
 .btn-secondary:hover {
-    background: var(--bs-gray-200);
-    border-color: var(--bs-gray-400);
+    background: var(--bg-gray-800);
+    border-color: var(--bg-gray-400);
     color: black;
 }
 
 .btn-simple {
     background:transparent;
     border-color:transparent;
-    color: var(--bs-gray-600);
+    color: var(--bg-gray-600);
 }
 
 .btn-simple:hover {
-    background:var(--bs-gray-400);
+    background:var(--bg-gray-400);
     color: black;
 }
 
@@ -106,7 +115,7 @@
     padding: .375em !important;
     width:1.625rem !important;
     height:1.625rem !important;
-    color: var(--bs-gray-600);
+    color: var(--bg-gray-600);
     font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -120,7 +129,7 @@
  * ------------ */
 
 td.noEdit {
-    color: var(--bs-gray-600);
+    color: var(--bg-gray-600);
 }
 .editable {
     cursor:pointer;
@@ -132,7 +141,7 @@ td.noEdit {
     font-family:Arial, Helvetica, 'sans-serif';
     margin-left: .375rem;
     font-size: .75em;
-    color: var(--bs-gray-600);
+    color: var(--bg-gray-600);
     visibility: hidden;
     display: inline-block;
 }
@@ -145,8 +154,8 @@ td.noEdit {
     display: none;
 }
 
-.bg-lion-orange {
-    background-color: var(--bs-lion-orange);
+.--bg-lion-orange {
+    background-color: var(--bg-lion-orange);
 }
 
 .w-15 {
@@ -154,7 +163,7 @@ td.noEdit {
 }
 
 #addNewForm {
-    border:3px solid var(--bs-lion-orange);
+    border:3px solid var(--bg-lion-orange);
 }
 
 .local-edit:after {

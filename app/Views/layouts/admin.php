@@ -14,21 +14,38 @@ use App\Controllers\Controller;
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title><?php echo ($title) ?? 'Admin Portal' ?></title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="/css/admin.css">
 </head>
 <body>
     <main class="px-3 pb-5">
         <div class="container">
-            <div class="d-flex justify-content-between align-items-center py-3">
-                <h1 class="h3">ChatGPT Admin Portal</h1>
+            <nav class="navbar navbar-expand w-100">
+                <h1 class="navbar-brand h3">ChatGPT Admin Portal</h1>
                 <?php if (!empty($_SESSION['user'])) : ?>
-                <form action="/admin/logout" method="post">
-                    <button type="submit" class="btn btn-primary">Logout</button>
-                </form>
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item dropdown">
+                            <a href="#"
+                               id="userDropDown"
+                               class="nav-link dropdown-toggle"
+                               role="button"
+                               data-toggle="dropdown"
+                               aria-haspopup="true"
+                               aria-expanded="false">
+                                <?= $_SESSION['user']['first_name']; ?>
+                                <?= $_SESSION['user']['last_name']; ?>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropDown">
+                                <a class="dropdown-item" href="/admin/users">Users</a>
+                               <form class="form-inline dropdown-item" action="/admin/logout" method="post">
+                                    <input type="submit" class="d-block border-0 w-100 bg-transparent text-start pl-0" style="padding-right:100%" value="Logout">
+                                </form>
+                           </div>
+                        </li>
+                    </ul>
                 <?php endif; ?>
-            </div>
+            </nav>
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
 
@@ -62,6 +79,12 @@ use App\Controllers\Controller;
             <?php echo $content ?>
         </div>
     </main>
-    <?php //  <script type="text/javascript" src="/js/admin.js"></script> ?>
-</body>
+    <!-- jQuery (required for Bootstrap 4) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+
+    <!-- Popper.js (needed for dropdown positioning) -->
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </html>
