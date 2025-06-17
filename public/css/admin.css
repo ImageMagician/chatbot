@@ -91,7 +91,7 @@
 .btn-secondary:hover {
     background: var(--bg-gray-300) !important;
     border-color: var(--bg-gray-400) !important;
-    color: black !important;
+    color: var(--bg-gray-300) !important;
 }
 
 .btn-simple {
