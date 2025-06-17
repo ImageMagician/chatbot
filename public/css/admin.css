@@ -83,15 +83,15 @@
 }
 
 .btn-secondary {
-    background: white;
-    border-color: var(--bg-gray-600);
-    color: var(--bg-gray-600);
+    background: transparent !important;
+    border-color: var(--bg-gray-800) !important;
+    color: var(--bg-gray-600) !important;
 }
 
 .btn-secondary:hover {
-    background: var(--bg-gray-800);
-    border-color: var(--bg-gray-400);
-    color: black;
+    background: var(--bg-gray-300) !important;
+    border-color: var(--bg-gray-400) !important;
+    color: black !important;
 }
 
 .btn-simple {
