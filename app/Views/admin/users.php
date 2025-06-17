@@ -9,14 +9,16 @@
             </div>
             <div id="newUserForm" class="d-none mb-4">
                 <form action="/admin/users/new" method="post" class="border p-3">
-                    <p class="form-group">
-                        <label class="mb-2" for="first_name">First Name</label>
-                        <input type="text" id="first_name" name="firstName" class="form-control">
-                    </p>
-                    <p class="form-group">
-                        <label class="mb-2" for="last_name">Last Name</label>
-                        <input type="text" id="last_name" name="lastName" class="form-control">
-                    </p>
+                    <div class="row">
+                        <div class="col-sm-6 form-group mb-3">
+                            <label class="mb-2" for="first_name">First Name</label>
+                            <input type="text" id="first_name" name="firstName" class="form-control">
+                        </div>
+                        <div class="col-sm-6 form-group mb-3">
+                            <label class="mb-2" for="last_name">Last Name</label>
+                            <input type="text" id="last_name" name="lastName" class="form-control">
+                        </div>
+                    </div>
                     <p class="form-group">
                         <label class="mb-2" for="email">Email</label>
                         <input type="text" id="email" name="email" class="form-control">
@@ -33,11 +35,13 @@
                 <?php foreach ($users as $user) : ?>
                 <tr>
                     <td>
-                        <form action="/admin/users/delete" method="post">
+                        <?php if ($_SESSION['user']['id'] !== $user['id']) : ?>
+                        <form class="formUserDelete" action="/admin/users/delete" method="post">
                             <input type="hidden" name="id" value="<?= $user['id'] ?>">
                             <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
                             <button type="submit" class="btn btn-secondary btn-square btn-small local-delete" aria-label="Delete user with the email of <?= $user['email'] ?>"></button>
                         </form>
+                        <?php endif; ?>
                     </td>
                     <td>
                         <?php echo $user['first_name'] ?>
@@ -63,5 +67,18 @@
 
     function newUserFormDisplay() {
         document.getElementById('newUserForm').classList.toggle('d-none');
+    }
+
+    const allForms = document.querySelectorAll('form.formUserDelete');
+
+    allForms.forEach(form => {
+        form.addEventListener('submit', confirmDeletion);
+    });
+
+    function confirmDeletion(event) {
+        const confirmed = confirm('Are you sure you want to delete this user?');
+        if (!confirmed) {
+            event.preventDefault(); // cancel the form submission
+        }
     }
 </script>

@@ -1,13 +1,4 @@
 <?php
-use App\Controllers\Controller;
-
-// Generate CSRF token on each  admin page
-$controller = new Controller;
-try {
-    $_SESSION['csrf'] = $controller->generateToken();
-} catch (\Exception $e) {
-    echo $e->getMessage();
-}
 ?>
 <div class="row justify-content-center">
     <div class="col-md-6">
@@ -20,7 +11,7 @@ try {
             </p>
             <p>
                 <input type="hidden" name="csrf" value="<?php echo $_SESSION['csrf'] ?>">
-                <button type="submit" name="submit" class="btn btn-primary">Log In</button>
+                <button type="submit" name="submit" class="btn btn-primary">Send Reset Email</button>
             </p>
         </form>
     </div>
