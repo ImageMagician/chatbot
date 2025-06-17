@@ -14,7 +14,7 @@
         </div>
         <div class="form-group mb-3">
             <label for="category"><strong>Category</strong></label>
-            <select name="category" id="category" class="form-select">
+            <select name="category" id="category" class="form-control">
                 <option value="">Please select...</option>
                 <?php foreach ($categories as $category) : ?>
                     <option value="<?php echo $category['id'] ?>"><?php echo $category['category_name'] ?></option>

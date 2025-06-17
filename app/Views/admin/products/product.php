@@ -6,7 +6,7 @@
             <h1 id="products-product_name-<?php echo $product['id'] ?>" class="h3 flex-grow editable"><?php echo $product['product_name'] ?></h1>
             <form class="deleteButton" action="/admin/products/delete/<?php echo $product['id'] ?>" method="post">
                 <input type="hidden" name="csrf" value="<?php echo $_SESSION['csrf']; ?>">
-                <button type="submit" class="btn btn-secondary btn-small me-3">Delete</button>
+                <button type="submit" class="btn btn-secondary btn-small mr-2">Delete</button>
             </form>
             <button id="addNewSpec" class="btn btn-secondary btn-small">New Spec</button>
         </div>

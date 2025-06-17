@@ -65,7 +65,7 @@ class CategoriesController extends Controller
         }
 
         $cat = $this->getSingleCategory($id);
-        if (!$cat) {
+        if ( empty( $cat ) ) {
             Flash::set('error', 'Category does not exist.');
             header('location: /admin/categories');
             exit;
@@ -86,7 +86,7 @@ class CategoriesController extends Controller
     public function delete($id) : void {
         // Check if the category exists
         $cat = $this->getSingleCategory($id);
-        if (!$cat) {
+        if ( empty( $cat ) ) {
             Flash::set('error', 'Category does not exist.');
             header('location: /admin/categories');
             exit;
@@ -125,18 +125,12 @@ class CategoriesController extends Controller
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    private function getSingleCategory($id) :bool {
-        $stmt = $this->pdo()->prepare("SELECT count(*) as `count` FROM categories WHERE id = :id");
+    private function getSingleCategory($id) : array {
+        $stmt = $this->pdo()->prepare("SELECT * FROM categories WHERE id = :id");
         $stmt->bindValue(':id', $id);
         $stmt->execute();
-        $count = $stmt->fetch(PDO::FETCH_ASSOC)['count'];
 
-        if ($count > 0) {
-            return true;
-        }
-        else {
-            return false;
-        }
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
     public function fetchCategories() : array {

@@ -17,7 +17,7 @@
                     <?php foreach ($categories as $category): ?>
                         <tr>
                             <td id="category_<?php echo $category['id'] ?>">
-                                <a href="/admin/categories/<?= $category['id'] ?>" class="text-decoration-none"><?php echo $category['category_name'] ?></a>
+                                <?php echo $category['category_name'] ?>
                             </td>
                         </tr>
                     <?php endforeach; ?>

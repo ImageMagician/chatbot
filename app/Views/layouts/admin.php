@@ -5,6 +5,9 @@
 use App\Core\Flash;
 use App\Controllers\Controller;
 
+$title = $title ?? '';
+$content = $content ?? '';
+
 ?>
 <!doctype html>
 <html lang="en">
@@ -60,7 +63,7 @@ use App\Controllers\Controller;
                         <?php $crumb .= '/' . $segment; ?>
                         <li class="breadcrumb-item"><a href="<?= $crumb ?>"><?php echo $segDisplay ?></a></li>
                     <?php else : ?>
-                        <li class="breadcrumb-item active" aria-current="page"><span><?php echo $segDisplay ?></span></li>
+                        <li class="breadcrumb-item active" aria-current="page"><span><?= $segDisplay ?></span></li>
                     <?php endif; ?>
                 <?php endforeach; ?>
                 </ol>

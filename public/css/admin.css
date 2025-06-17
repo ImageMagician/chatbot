@@ -101,7 +101,7 @@
 }
 
 .btn-simple:hover {
-    background:var(--bg-gray-400);
+    background:var(--bg-gray-800);
     color: black;
 }
 
