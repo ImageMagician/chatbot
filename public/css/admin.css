@@ -89,9 +89,9 @@
 }
 
 .btn-secondary:hover {
-    background: var(--bg-gray-300) !important;
-    border-color: var(--bg-gray-400) !important;
-    color: var(--bg-gray-300) !important;
+    background: var(--bg-gray-800) !important;
+    border-color: var(--bg-gray-600) !important;
+    color: var(--bg-gray-400) !important;
 }
 
 .btn-simple {
