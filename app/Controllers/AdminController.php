@@ -33,6 +33,7 @@ class AdminController extends Controller
     }
 
     public function login() : void {
+        $_SESSION['csrf'] = Controller::generateToken();
         $this->renderAdminView('login', ['title' => "Admin Login"]);
     }
 
