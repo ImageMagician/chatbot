@@ -3,11 +3,15 @@
 namespace App\Controllers;
 
 use App\Core\Database;
+Use App\Controllers\MessagesController;
 use PDO;
 
 class ApiController
 {
 
+    /*
+     * The proxy function is what pulls all system prompts to help build the response to the user's question
+     */
     public function proxy(): void
     {
         // Get the home URL to block outside queries
