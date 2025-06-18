@@ -120,6 +120,7 @@ class AdminController extends Controller
         $password         = $_POST['password'] ?? '';
         $confirm_password = $_POST['confirm_password'] ?? '';
         $csrf             = $_POST['csrf'] ?? '';
+        $token             = $_GET['token'] ?? '';
 
         $err = false;
 
