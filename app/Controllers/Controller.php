@@ -30,11 +30,15 @@ class Controller
         include __DIR__ . "/../Views/layouts/admin.php";
     }
 
-    /**
-     * @throws RandomException
-     */
     public static function generateToken() : string {
-        return bin2hex(random_bytes(32));
+        try {
+            $bytes = random_bytes( 32 );
+            $token = bin2hex( $bytes );
+        }
+        catch ( RandomException $e ) {
+            return "Could not generate random token: " . $e->getMessage();
+        }
+        return $token;
     }
 
     protected function pdo() : PDO {
