@@ -41,7 +41,7 @@ class Controller
         return $token;
     }
 
-    protected function pdo() : PDO {
+    static function pdo() : PDO {
         return Database::getConnection();
     }
 }

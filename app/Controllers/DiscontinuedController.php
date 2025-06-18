@@ -12,7 +12,7 @@ use PDOException;
 class DiscontinuedController extends Controller
 {
     public function index() : void {
-        $stmt = $this->pdo()->prepare("select * from discontinued_products");
+        $stmt = self::pdo()->prepare("select * from discontinued_products");
         $stmt->execute();
         $discontinued = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -24,7 +24,7 @@ class DiscontinuedController extends Controller
 
         // Find an existing product
         try{
-            $stmt = $this->pdo()->prepare("SELECT * FROM products WHERE id = :id");
+            $stmt = self::pdo()->prepare("SELECT * FROM products WHERE id = :id");
             $stmt->bindParam(':id', $_POST['product']);
             $stmt->execute();
             $product = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -36,7 +36,7 @@ class DiscontinuedController extends Controller
         }
 
         try {
-            $stmt = $this->pdo()->prepare("INSERT INTO discontinued_products (product_name) VALUES (:product_name)");
+            $stmt = self::pdo()->prepare("INSERT INTO discontinued_products (product_name) VALUES (:product_name)");
             $stmt->bindParam(':product_name', $product['product_name']);
             $stmt->execute();
         }
@@ -47,7 +47,7 @@ class DiscontinuedController extends Controller
         }
 
         try {
-            $stmt = $this->pdo()->prepare("DELETE FROM products WHERE id = :id");
+            $stmt = self::pdo()->prepare("DELETE FROM products WHERE id = :id");
             $stmt->bindParam(':id', $_POST['product']);
             $stmt->execute();
         }
@@ -96,7 +96,7 @@ class DiscontinuedController extends Controller
             exit;
         }
         try {
-            $stmt = $this->pdo()->prepare("DELETE FROM discontinued_products WHERE id = :id");
+            $stmt = self::pdo()->prepare("DELETE FROM discontinued_products WHERE id = :id");
             $stmt->bindParam(':id', $id, PDO::PARAM_INT);
             $stmt->execute();
             Flash::set('success','Product deleted successfully');
@@ -115,13 +115,13 @@ class DiscontinuedController extends Controller
             throw new Exception("invalid column key: $column");
         }
 
-        $stmt = $this->pdo()->prepare("SELECT count(*) as count FROM `discontinued_products` WHERE `id` = :id");
+        $stmt = self::pdo()->prepare("SELECT count(*) as count FROM `discontinued_products` WHERE `id` = :id");
         $stmt->bindParam(':id', $id);
         $stmt->execute();
         $count = $stmt->fetch(PDO::FETCH_ASSOC)['count'];
 
         if ($count > 0) {
-            $stmt = $this->pdo()->prepare("UPDATE `discontinued_products` SET `$column` = :value WHERE `id` = :id");
+            $stmt = self::pdo()->prepare("UPDATE `discontinued_products` SET `$column` = :value WHERE `id` = :id");
             $stmt->bindParam(':id', $id);
             $stmt->bindParam(':value', $value);
             return $stmt->execute();

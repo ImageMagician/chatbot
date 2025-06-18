@@ -1,14 +1,13 @@
 <?php
 namespace App\Controllers;
 
-use App\Core\Flash;
 use Exception;
 use PDO;
 
 class MessagesController extends Controller {
 
-    public function defineApiKey() : string {
-        $stmt = $this->pdo()->prepare("SELECT * FROM `api_key` where `name` = :name");
+    static function defineApiKey() : string {
+        $stmt = self::pdo()->prepare("SELECT * FROM `api_key` where `name` = :name");
         $stmt->bindValue(':name', 'openai');
         $stmt->execute();
 
@@ -27,7 +26,7 @@ class MessagesController extends Controller {
              ORDER BY c.id, p.id, s.id
         ";
 
-        $stmt = $this->pdo()->prepare($sql);
+        $stmt = self::pdo()->prepare($sql);
         $stmt->execute();
         $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -74,7 +73,7 @@ class MessagesController extends Controller {
     }
 
     public function getGeneralMessages() : array {
-        $stmt = $this->pdo()->prepare("SELECT * FROM `general_messages`");
+        $stmt = self::pdo()->prepare("SELECT * FROM `general_messages`");
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -111,7 +110,7 @@ class MessagesController extends Controller {
 
     public function getProducts() : array {
         $sql = "SELECT * FROM  `products`";
-        $stmt = $this->pdo()->query($sql);
+        $stmt = self::pdo()->query($sql);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -143,7 +142,7 @@ class MessagesController extends Controller {
 
     public function getDiscontinuedProducts() : array
     {
-        $stmt = $this->pdo()->query("SELECT * FROM `discontinued_products`");
+        $stmt = self::pdo()->query("SELECT * FROM `discontinued_products`");
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -163,7 +162,7 @@ class MessagesController extends Controller {
 
     public function getDocumentUploads() : array|bool {
         try {
-            $stmt = $this->pdo()->prepare("SELECT * FROM `pdf_files`");
+            $stmt = self::pdo()->prepare("SELECT * FROM `pdf_files`");
             $stmt->execute();
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
