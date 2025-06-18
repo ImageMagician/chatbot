@@ -72,64 +72,6 @@ class MessagesController extends Controller {
 
         return $categories;
     }
-    public function newCategoriesProductsSpecs() : array {
-        $sql = "
-             SELECT c.id AS category_id, c.category_name AS category_name, 
-                   p.id AS product_id, p.product_name AS product_name, p.product_link AS product_link,
-                   s.id as spec_id, s.spec_key, s.spec_value
-             FROM categories c
-             LEFT JOIN products p ON c.id = p.category
-             LEFT JOIN specifications s ON p.id = s.product
-             ORDER BY c.id, p.id, s.id
-        ";
-
-        $stmt = $this->pdo()->prepare($sql);
-        $stmt->execute();
-        $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-        $categories = [];
-
-        foreach($results as $row) {
-            $category_id = $row['category_id'];
-            $product_id = $row['product_id'];
-
-            // Add category if it doesn't exist
-            if (!isset($categories[$category_id])) {
-                $categories[$category_id] = [
-                    'id' => $category_id,
-                    'name' => $row['category_name'],
-                    'products' => [],
-                ];
-            }
-
-            // Add product if it doesn't exist
-            if ($product_id) {
-                if (!isset($categories[$category_id]['products'][$product_id])) {
-                    $categories[$category_id]['products'][$product_id] = [
-                        'id' => $product_id,
-                        'name' => $row['product_name'],
-                        'link' => $row['product_link'],
-                        'specifications' => [],
-                    ];
-                }
-            }
-
-            // Add specifications if they exist
-            if ($row['spec_id']) {
-                $categories[$category_id]['products'][$product_id]['specifications'][] = [
-                    'id' => $row['spec_id'],
-                    'key' => $row['spec_key'],
-                    'value' => $row['spec_value'],
-                ];
-            }
-        }
-
-        foreach ($categories as &$category) {
-            $category['products'] = array_values($category['products']);
-        }
-
-        return $categories;
-    }
 
     public function getGeneralMessages() : array {
         $stmt = $this->pdo()->prepare("SELECT * FROM `general_messages`");
@@ -167,48 +109,6 @@ class MessagesController extends Controller {
         return $string;
     }
 
-    public function newCategory() : void {
-
-    }
-
-    public function editCategory() : void {
-        try {
-            $stmt = $this->pdo()->prepare("UPDATE categories SET category_name = :category_name WHERE id = :id");
-            $stmt->bindValue(':category_name', $_POST['message']);
-            $stmt->bindValue(':id', $_POST['message_id']);
-            $stmt->execute();
-            Flash::set('success', 'Category updated');
-        }
-        catch(Exception $e) {
-            Flash::set('error', 'Edit Category: ' . $e->getMessage());
-        }
-        header('location: /admin');
-    }
-
-    public function deleteCategory() : void {
-        $stmt = $this->pdo()->prepare("SELECT count(*) as count FROM products WHERE `category` = :id");
-        $stmt->bindValue(':id', $_POST['category_id']);
-        $stmt->execute();
-        $count = $stmt->fetch(PDO::FETCH_ASSOC)['count'];
-
-        if ($count > 0) {
-            Flash::set('error', 'You cannot delete a category that has products associated with it.');
-        }
-        else {
-            try {
-                $stmt = $this->pdo()->prepare("DELETE FROM categories WHERE `id` = :id");
-                $stmt->bindValue(':id', $_POST['category_id']);
-                $stmt->execute();
-                Flash::set('success', "Category successfully deleted.");
-            }
-            catch (Exception $e) {
-                Flash::set('error', "Delete category: " . $e->getMessage());
-            }
-        }
-
-        header('location: /admin');
-    }
-
     public function getProducts() : array {
         $sql = "SELECT * FROM  `products`";
         $stmt = $this->pdo()->query($sql);
@@ -239,59 +139,6 @@ class MessagesController extends Controller {
             }
         }
         return $string;
-    }
-
-    public function addProduct() : void {
-        try {
-            $stmt = $this->pdo()->prepare("INSERT INTO products (product_name, category, product_link) values (:product_name, :category, :link)");
-            $stmt->bindValue(':product_name', $_POST['product_name']);
-            $stmt->bindValue('category', $_POST['category']);
-            $stmt->bindValue('link', $_POST['product_link']);
-            $stmt->execute();
-            Flash::set('success', 'New product has been added.');
-        }
-        catch(Exception $e) {
-            Flash::set('error', 'There was an error adding the product: ' . $e->getMessage());
-        }
-        header('location: /admin');
-    }
-
-    public function editProduct() : void {
-        try {
-            $stmt = $this->pdo()->prepare("UPDATE products SET product_name = :product_name, category = :category, product_link = :link WHERE id = :id");
-            $stmt->bindValue(':product_name', $_POST['product_name']);
-            $stmt->bindValue(':category', $_POST['category']);
-            $stmt->bindValue(':link', $_POST['product_link']);
-            $stmt->bindValue('id', $_POST['message_id']);
-            $stmt->execute();
-            Flash::set('success', 'Product updated');
-        }
-        catch (Exception $e) {
-            Flash::set('error','Edit product query: ' . $e->getMessage());
-        }
-        header('location: /admin');
-    }
-
-    public function deleteProduct() : void {
-        $stmt = $this->pdo()->prepare("SELECT count(*) as count FROM specifications WHERE `product` = :id");
-        $stmt->bindValue(':id', $_POST['product_id']);
-        $stmt->execute();
-        $count = $stmt->fetch(PDO::FETCH_ASSOC)['count'];
-
-        if ($count > 0) {
-            Flash::set('error', 'You cannot delete a product that has specifications associated with it.');
-        }
-        else {
-            try {
-                $stmt = $this->pdo()->prepare("DELETE FROM products WHERE id = :id");
-                $stmt->bindValue(':id', $_POST['product_id']);
-                $stmt->execute();
-                Flash::set('success', "Product successfully deleted.");
-            } catch (Exception $e) {
-                Flash::set('error', "Delete product: " . $e->getMessage());
-            }
-        }
-        header('location: /admin');
     }
 
     public function getDiscontinuedProducts() : array
@@ -336,7 +183,4 @@ class MessagesController extends Controller {
         return $string;
     }
 
-    private function includes() : void {
-        require_once(__DIR__ . '/dbconnect.php');
-    }
 }
