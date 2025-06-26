@@ -33,7 +33,7 @@ class ApiController
             exit;
         }
 
-        if ($_SERVER['HTTP_ORIGIN'] != $url['api_key']) {
+        if ($_SERVER['HTTP_ORIGIN'] != $url['api_key'] || $_SERVER['HTTP_ORIGIN'] != 'https://lionenergy.com') {
             http_response_code(403);
             echo json_encode(['error' => 'Request from unauthorized URL']);
             exit;
