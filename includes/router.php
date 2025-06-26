@@ -40,6 +40,7 @@ $getRoutes = [
 $postRoutes = [
     // Proxy file for ChatGPT processing
     'api/proxy'                         => [ApiController::class, 'proxy'],
+    'api/remote'                       => [ApiController::class, 'api'],
 
     'admin/signin'                      => [AdminController::class, 'userLogin'],
     'admin/logout'                      => [AdminController::class, 'userLogout'],

@@ -128,4 +128,8 @@ class ApiController
 
         echo $response;
     }
+
+    public function api() : void {
+        $this->proxy();
+    }
 }
