@@ -32,7 +32,7 @@ $getRoutes = [
 
     'admin/categories'              =>  [CategoriesController::class, 'index', [AuthMiddleware::class]],
 
-    'admin/discontinued_products'   =>  [DiscontinuedController::class, 'index', [AuthMiddleware::class]],
+    'admin/discontinued_products'   =>  [ProductsController::class, 'discontinuedIndex', [AuthMiddleware::class]],
 
     'api/fetch-categories'          =>  [CategoriesController::class, 'fetchCategories', [AuthMiddleware::class]],
 ];

@@ -12,23 +12,21 @@ use App\Core\Flash;
 class AdminController extends Controller
 {
     // Routes
-    /**
-     * @throws RandomException
-     */
+
     public function index() : void {
         $_SESSION['csrf'] = Controller::generateToken();
 
-        $system_messages = new MessagesController();
-        $general_messages = $system_messages->getGeneralMessages();
-        $categories = CategoriesController::getCategories();
-        $products = $system_messages->getProducts();
-        $discontinued = $system_messages->getDiscontinuedProducts();
+        $general_messages = MessagesController::getGeneralMessages();
+        $categories       = CategoriesController::getCategories();
+        $products         = ProductsController::allProducts();
+        $discontinued     = DiscontinuedController::allDiscontinuedProducts();
+
         $this->renderAdminView('index', [
-            'title' => "Admin Portal",
-            'general_messages' => $general_messages,
-            'categories' => $categories,
-            'products' => $products,
-            'discontinued' => $discontinued,
+            'title'             => "Admin Portal",
+            'general_messages'  => $general_messages,
+            'categories'        => $categories,
+            'products'          => $products,
+            'discontinued'      => $discontinued,
         ]);
     }
 
@@ -45,7 +43,6 @@ class AdminController extends Controller
     public function verify() : void {
         $email = $_GET['email'] ?? '';
         $token = $_GET['token'] ?? '';
-        $user = array();
 
         $_SESSION['csrf'] = Controller::generateToken();
 

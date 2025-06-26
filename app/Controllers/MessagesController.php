@@ -72,14 +72,14 @@ class MessagesController extends Controller {
         return $categories;
     }
 
-    public function getGeneralMessages() : array {
+    static function getGeneralMessages() : array {
         $stmt = self::pdo()->prepare("SELECT * FROM `general_messages`");
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function convertGeneralMessages() : string {
-        $array = $this->getGeneralMessages();
+        $array = self::getGeneralMessages();
 
         $string = "";
 
@@ -108,15 +108,8 @@ class MessagesController extends Controller {
         return $string;
     }
 
-    public function getProducts() : array {
-        $sql = "SELECT * FROM  `products`";
-        $stmt = self::pdo()->query($sql);
-        $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
-
     public function convertProductLinks() : string {
-        $results = $this->getProducts();
+        $results = ProductsController::allProducts();
 
         $string = "## Product Links:\n";
         foreach($results as $row) {
@@ -140,15 +133,9 @@ class MessagesController extends Controller {
         return $string;
     }
 
-    public function getDiscontinuedProducts() : array
-    {
-        $stmt = self::pdo()->query("SELECT * FROM `discontinued_products`");
-        $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
 
     public function convertDiscontinuedProducts() : string {
-        $result = $this->getDiscontinuedProducts();
+        $result = DiscontinuedController::allDiscontinuedProducts();
         $string = "## Discontinued Products:\n";
         $string .= "Never reference the following products unless specifically requested. These products have been discontinued:\n";
         foreach ($result as $row) {

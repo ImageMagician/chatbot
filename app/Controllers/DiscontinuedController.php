@@ -20,6 +20,12 @@ class DiscontinuedController extends Controller
         $this->renderAdminView('products/discontinued', ['title' => 'Discontinued Products', 'discontinued' => $discontinued, 'products' => $products]);
     }
 
+    static function allDiscontinuedProducts() : array {
+        $stmt = self::pdo()->prepare("SELECT * FROM products WHERE discontinued IS NOT NULL");
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     public function store() : void {
 
         // Find an existing product

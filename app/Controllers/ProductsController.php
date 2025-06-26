@@ -7,15 +7,11 @@ use App\Core\Flash;
 use Exception;
 use PDO;
 use PDOException;
-use Random\RandomException;
 
 class ProductsController extends Controller
 {
     public function index() : void {
-        $stmt = self::pdo()->prepare("SELECT * FROM products");
-        $stmt->execute();
-        $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
+        $products = self::allProducts();
         $categories = CategoriesController::getCategories();
         $_SESSION['csrf'] = Controller::generateToken();
 
@@ -24,6 +20,21 @@ class ProductsController extends Controller
 
     public function addProduct() : void {
         $this->renderAdminView('products/add', ['title' => 'Add Product']);
+    }
+
+    public function discontinuedIndex() : void {
+        $stmt = self::pdo()->prepare("SELECT * FROM products WHERE discontinued IS NOT NULL");
+        $stmt->execute();
+        $discontinued = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        $products = ProductsController::getProducts();
+        $this->renderAdminView('products/discontinued', ['title' => 'Discontinued Products', 'discontinued' => $discontinued, 'products' => $products]);
+    }
+
+    static function allProducts() : array {
+        $stmt = self::pdo()->prepare("SELECT * FROM products");
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function showSingleProduct($id) : void {
