@@ -18,14 +18,21 @@ class ApiController
 //        $pdo = Database::getConnection();
 //        $stmt = $pdo->prepare("SELECT * FROM `domain_whitelist`");
 //        $stmt->execute();
-        $whitelist = ['https://chat.lionenergy.com', 'https://lionenergy.com'];
+        $whitelist = ['https://chat.lionenergy.com', 'https://lionenergy.com', 'https://lion-energy.myshopify.com'];
 
-        if (in_array($_SERVER['HTTP_ORIGIN'], $whitelist)) {
-            header('Access-Control-Allow-Origin: ' . $_SERVER['HTTP_ORIGIN']);
+  	$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+
+        if (in_array($origin, $whitelist)) {
+            header('Access-Control-Allow-Origin: ' . $origin);
         }
-        header("Access-Control-Allow-Methods: POST");
+        header("Access-Control-Allow-Methods: POST, OPTIONS");
         header("Access-Control-Allow-Headers: Content-Type");
         header('Content-Type: application/json');
+
+	if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+		http_response_code(200);
+		exit;
+	}
 
         // Check if the request is a POST request
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
