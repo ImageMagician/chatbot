@@ -32,12 +32,12 @@ class ApiController
             echo json_encode(['error' => 'Only POST requests are accepted from this file.']);
             exit;
         }
-
-        if ($_SERVER['HTTP_ORIGIN'] != $url['api_key'] || $_SERVER['HTTP_ORIGIN'] != 'https://lionenergy.com') {
-            http_response_code(403);
-            echo json_encode(['error' => 'Request from unauthorized URL']);
-            exit;
-        }
+//
+//        if ($_SERVER['HTTP_ORIGIN'] != $url['api_key'] || $_SERVER['HTTP_ORIGIN'] != 'https://lionenergy.com') {
+//            http_response_code(403);
+//            echo json_encode(['error' => 'Request from unauthorized URL']);
+//            exit;
+//        }
 
 // Read the request body (optional validation)
         $input = json_decode(file_get_contents('php://input'), true);
