@@ -63,10 +63,10 @@ class ProductsController extends Controller
         $stmt->execute();
         $specs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        $this->renderAdminView('products/product', ['title' => 'Edit Product', 'product' => $product, 'specs' => $specs, 'categories' => $categories]);;
+        $this->renderAdminView('products/product', ['title' => 'Edit Product', 'product' => $product, 'specs' => $specs, 'categories' => $categories]);
     }
 
-    public function store() {
+    public function store() : void {
         $product_name = $_POST['product_name'] ?? '';
         $category     = $_POST['category'] ?? '';
         $product_link = $_POST['product_link'] ?? '';
