@@ -15,13 +15,13 @@ class ApiController
     public function proxy(): void
     {
         // Get the home URL to block outside queries
-        $pdo = Database::getConnection();
-        $stmt = $pdo->prepare("SELECT api_key FROM `api_key` WHERE name = :name");
-        $stmt->bindValue(':name', 'localhost');
-        $stmt->execute();
-        $url = $stmt->fetch(PDO::FETCH_ASSOC);
+//        $pdo = Database::getConnection();
+//        $stmt = $pdo->prepare("SELECT * FROM `domain_whitelist`");
+//        $stmt->execute();
+//        $whitelist = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        header("Access-Control-Allow-Origin: *"); // Allow requests (adjust in production)
+        header("Access-Control-Allow-Origin: https://chat.lionenergy.com");
+        header("Access-Control-Allow-Origin: https://lionenergy.com");
         header("Access-Control-Allow-Methods: POST");
         header("Access-Control-Allow-Headers: Content-Type");
         header('Content-Type: application/json');
