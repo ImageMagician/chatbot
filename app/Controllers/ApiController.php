@@ -6,7 +6,7 @@ use App\Core\Database;
 Use App\Controllers\MessagesController;
 use PDO;
 
-class ApiController
+class ApiController extends Controller
 {
 
     /*

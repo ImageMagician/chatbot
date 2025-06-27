@@ -4,7 +4,6 @@ use App\Controllers\CategoriesController;
 use App\Controllers\DiscontinuedController;
 use App\Controllers\HomeController;
 use App\Controllers\AdminController;
-use App\Controllers\UsersController;
 use App\Middleware\AuthMiddleware;
 use App\Middleware\GuestOnlyMiddleware;
 use App\Controllers\ApiController;
@@ -18,6 +17,8 @@ $method  = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 // Set Routes
 $getRoutes = [
+    'api/remote'                    => [ApiController::class, 'api'],
+
     ''                              =>  [HomeController::class, 'index'],
     'admin/login'                   =>  [AdminController::class, 'login', [GuestOnlyMiddleware::class]],
     'admin/verify'                  =>  [AdminController::class, 'verify', [GuestOnlyMiddleware::class]],
@@ -40,7 +41,6 @@ $getRoutes = [
 $postRoutes = [
     // Proxy file for ChatGPT processing
     'api/proxy'                         => [ApiController::class, 'proxy'],
-    'api/remote'                       => [ApiController::class, 'api'],
 
     'admin/signin'                      => [AdminController::class, 'userLogin'],
     'admin/logout'                      => [AdminController::class, 'userLogout'],
