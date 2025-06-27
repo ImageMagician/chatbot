@@ -17,8 +17,6 @@ $method  = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 // Set Routes
 $getRoutes = [
-    'api/remote'                    => [ApiController::class, 'api'],
-
     ''                              =>  [HomeController::class, 'index'],
     'admin/login'                   =>  [AdminController::class, 'login', [GuestOnlyMiddleware::class]],
     'admin/verify'                  =>  [AdminController::class, 'verify', [GuestOnlyMiddleware::class]],
@@ -41,6 +39,7 @@ $getRoutes = [
 $postRoutes = [
     // Proxy file for ChatGPT processing
     'api/proxy'                         => [ApiController::class, 'proxy'],
+    'api/remote'                        =>  [ApiController::class, 'proxy'],
 
     'admin/signin'                      => [AdminController::class, 'userLogin'],
     'admin/logout'                      => [AdminController::class, 'userLogout'],
