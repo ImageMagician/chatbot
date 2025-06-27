@@ -14,17 +14,15 @@ class ApiController extends Controller
      */
     public function proxy(): void
     {
-        // Get the home URL to block outside queries
-//        $pdo = Database::getConnection();
-//        $stmt = $pdo->prepare("SELECT * FROM `domain_whitelist`");
-//        $stmt->execute();
         $whitelist = ['https://chat.lionenergy.com', 'https://lionenergy.com', 'https://lion-energy.myshopify.com'];
 
-  	$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+  	    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 
         if (in_array($origin, $whitelist)) {
             header('Access-Control-Allow-Origin: ' . $origin);
+            header("Vary: Origin");
         }
+
         header("Access-Control-Allow-Methods: POST, OPTIONS");
         header("Access-Control-Allow-Headers: Content-Type");
         header('Content-Type: application/json');

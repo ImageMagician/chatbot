@@ -15,6 +15,16 @@ use App\Controllers\SystemPromptsController;
 $request = trim( $_GET['url'] ?? '', '/');
 $method  = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
+// Handle preflight OPTIONS requests globally
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    header("Access-Control-Allow-Origin: {$_SERVER['HTTP_ORIGIN']}");
+    header("Access-Control-Allow-Methods: POST, OPTIONS");
+    header("Access-Control-Allow-Headers: Content-Type");
+    header("Access-Control-Max-Age: 86400"); // optional: cache for 24 hours
+    http_response_code(200);
+    exit;
+}
+
 // Set Routes
 $getRoutes = [
     ''                              =>  [HomeController::class, 'index'],
