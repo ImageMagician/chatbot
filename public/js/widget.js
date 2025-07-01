@@ -16,8 +16,11 @@
     document.body.appendChild(markedScript);
 
     function initializeChat() {
-        const scriptTag = document.currentScript;
-        const parentElement = scriptTag.parentElement;
+        const parentElement = document.getElementById('lion-chatbot');
+        if (!parentElement) {
+            console.error('Lion Chatbot parent container could not be found.');
+            return
+        }
 
         // Load CSS
         const style = document.createElement('style');
