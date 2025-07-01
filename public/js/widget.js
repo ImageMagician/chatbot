@@ -7,9 +7,21 @@
    if (window.LionChatboxLoaded) return;
    window.LionChatboxLoaded = true;
 
-   // Load CSS
-    const style = document.createElement('style');
-    style.innerHTML = `
+    // Load marked.js from jsdelivr.net
+    // marked.js turns markdown into html
+    const markedScript = document.createElement('script');
+    markedScript.type = 'text/javascript';
+    markedScript.src = 'https://cdn.jsdelivr.net/npm/marked/marked.min.js';
+    markedScript.onload = initializeChat;
+    document.body.appendChild(markedScript);
+
+    function initializeChat() {
+        const scriptTag = document.currentScript;
+        const parentElement = scriptTag.parentElement;
+
+        // Load CSS
+        const style = document.createElement('style');
+        style.innerHTML = `
         .chat-widget {
             background:white;
             box-shadow:0 0 10px rgba(0,0,0,.5);
@@ -78,23 +90,15 @@
         }
     `;
 
-    // Load style in the head
-    document.head.appendChild(style);
+        // Load style in the head
+        document.head.appendChild(style);
 
-    // Load marked.js from jsdelivr.net
-    // marked.js turns markdown into html
-    const markedScript = document.createElement('script');
-    markedScript.type = 'text/javascript';
-    markedScript.src = 'https://cdn.jsdelivr.net/npm/marked/marked.min.js';
-    markedScript.onload = initializeChat;
-    document.body.appendChild(markedScript);
+        // create the html content to be inserted
+        const widgetContainer = document.createElement('div');
 
-    function initializeChat() {
-        const container = document.createElement('div');
-
-        container.id = 'chatgpt-widget';
-        container.className = 'chat-widget';
-        container.innerHTML = `
+        widgetContainer.id = 'chatgpt-widget';
+        widgetContainer.className = 'chat-widget';
+        widgetContainer.innerHTML = `
           <div id="chat-form">
             <h4><strong>Lion Energy AI Chat</strong></h4>
             <div id="chat-input-group" class="d-flex border">
@@ -109,9 +113,7 @@
           </div>
         `;
 
-        const scriptTag = document.currentScript;
-        const parentElement = scriptTag.parentNode;
-        parentElement.appendChild(container);
+        parentElement.appendChild(widgetContainer);
 
         const responseDiv = document.getElementById('chat-response');  // Container for all responses
         const thinkingDiv = document.getElementById('thinkingDiv');  // Container for "Thinking..."
