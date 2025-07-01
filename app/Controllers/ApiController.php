@@ -14,7 +14,11 @@ class ApiController extends Controller
      */
     public function proxy(): void
     {
-        $whitelist = ['https://chat.lionenergy.com', 'https://lionenergy.com', 'https://lion-energy.myshopify.com'];
+        $whitelist = [
+            'https://chat.lionenergy.com',
+            'https://lionenergy.com',
+            'https://lion-energy.myshopify.com'
+        ];
 
   	    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 
