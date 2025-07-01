@@ -27,10 +27,10 @@ class ApiController extends Controller
         header("Access-Control-Allow-Headers: Content-Type");
         header('Content-Type: application/json');
 
-	if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-		http_response_code(200);
-		exit;
-	}
+        if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+            http_response_code(200);
+            exit;
+        }
 
         // Check if the request is a POST request
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
