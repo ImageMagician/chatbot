@@ -108,7 +108,9 @@
                 <div id="thinkingDiv"></div>
           </div>
         `;
-        document.body.appendChild(container);
+
+        const scriptTag = document.currentScript;
+        scriptTag.parentElement.appendChild(container);
 
         const responseDiv = document.getElementById('chat-response');  // Container for all responses
         const thinkingDiv = document.getElementById('thinkingDiv');  // Container for "Thinking..."
