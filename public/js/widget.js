@@ -27,9 +27,8 @@
         style.innerHTML = `
         .chat-widget {
             background:white;
-            bottom:50px;
-            right: 50px;
             height:100%;
+            min-height:300px;
             border: 1px solid #ccc;
             padding: 1em;
             border-radius: 8px;
