@@ -25,10 +25,14 @@
         // Load CSS
         const style = document.createElement('style');
         style.innerHTML = `
+        #lion-chatbot {
+            height: 100%;
+        }
         .chat-widget {
             background:white;
             height:100%;
             min-height:300px;
+            max-height:500px;
             border: 1px solid #ccc;
             padding: 1em;
             border-radius: 8px;
