@@ -189,4 +189,4 @@
             responseContainer.scrollTop = responseContainer.scrollHeight;
         }
     }
-});
+})();
