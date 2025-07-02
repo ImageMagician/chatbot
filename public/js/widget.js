@@ -105,6 +105,7 @@
             flex-grow:1;
             padding: 0.5rem;
             border-radius: 0.4125rem;
+            border: none;
         }
         
         #lion-chatgpt-widget #chat-submit {
