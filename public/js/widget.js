@@ -71,7 +71,7 @@
         
         #lion-chatgpt-widget #chat-input-group {
             border-radius:.4375rem;
-            border:1px solid #rgba(0,0,0,.2);
+            border:1px solid rgba(0,0,0,.2);
             display:flex;
         }
         
@@ -89,6 +89,8 @@
             background-color: var(--lion-orange);
             color:black;
             text-transform:uppercase;
+            border:0;
+            border-radius: 0.4125rem;
         }
         
         #lion-chatgpt-widget #chat-input:focus-visible {
