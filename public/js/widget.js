@@ -83,6 +83,7 @@
             font-size:.9375rem;
             flex-grow:1;
             padding: 0.5rem;
+            border-radius: 0.4125rem;
         }
         
         #lion-chatgpt-widget #chat-submit {
@@ -91,6 +92,9 @@
             text-transform:uppercase;
             border:0;
             border-radius: 0.4125rem;
+            padding: .25rem 1rem;
+            font-size: .8125rem;
+            font-weight: 700;
         }
         
         #lion-chatgpt-widget #chat-input:focus-visible {
