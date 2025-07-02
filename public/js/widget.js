@@ -62,7 +62,10 @@
         }
         
         #lion-chatgpt-widget #chat-form > h4:first-child {
-            margin-top:0 !important;
+            margin: -1rem -1rem 1rem -1rem;
+            background: var(--lion-orange);
+            padding: .75rem;
+            border-radius: .375rem .375rem 0 0;
         }
         
         #lion-chatgpt-widget hr {
