@@ -116,8 +116,8 @@
             color:black;
             text-transform:uppercase;
             border:0;
-            border-radius: 0.375rem;
-            padding: .25rem 1rem;
+            border-radius: 0 0.375rem 0.375rem 0;
+            padding: .25rem 1.25rem;
             font-size: .8125rem;
             font-weight: 700;
         }
