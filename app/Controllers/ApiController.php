@@ -2,8 +2,6 @@
 
 namespace App\Controllers;
 
-use App\Core\Database;
-Use App\Controllers\MessagesController;
 use PDO;
 
 class ApiController extends Controller
@@ -14,17 +12,23 @@ class ApiController extends Controller
      */
     public function proxy(): void
     {
-        $whitelist = [
-            'https://chat.lionenergy.com',
-            'https://lionenergy.com',
-            'https://lion-energy.myshopify.com'
-        ];
+
+        // Process allowlist
+        $stmt = $this->pdo()->prepare('SELECT url FROM allowlist');
+        $stmt->execute();
+
+        $allowlist = $stmt->fetchAll(PDO::FETCH_COLUMN);
 
   	    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 
-        if (in_array($origin, $whitelist)) {
+        if (in_array($origin, $allowlist)) {
             header('Access-Control-Allow-Origin: ' . $origin);
             header("Vary: Origin");
+        }
+        else {
+            http_response_code(403);
+            echo json_encode(['error' => 'Request from unauthorized URL']);
+            exit;
         }
 
         header("Access-Control-Allow-Methods: POST, OPTIONS");
@@ -42,12 +46,6 @@ class ApiController extends Controller
             echo json_encode(['error' => 'Only POST requests are accepted from this file.']);
             exit;
         }
-//
-//        if ($_SERVER['HTTP_ORIGIN'] != $url['api_key'] || $_SERVER['HTTP_ORIGIN'] != 'https://lionenergy.com') {
-//            http_response_code(403);
-//            echo json_encode(['error' => 'Request from unauthorized URL']);
-//            exit;
-//        }
 
 // Read the request body (optional validation)
         $input = json_decode(file_get_contents('php://input'), true);
