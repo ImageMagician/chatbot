@@ -65,7 +65,7 @@
             margin: -1rem -1rem 1rem -1rem;
             background: var(--lion-orange);
             padding: .75rem;
-            border-radius: .375rem .375rem 0 0;
+            border-radius: .475rem .475rem 0 0;
         }
         
         #lion-chatgpt-widget hr {
