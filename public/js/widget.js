@@ -56,11 +56,23 @@
             margin-top:0 !important;
         }
         
+        #lion-chatgpt-widget hr {
+            margin:1rem 0 !important;
+        }
+        
+        #lion-chatgpt-widget p {
+            margin-top:0 !important;
+        }
+        
         #lion-chatgpt-widget #response-container {
             overflow-y:auto;
             margin-top: 1em;
             flex-grow:1;
             font-size:.8125rem;
+        }
+        
+        #lion-chatgpt-widget .chat-section {
+            margin-bottom: 1rem;
         }
         
         #lion-chatgpt-widget .chat-question {
@@ -136,7 +148,7 @@
             <h4><strong>Lion Energy AI Chat</strong></h4>
             <div id="chat-input-group">
                 <label for="chat-input" aria-labelledby="Ask me about Lion Energy Products" class="yyz-display-none">Ask me about Lion Energy products:</label>
-                <input type="text" class="border-0 flex-grow-1 rounded-3 p-2" id="chat-input" placeholder="Ask me about our products…" />
+                <input type="text" id="chat-input" placeholder="Ask me about our products…" />
                 <button id="chat-submit">Ask</button>
             </div>
           </div>
@@ -213,7 +225,7 @@
 
         async function appendMessageContainer(sender, message) {
             const messageContainer = document.createElement('div');
-            messageContainer.classList.add('mb-3');
+            messageContainer.classList.add('chat-section');
             if (sender === "user" ) {
                 messageContainer.classList.add('chat-question');
             }
