@@ -52,6 +52,15 @@
         #lion-chatgpt-widget h4 { font-size:1rem; }
         #lion-chatgpt-widget h5 { font-size: 0.875rem; }
         
+        #lion-chatgpt-widget h1,
+        #lion-chatgpt-widget h2,
+        #lion-chatgpt-widget h3,
+        #lion-chatgpt-widget h4,
+        #lion-chatgpt-widget h5,
+        #lion-chatgpt-widget h6 { 
+            margin-top: 1rem; 
+        }
+        
         #lion-chatgpt-widget #chat-form > h4:first-child {
             margin-top:0 !important;
         }
