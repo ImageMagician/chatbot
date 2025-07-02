@@ -25,10 +25,16 @@
         // Load CSS
         const style = document.createElement('style');
         style.innerHTML = `
+        :root {
+            --lion-orange: #ffcf51;
+            --lion-question-bg: #dde3e9;
+        }
+        
         #lion-chatbot {
             height: 100%;
         }
-        .chat-widget {
+        
+        #lion-chatgpt-widget {
             background:white;
             height:100%;
             min-height:300px;
@@ -40,59 +46,70 @@
             flex-direction:column;
         }
         
-        .chat-widget h1 { font-size:1.75rem; }
-        .chat-widget h2 { font-size:1.5rem; }
-        .chat-widget h3 { font-size:1.25rem }
-        .chat-widget h4 { font-size:1rem; }
-        .chat-widget h5 { font-size: 0.875rem; }
+        #lion-chatgpt-widget h1 { font-size:1.75rem; }
+        #lion-chatgpt-widget h2 { font-size:1.5rem; }
+        #lion-chatgpt-widget h3 { font-size:1.25rem }
+        #lion-chatgpt-widget h4 { font-size:1rem; }
+        #lion-chatgpt-widget h5 { font-size: 0.875rem; }
         
-        #response-container {
+        #lion-chatgpt-widget #chat-form > h4:first-child {
+            margin-top:0 !important;
+        }
+        
+        #lion-chatgpt-widget #response-container {
             overflow-y:auto;
             margin-top: 1em;
             flex-grow:1;
             font-size:.8125rem;
         }
         
-        .chat-question {
-            background-color: #dde3e9;
+        #lion-chatgpt-widget .chat-question {
+            background-color: var(--lion-question-bg);
             border-radius: 0.5rem;
             padding: 1.0rem;
         }
         
-        #chat-input-group {
+        #lion-chatgpt-widget #chat-input-group {
             border-radius:.4375rem;
             border:1px solid #rgba(0,0,0,.2);
             display:flex;
         }
         
-        #chat-input-group:focus-within {
+        #lion-chatgpt-widget #chat-input-group:focus-within {
             box-shadow:0 0 8px 3px rgba(50,100,150,.5);
         }
         
-        #chat-input {
+        #lion-chatgpt-widget #chat-input {
             font-size:.9375rem;
             flex-grow:1;
+            padding: 0.5rem;
         }
         
-        #chat-input:focus-visible {
+        #lion-chatgpt-widget #chat-submit {
+            background-color: var(--lion-orange);
+            color:black;
+            text-transform:uppercase;
+        }
+        
+        #lion-chatgpt-widget #chat-input:focus-visible {
             outline:none;
         }
         
-        #chat-response table {
+        #lion-chatgpt-widget #chat-response table {
             margin-bottom:1rem;
             width: 100%;
         }
         
-        #chat-response table th {
+        #lion-chatgpt-widget #chat-response table th {
             background:#eee;
             border-bottom:1px solid rgba(0,0,0,.2);
         }
         
-        #chat-response table tr:nth-child(2n) td {
+        #lion-chatgpt-widget #chat-response table tr:nth-child(2n) td {
             background: #f0f0f0;
         }
         
-        #chat-response table th, #chat-response table td {
+        #lion-chatgpt-widget #chat-response table th, #chat-response table td {
             padding: .375em;
         }
         
@@ -107,15 +124,14 @@
         // create the html content to be inserted
         const widgetContainer = document.createElement('div');
 
-        widgetContainer.id = 'chatgpt-widget';
-        widgetContainer.className = 'chat-widget';
+        widgetContainer.id = 'lion-chatgpt-widget';
         widgetContainer.innerHTML = `
           <div id="chat-form">
             <h4><strong>Lion Energy AI Chat</strong></h4>
             <div id="chat-input-group">
                 <label for="chat-input" aria-labelledby="Ask me about Lion Energy Products" class="yyz-display-none">Ask me about Lion Energy products:</label>
                 <input type="text" class="border-0 flex-grow-1 rounded-3 p-2" id="chat-input" placeholder="Ask me about our products…" />
-                <button id="chat-submit" class="btn btn-small le-btn le-btn-standard">Ask</button>
+                <button id="chat-submit">Ask</button>
             </div>
           </div>
           <div id="response-container">
