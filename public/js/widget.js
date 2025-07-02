@@ -125,11 +125,13 @@
         #lion-chatgpt-widget #chat-response table {
             margin-bottom:1rem;
             width: 100%;
+            border-radius: 0.5rem;
         }
         
         #lion-chatgpt-widget #chat-response table th {
             background:#eee;
             border-bottom:1px solid rgba(0,0,0,.2);
+            font-weight: 700;
         }
         
         #lion-chatgpt-widget #chat-response table tr:nth-child(2n) td {
@@ -137,6 +139,7 @@
         }
         
         #lion-chatgpt-widget #chat-response table th, #chat-response table td {
+            font-size: 0.9125em;
             padding: .375em;
         }
         
