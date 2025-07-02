@@ -131,6 +131,10 @@
             padding: .375em;
         }
         
+        #thinkingDiv {
+            margin-bottom:0.5rem;
+        }
+        
         .yyz-display-none {
             display:none;
         }
