@@ -61,6 +61,8 @@
         
         #chat-input-group {
             border-radius:.4375rem;
+            border:1px solid #rgba(0,0,0,.2);
+            display:flex;
         }
         
         #chat-input-group:focus-within {
@@ -69,6 +71,7 @@
         
         #chat-input {
             font-size:.9375rem;
+            flex-grow:1;
         }
         
         #chat-input:focus-visible {
@@ -92,6 +95,10 @@
         #chat-response table th, #chat-response table td {
             padding: .375em;
         }
+        
+        .yyz-display-none {
+            display:none;
+        }
     `;
 
         // Load style in the head
@@ -105,10 +112,10 @@
         widgetContainer.innerHTML = `
           <div id="chat-form">
             <h4><strong>Lion Energy AI Chat</strong></h4>
-            <div id="chat-input-group" class="d-flex border">
-                <label for="chat-input" aria-labelledby="Ask me about Lion Energy Products" class="d-none">Ask me about Lion Energy products:</label>
+            <div id="chat-input-group">
+                <label for="chat-input" aria-labelledby="Ask me about Lion Energy Products" class="yyz-display-none">Ask me about Lion Energy products:</label>
                 <input type="text" class="border-0 flex-grow-1 rounded-3 p-2" id="chat-input" placeholder="Ask me about our products…" />
-                <button id="chat-submit" class="le-btn le-btn-standard btn-small">Ask</button>
+                <button id="chat-submit" class="btn btn-small le-btn le-btn-standard">Ask</button>
             </div>
           </div>
           <div id="response-container">
