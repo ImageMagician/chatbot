@@ -12,6 +12,7 @@ class ApiController extends Controller
      */
     public function proxy(): void
     {
+        $_SESSION['ip_address'] = $_SERVER['REMOTE_ADDR'];
 
         // Process allowlist
         $stmt = $this->pdo()->prepare('SELECT url FROM allowlist');
@@ -125,6 +126,19 @@ class ApiController extends Controller
             echo json_encode(['error' => 'Invalid JSON response from API']);
             exit;
         }
+
+        // Add the last assistant message to the $messages array for saving to db
+        if (!empty( $responseData) ) {
+            $messages[] = [
+                "role" => "assistant",
+                "content" => $responseData['choices'][0]['message']['content'] ?? ''
+            ];
+
+        }
+
+        // Save thread to database
+        $questionThread = new QuestionThreadsController();
+        $questionThread->store($messages);
 
         echo $response;
     }
