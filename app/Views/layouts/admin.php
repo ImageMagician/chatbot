@@ -41,7 +41,8 @@ $content = $content ?? '';
                             </a>
                             <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropDown">
                                 <a class="dropdown-item" href="/admin/users">Users</a>
-                               <form class="form-inline dropdown-item" action="/admin/logout" method="post">
+                                <a class="dropdown-item" href="/admin/threads">Threads</a>
+                                <form class="form-inline dropdown-item" action="/admin/logout" method="post">
                                     <input type="submit" class="d-block border-0 w-100 bg-transparent text-start pl-0" style="padding-right:100%" value="Logout">
                                 </form>
                            </div>
