@@ -5,7 +5,9 @@
         <div class="col-md-8">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h1 class="h3">Users</h1>
+                <?php if ( $_SESSION['user']['super_admin'] ) : ?>
                 <button id="addNewUser" class="btn btn-primary">Add User</button>
+                <?php endif; ?>
             </div>
             <div id="newUserForm" class="d-none mb-4">
                 <form action="/admin/users/new" method="post" class="border p-3">
