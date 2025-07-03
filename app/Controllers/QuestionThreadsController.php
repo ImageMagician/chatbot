@@ -9,18 +9,21 @@ class QuestionThreadsController extends Controller
 {
     /*
      * Manages the inquiry threads of users.
-     * The IP of the user is added to $_SESSION['ip_address']
      * If the first question in $messages (ApiController->proxy) is identical to the first question
      * in the thread column and the ip of that row is the user's IP, update the thread column.
      * Otherwise, insert a new row
      */
 
-    public function index() {
+    public function index() : void {
+        $threads = $this->getAllThreads();
+
+        $this->renderAdminView('threads/index', ['title' => 'Question Threads', 'threads' => $threads]);
+    }
+
+    public function getAllThreads() : array {
         $stmt = $this->pdo()->prepare("SELECT * FROM question_threads");
         $stmt->execute();
-        $threads = $stmt->fetchAll();
-
-        return $threads;
+        return $stmt->fetchAll();
     }
 
     public function getSingleThread( $data ) : bool|array {

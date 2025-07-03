@@ -1,15 +1,17 @@
 <?php
 
+use App\Middleware\AuthMiddleware;
+use App\Middleware\GuestOnlyMiddleware;
+
 use App\Controllers\CategoriesController;
 use App\Controllers\DiscontinuedController;
 use App\Controllers\HomeController;
 use App\Controllers\AdminController;
-use App\Middleware\AuthMiddleware;
-use App\Middleware\GuestOnlyMiddleware;
 use App\Controllers\ApiController;
 use App\Controllers\MessagesController;
 use App\Controllers\ProductsController;
 use App\Controllers\SystemPromptsController;
+use App\Controllers\QuestionThreadsController;
 
 // .htaccess to convert param-based uri to slash-based uri
 $request = trim( $_GET['url'] ?? '', '/');
@@ -42,6 +44,8 @@ $getRoutes = [
     'admin/categories'              =>  [CategoriesController::class, 'index', [AuthMiddleware::class]],
 
     'admin/discontinued_products'   =>  [ProductsController::class, 'discontinuedIndex', [AuthMiddleware::class]],
+
+    'admin/threads'                 =>  [QuestionThreadsController::class, 'index', [AuthMiddleware::class]],
 
     'api/fetch-categories'          =>  [CategoriesController::class, 'fetchCategories', [AuthMiddleware::class]],
 ];
