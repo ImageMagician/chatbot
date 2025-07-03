@@ -35,7 +35,7 @@
                 <?php foreach ($users as $user) : ?>
                 <tr>
                     <td>
-                        <?php if ($_SESSION['user']['id'] !== $user['id']) : ?>
+                        <?php if ($_SESSION['user']['id'] !== $user['id'] && $_SESSION['user']['super_admin']) : ?>
                         <form class="formUserDelete" action="/admin/users/delete" method="post">
                             <input type="hidden" name="id" value="<?= $user['id'] ?>">
                             <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
