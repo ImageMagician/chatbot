@@ -22,22 +22,28 @@ class ProductsController extends Controller
         $this->renderAdminView('products/add', ['title' => 'Add Product']);
     }
 
-    public function discontinuedIndex() : void {
-        $stmt = self::pdo()->prepare("SELECT * FROM products WHERE discontinued IS NOT NULL");
-        $stmt->execute();
-        $discontinued = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-        $products = ProductsController::getProducts();
-        $this->renderAdminView('products/discontinued', ['title' => 'Discontinued Products', 'discontinued' => $discontinued, 'products' => $products]);
-    }
-
     static function allProducts() : array {
-        $stmt = self::pdo()->prepare("SELECT * FROM products");
+        $stmt = self::pdo()->prepare("SELECT * FROM products where discontinued is null");
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function showSingleProduct($id) : void {
+    /**
+     * @throws Exception
+     */
+    public function singleProduct(int $id) : bool|array {
+        try {
+            $stmt = self::pdo()->prepare("SELECT * FROM products where id = :id");
+            $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+            $stmt->execute();
+            return $stmt->fetch(PDO::FETCH_ASSOC);
+        }
+        catch (PDOException $e) {
+            throw new Exception($e->getMessage());
+        }
+    }
+
+    public function showSingleProduct(int $id) : void {
         // Get product
         $stmt = self::pdo()->prepare("SELECT * FROM products WHERE id = :id");
         $stmt->bindValue(':id', $id, PDO::PARAM_INT);
@@ -92,14 +98,15 @@ class ProductsController extends Controller
         header('location:/admin/products');
     }
 
-    public function delete($id) : void {
+    public function delete( int $id ) : void {
         $csrf = $_POST['csrf'] ?? '';
-        $id = (int) $id ?? null;
-        if (empty($id) || $csrf !== $_SESSION['csrf']) {
-            flash::set('error','All fields are required');
+
+        if ( empty( $id ) || $csrf !== $_SESSION['csrf'] ) {
+            flash::set( 'error','All fields are required' );
             header('location:/admin/products');
             exit;
         }
+
         try {
             $stmt = self::pdo()->prepare("DELETE FROM products WHERE id = :id");
             $stmt->bindParam(':id', $id, PDO::PARAM_INT);
@@ -242,13 +249,6 @@ class ProductsController extends Controller
         $stmt->execute();
         Flash::set('success', 'Specification deleted.');
         header('location: /admin/products/' . $_POST['product_id']);
-    }
-
-    public static function getProducts() : array {
-        $pdo = Database::getConnection();
-        $stmt = $pdo->prepare("SELECT * FROM products");
-        $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public static function getProductsNoCategory() : array {

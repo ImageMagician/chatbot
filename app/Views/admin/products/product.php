@@ -1,12 +1,20 @@
 <?php
+$product = $product ?? array();
 ?>
 <div class="row">
     <div class="col-12">
         <div class="d-flex justify-content-between align-items-center">
-            <h1 id="products-product_name-<?php echo $product['id'] ?>" class="h3 flex-grow editable"><?php echo $product['product_name'] ?></h1>
+            <h1 id="products-product_name-<?php echo $product['id'] ?>" class="h3 flex-grow editable">
+                <?php echo $product['product_name'] ?>
+            </h1>
             <form class="deleteButton" action="/admin/products/delete/<?php echo $product['id'] ?>" method="post">
                 <input type="hidden" name="csrf" value="<?php echo $_SESSION['csrf']; ?>">
                 <button type="submit" class="btn btn-secondary btn-small mr-2">Delete</button>
+            </form>
+            <form action="/admin/discontinued/new" method="post">
+                <input type="hidden" name="product" value="<?php echo $product['id'] ?>">
+                <input type="hidden" name="csrf" value="<?php echo $_SESSION['csrf']; ?>">
+                <button type="submit" class="btn btn-secondary btn-small mr-2">Discontinue</button>
             </form>
             <button id="addNewSpec" class="btn btn-secondary btn-small">New Spec</button>
         </div>

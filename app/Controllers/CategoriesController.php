@@ -11,9 +11,8 @@ use PDO;
 class CategoriesController extends Controller
 {
     public function index() : void {
-        $categories = $this->getCategories();
-
-        $products = ProductsController::getProducts();
+        $categories = self::getCategories();
+        $products = ProductsController::allProducts();
         $productsNoCategory = ProductsController::getProductsNoCategory();
 
         $this->renderAdminView('categories/index', ['title' => 'Categories', 'categories' => $categories, 'products' => $products, 'productsNoCategory' => $productsNoCategory]);

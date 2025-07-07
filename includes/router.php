@@ -43,7 +43,7 @@ $getRoutes = [
 
     'admin/categories'              =>  [CategoriesController::class, 'index', [AuthMiddleware::class]],
 
-    'admin/discontinued_products'   =>  [ProductsController::class, 'discontinuedIndex', [AuthMiddleware::class]],
+    'admin/discontinued'            =>  [DiscontinuedController::class, 'index', [AuthMiddleware::class]],
 
     'admin/threads'                 =>  [QuestionThreadsController::class, 'index', [AuthMiddleware::class]],
 
@@ -89,9 +89,9 @@ $postRoutes = [
     'admin/categories/delete/{id}'      => [CategoriesController::class, 'delete', [AuthMiddleware::class]],
 
     // Discontinued
-    'admin/discontinued_products/new' =>         [DiscontinuedController::class, 'store', [AuthMiddleware::class]],
-    'admin/discontinued_products/update/{id}' =>   [DiscontinuedController::class, 'edit', [AuthMiddleware::class]],
-    'admin/discontinued_products/delete/{id}' =>   [DiscontinuedController::class, 'delete', [AuthMiddleware::class]],
+    'admin/discontinued/new'         => [DiscontinuedController::class, 'store', [AuthMiddleware::class]],
+    'admin/discontinued/update/{id}' => [DiscontinuedController::class, 'edit', [AuthMiddleware::class]],
+    'admin/discontinued/delete/{id}' => [DiscontinuedController::class, 'delete', [AuthMiddleware::class]],
 ];
 
 $routes = ($method === "POST") ? $postRoutes : $getRoutes;
