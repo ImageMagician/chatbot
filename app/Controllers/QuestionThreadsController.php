@@ -47,6 +47,12 @@ class QuestionThreadsController extends Controller
     }
 
     public function store( $data ) : void {
+
+        // do not save question thread if it is from any IP addresses on the blocklist
+        $blocklist = $this->blocklist();
+        $remote_addr = $_SERVER['REMOTE_ADDR'];
+        if ( in_array( $remote_addr, $blocklist ) ) return;
+
         // Shift to remove the system prompt
         array_shift( $data );
 
@@ -66,6 +72,12 @@ class QuestionThreadsController extends Controller
             $stmt->bindParam( ':id', $thread['id'], PDO::PARAM_INT );
         }
         $stmt->execute();
+    }
+
+    private function blocklist() {
+        $stmt = $this->pdo()->prepare("SELECT ip_address FROM threads_blocklist");
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_COLUMN);
     }
 
 }
