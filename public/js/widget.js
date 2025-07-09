@@ -213,10 +213,12 @@
         async function remoteChatPull() {
             let chatInputValue = document.getElementById('chat-input').value;
 
-            // The initialPrompt is the product name added on the layout side.
-            // If the user doesn't include it, or another product within the first question,
-            // it will be added to the end of the question.
-            // Then the initialPrompt is removed to prevent it from being added in future questions.
+            /**
+             * The initialPrompt is the product name added on the layout side.
+             * If the user doesn't include it, or another product within the first question,
+             * it will be added to the end of the question.
+             * Then the initialPrompt is removed to prevent it from being added in future questions.
+             */
             const initialPrompt = document.getElementById('initial-message');
             if (initialPrompt) {
                 if (!chatInputValue.toLowerCase().includes(initialPrompt.textContent.toLowerCase())) {
