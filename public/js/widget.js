@@ -95,7 +95,8 @@
         #lion-chatgpt-widget .chat-section.chat-question {
             background-color: var(--lion-question-bg);
             border-radius: 0.75rem 0.75rem 0 0.75rem;
-            margin:0 0 inherit auto;
+            margin-left: auto;
+            margin-right:0;
         }
         
         #lion-chatgpt-widget #chat-input-group {
