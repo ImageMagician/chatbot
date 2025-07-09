@@ -196,7 +196,7 @@
         const initialPrompt = document.getElementById('initial-message');
 
         if (initialPrompt) {
-            responseDiv.innerHTML = '<div class="chat-section">' + initialPrompt.innerHTML + '</div>';
+            responseDiv.innerHTML = '<div class="chat-section">Hello, and welcome to Lion AI! What would you like to know about the ' + initialPrompt.textContent + '</div>';
             initialPrompt.remove();
         }
 
@@ -211,6 +211,10 @@
 
         async function remoteChatPull() {
             const chatInputValue = document.getElementById('chat-input').value;
+            const initialPrompt = document.getElementById('initial-message');
+            if (initialPrompt) {
+                chatInputValue.textContent = " (" + initialPrompt.textContent + ")";
+            }
             let replyHTML;  // The reply variable from the AI
 
             chatHistory.push(
