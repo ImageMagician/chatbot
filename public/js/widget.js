@@ -223,10 +223,10 @@
                 if (!chatInputValue.toLowerCase().includes(initialPrompt.textContent.toLowerCase())) {
                     chatInputValue += " (" + initialPrompt.textContent + ")";
                 }
-            }
 
-            // initialPrompt is removed after the first question to prevent it from being added in future questions.
-            initialPrompt.remove();
+                // initialPrompt is removed after the first question to prevent it from being added in future questions.
+                initialPrompt.remove();
+            }
 
             let replyHTML;  // The reply variable from the AI
 
