@@ -198,7 +198,7 @@
 
         if (initialPrompt) {
             initialProduct = initialPrompt.textContent;
-            responseDiv.innerHTML = '<div class="chat-section">Hello, and welcome to Lion AI! What would you like to know about the <strong>' + initialProduct + '</strong>?</div>';
+            responseDiv.innerHTML = '<div class="chat-section">Hello, and welcome to Lion AI! What would you like to know about the <strong>' + initialProduct + '</strong> or any other Lion Energy product?</div>';
         }
 
         // Click events: for the input field and the button
