@@ -28,6 +28,7 @@
         :root {
             --lion-orange: #ffcf51;
             --lion-question-bg: #dde3e9;
+            --lion-answer-bg: #f0f0f0;
         }
         
         #lion-chatbot {
@@ -84,13 +85,17 @@
         }
         
         #lion-chatgpt-widget .chat-section {
-            margin-bottom: 1rem;
+            background-color: var(--lion-answer-bg);
+            border-radius: 0.75rem 0.75rem 0.75rem 0;
+            padding: 1.0rem;
+            max-width:90%;
+            margin:0 auto 1rem 0;
         }
         
-        #lion-chatgpt-widget .chat-question {
+        #lion-chatgpt-widget .chat-section.chat-question {
             background-color: var(--lion-question-bg);
-            border-radius: 0.5rem;
-            padding: 1.0rem;
+            border-radius: 0.75rem 0.75rem 0 0.75rem;
+            margin:0 0 inherit auto;
         }
         
         #lion-chatgpt-widget #chat-input-group {
@@ -116,7 +121,7 @@
             color:black;
             text-transform:uppercase;
             border:0;
-            border-radius: 0 0.375rem 0.375rem 0;
+            border-radius: 0 0.375rem 0.375rem inherit;
             padding: .25rem 1.25rem;
             font-size: .8125rem;
             font-weight: 700;
@@ -149,13 +154,6 @@
         
         #thinkingDiv {
             margin-bottom:0.5rem;
-        }
-        
-        #initialPrompt {
-            max-width: 85%;
-            background: #f0f0f0;
-            padding: .75rem;
-            border-radius: 5rem;
         }
         
         .yyz-display-none {
@@ -197,7 +195,7 @@
         const initialPrompt = document.getElementById('initial-message');
 
         if (initialPrompt) {
-            responseDiv.innerHTML = '<p id="initialPrompt">' + initialPrompt.innerHTML + '</p>';
+            responseDiv.innerHTML = '<div class="chat-section">' + initialPrompt.innerHTML + '</div>';
             initialPrompt.remove();
         }
 
