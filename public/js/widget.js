@@ -173,8 +173,8 @@
             </div>
           </div>
           <div id="response-container">
-                <div id="chat-response"></div>
-                <div id="thinkingDiv"></div>
+            <div id="chat-response"></div>
+            <div id="thinkingDiv"></div>
           </div>
         `;
 
@@ -186,6 +186,12 @@
         const chatSubmit  = document.getElementById('chat-submit'); // Submit button
 
         let chatHistory       = [];  // container for all chat history to give the AI context for continuing questions
+
+        const initialPrompt = document.getElementById('initialPrompt');
+
+        if (initialPrompt) {
+            responseDiv.innerHTML = "<p>" + initialPrompt.innerHTML + "</p>";
+        }
 
         // Click events: for the input field and the button
         chatInput.addEventListener('keydown', function(event) {
