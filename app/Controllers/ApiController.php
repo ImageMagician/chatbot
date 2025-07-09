@@ -60,8 +60,8 @@ class ApiController extends Controller
         $categories      = $systemMessage->convertCategories();
         $productLinks    = $systemMessage->convertProductLinks();
         $specs           = $systemMessage->convertProductSpecs();
-        // $documents       = $systemMessage->convertDocumentUploads();
         $discontinued    = $systemMessage->convertDiscontinuedProducts();
+        $documents       = $systemMessage->convertDocumentUploads();
 
         $messages = $input['messages'];
 
@@ -72,7 +72,8 @@ class ApiController extends Controller
                 $productLinks .
                 $categories .
                 $specs .
-                $discontinued
+                $discontinued .
+                $documents
             ]))
         ];
 

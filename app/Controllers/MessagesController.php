@@ -133,7 +133,6 @@ class MessagesController extends Controller {
         return $string;
     }
 
-
     public function convertDiscontinuedProducts() : string {
         $result = DiscontinuedController::allDiscontinuedProducts();
         $string = "## Discontinued Products:\n";
@@ -147,26 +146,23 @@ class MessagesController extends Controller {
         return $string;
     }
 
-    public function getDocumentUploads() : array|bool {
-        try {
-            $stmt = self::pdo()->prepare("SELECT * FROM `pdf_files`");
-            $stmt->execute();
-            return $stmt->fetchAll(PDO::FETCH_ASSOC);
-        }
-        catch(Exception $e) {
-            $_SESSION['error'] = 'Document uploads: ' . $e->getMessage();
-            return false;
-        }
-    }
-
     public function convertDocumentUploads() : string {
-        $result = $this->getDocumentUploads();
+        $files = glob(__DIR__ . '/../../public/uploads/*.{pdf,txt}', GLOB_BRACE);
         $string = "## Document Uploads:\n";
-        foreach($result as $row) {
-            $string .= "### " . $row['pdf_name'] . "\n";
-            $string .= $row['pdf_content'] . "\n";
+        foreach ( $files as $file ) {
+            $extension = pathinfo($file, PATHINFO_EXTENSION);
+            switch ($extension) {
+                case 'pdf' :
+                    $converter = new DocumentsController();
+                    $string .= $converter->extractTextFromPDF( $file );
+                    break;
+                case 'txt' :
+                    $string .= file_get_contents( $file );
+                    break;
+            }
+            $string .= "\n\n---\n\n";
         }
-        return $string;
+        return $string; // limit prompt size
     }
 
 }

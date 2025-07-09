@@ -1,5 +1,6 @@
 <?php
 $product = $product ?? array();
+$documents = $documents ?? array();
 ?>
 <div class="row">
     <div class="col-12">
@@ -16,7 +17,21 @@ $product = $product ?? array();
                 <input type="hidden" name="csrf" value="<?php echo $_SESSION['csrf']; ?>">
                 <button type="submit" class="btn btn-secondary btn-small mr-2">Discontinue</button>
             </form>
-            <button id="addNewSpec" class="btn btn-secondary btn-small">New Spec</button>
+        </div>
+        <div id="addDocument" class="my-3 rounded-3 p-3">
+            <div class="d-flex justify-content-between">
+                <h2 class="h5">Add Specification</h2>
+                <button id="formClose" class="btn btn-secondary btn-small btn-square"><i class="local-delete"></i></button>
+            </div>
+            <form action="/admin/documents/upload" enctype="multipart/form-data" method="post">
+                <div class="form-group mb-2">
+                    <label for="document" class="mb-1"><strong>File Upload</strong></label>
+                    <input type="file" name="document" id="document" class="form-control">
+                </div>
+                <input type="hidden" name="product_id" value="<?php echo $product['id'] ?>">
+                <input type="hidden" name="csrf" value="<?= $_SESSION['csrf']; ?>">
+                <button type="submit" class="btn btn-primary">Add</button>
+            </form>
         </div>
         <div id="addNewForm" class="my-3 rounded-3 p-3 d-none">
             <div class="d-flex justify-content-between">
@@ -36,7 +51,39 @@ $product = $product ?? array();
                 <button type="submit" class="btn btn-primary">Add</button>
             </form>
         </div>
-        <table class="table table-striped">
+        <div class="d-flex justify-content-between align-items-center mt-4">
+            <h3 class="h5">Supporting Documents</h3>
+            <button id="addDocument" class="btn btn-secondary btn-small">New Document</button>
+        </div>
+        <?php if ( empty( $documents ) ) :?>
+        <div class="border p-3 text-center mt-2">
+            No uploaded documents.
+        </div>
+        <?php else : ?>
+        <table class="table table-striped mt-2">
+            <thead>
+            <tr>
+                <th></th>
+                <th>Title</th>
+                <th>Link</th>
+            </tr>
+            </thead>
+            <?php foreach ($documents as $document) : ?>
+            <tbody>
+                <tr>
+                    <td><button class="btn btn-secondary btn-square btn-small"><i class="local-delete"></i></button></td>
+                    <td><?= $document['title'] ?></td>
+                    <td><?= $document['link'] ?></td>
+                </tr>
+            </tbody>
+            <?php endforeach; ?>
+        </table>
+        <?php endif; ?>
+        <div class="d-flex justify-content-between align-items-center mt-4">
+            <h3 class="h5">Specifications</h3>
+            <button id="addNewSpec" class="btn btn-secondary btn-small">New Spec</button>
+        </div>
+        <table class="table table-striped mt-2">
             <thead>
             <tr>
                 <th></th>

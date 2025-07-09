@@ -12,6 +12,7 @@ use App\Controllers\MessagesController;
 use App\Controllers\ProductsController;
 use App\Controllers\SystemPromptsController;
 use App\Controllers\QuestionThreadsController;
+use App\Controllers\DocumentsController;
 
 // .htaccess to convert param-based uri to slash-based uri
 $request = trim( $_GET['url'] ?? '', '/');
@@ -48,6 +49,7 @@ $getRoutes = [
     'admin/threads'                 =>  [QuestionThreadsController::class, 'index', [AuthMiddleware::class]],
 
     'api/fetch-categories'          =>  [CategoriesController::class, 'fetchCategories', [AuthMiddleware::class]],
+    'admin/documents'               =>  [DocumentsController::class, 'index', [AuthMiddleware::class]],
 ];
 
 $postRoutes = [
@@ -92,6 +94,9 @@ $postRoutes = [
     'admin/discontinued/new'         => [DiscontinuedController::class, 'store', [AuthMiddleware::class]],
     'admin/discontinued/update/{id}' => [DiscontinuedController::class, 'edit', [AuthMiddleware::class]],
     'admin/discontinued/delete/{id}' => [DiscontinuedController::class, 'delete', [AuthMiddleware::class]],
+
+    // Documents
+    'admin/documents/upload'        => [DocumentsController::class, 'upload', [AuthMiddleware::class]],
 ];
 
 $routes = ($method === "POST") ? $postRoutes : $getRoutes;
