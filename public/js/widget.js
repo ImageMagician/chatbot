@@ -194,10 +194,11 @@
         let chatHistory       = [];  // container for all chat history to give the AI context for continuing questions
 
         const initialPrompt = document.getElementById('initial-message');
+        let initialProduct;
 
         if (initialPrompt) {
-            responseDiv.innerHTML = '<div class="chat-section">Hello, and welcome to Lion AI! What would you like to know about the ' + initialPrompt.textContent + '</div>';
-            initialPrompt.remove();
+            initialProduct = initialPrompt.textContent;
+            responseDiv.innerHTML = '<div class="chat-section">Hello, and welcome to Lion AI! What would you like to know about the ' + initialProduct + '</div>';
         }
 
         // Click events: for the input field and the button
