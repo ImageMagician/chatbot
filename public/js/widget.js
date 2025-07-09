@@ -217,15 +217,16 @@
              * The initialPrompt is the product name added on the layout side.
              * If the user doesn't include it, or another product within the first question,
              * it will be added to the end of the question.
-             * Then the initialPrompt is removed to prevent it from being added in future questions.
              */
             const initialPrompt = document.getElementById('initial-message');
             if (initialPrompt) {
                 if (!chatInputValue.toLowerCase().includes(initialPrompt.textContent.toLowerCase())) {
                     chatInputValue += " (" + initialPrompt.textContent + ")";
-                    initialPrompt.remove();
                 }
             }
+
+            // initialPrompt is removed after the first question to prevent it from being added in future questions.
+            initialPrompt.remove();
 
             let replyHTML;  // The reply variable from the AI
 
