@@ -194,10 +194,10 @@
 
         let chatHistory       = [];  // container for all chat history to give the AI context for continuing questions
 
-        const initialPrompt = document.getElementById('initialPrompt');
+        const initialPrompt = document.getElementById('initial-message');
 
         if (initialPrompt) {
-            responseDiv.innerHTML = "<p>" + initialPrompt.innerHTML + "</p>";
+            responseDiv.innerHTML = '<p id="initialPrompt">' + initialPrompt.innerHTML + '</p>';
         }
 
         // Click events: for the input field and the button
