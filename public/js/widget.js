@@ -151,6 +151,13 @@
             margin-bottom:0.5rem;
         }
         
+        #initialPrompt {
+            max-width: 85%;
+            background: #f0f0f0;
+            padding: .75rem;
+            border-radius: 5rem;
+        }
+        
         .yyz-display-none {
             display:none;
         }
