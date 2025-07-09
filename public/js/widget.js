@@ -198,7 +198,7 @@
 
         if (initialPrompt) {
             initialProduct = initialPrompt.textContent;
-            responseDiv.innerHTML = '<div class="chat-section">Hello, and welcome to Lion AI! What would you like to know about the ' + initialProduct + '</div>';
+            responseDiv.innerHTML = '<div class="chat-section">Hello, and welcome to Lion AI! What would you like to know about the <strong>' + initialProduct + '</strong>?</div>';
         }
 
         // Click events: for the input field and the button
@@ -211,10 +211,10 @@
         chatSubmit.addEventListener('click', remoteChatPull);
 
         async function remoteChatPull() {
-            const chatInputValue = document.getElementById('chat-input').value;
+            let chatInputValue = document.getElementById('chat-input').value;
             const initialPrompt = document.getElementById('initial-message');
             if (initialPrompt) {
-                chatInputValue.textContent = " (" + initialPrompt.textContent + ")";
+                chatInputValue += " (" + initialPrompt.textContent + ")";
             }
             let replyHTML;  // The reply variable from the AI
 
