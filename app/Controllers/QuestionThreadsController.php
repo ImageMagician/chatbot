@@ -47,6 +47,7 @@ class QuestionThreadsController extends Controller
     }
 
     public function store( $data ) : void {
+        var_dump( $data );
         // do not save question thread if it is from any IP addresses on the blocklist
         $blocklist = $this->blocklist();
         $remote_addr = $_SERVER['REMOTE_ADDR'];
