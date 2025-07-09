@@ -198,6 +198,7 @@
 
         if (initialPrompt) {
             responseDiv.innerHTML = '<p id="initialPrompt">' + initialPrompt.innerHTML + '</p>';
+            initialPrompt.remove();
         }
 
         // Click events: for the input field and the button
