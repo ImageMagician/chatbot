@@ -170,18 +170,18 @@
 
         widgetContainer.id = 'lion-chatgpt-widget';
         widgetContainer.innerHTML = `
-          <div id="chat-form">
-            <h4><strong>Lion Energy Chat Assistant</strong></h4>
-            <div id="chat-input-group">
-                <label for="chat-input" aria-labelledby="Ask me about Lion Energy Products" class="yyz-display-none">Ask me about Lion Energy products:</label>
-                <input type="text" id="chat-input" placeholder="Ask me about our products…" />
-                <button id="chat-submit">Ask</button>
+            <div id="chat-form">
+                <h4><strong>Lion AI</strong></h4>
+                <div id="chat-input-group">
+                    <label for="chat-input" aria-labelledby="Ask me about Lion Energy Products" class="yyz-display-none">Ask me about Lion Energy products:</label>
+                    <input type="text" id="chat-input" placeholder="Ask me about our products…" />
+                    <button id="chat-submit">Ask</button>
+                </div>
             </div>
-          </div>
-          <div id="response-container">
-            <div id="chat-response"></div>
-            <div id="thinkingDiv"></div>
-          </div>
+            <div id="response-container">
+                <div id="chat-response"></div>
+                <div id="thinkingDiv"></div>
+            </div>
         `;
 
         parentElement.appendChild(widgetContainer);
