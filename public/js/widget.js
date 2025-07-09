@@ -214,7 +214,9 @@
             let chatInputValue = document.getElementById('chat-input').value;
             const initialPrompt = document.getElementById('initial-message');
             if (initialPrompt) {
-                chatInputValue += " (" + initialPrompt.textContent + ")";
+                if (!chatInputValue.toLowerCase().includes(initialPrompt.textContent.toLowerCase())) {
+                    chatInputValue += " (" + initialPrompt.textContent + ")";
+                }
             }
             let replyHTML;  // The reply variable from the AI
 
