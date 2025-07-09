@@ -147,4 +147,25 @@ class ApiController extends Controller
     public function api() : void {
         $this->proxy();
     }
+
+    // used for widget.js to check product list against initial question
+    public function remoteGetAllProducts () : void {
+        // CORS Headers
+        header("Access-Control-Allow-Origin: *");
+        header("Access-Control-Allow-Methods: GET, POST");
+        header("Access-Control-Allow-Headers: Content-Type");
+
+        // Handle options request
+        if ( $_SERVER['REQUEST_METHOD'] === 'OPTIONS' ) {
+            http_response_code(204);
+            exit;
+        }
+
+        // Get all products
+        $products = ProductsController::allProducts();
+
+        // Return JSON
+        header( 'Content-Type: application/json' );
+        echo json_encode( $products );
+    }
 }
