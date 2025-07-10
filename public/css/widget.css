@@ -61,7 +61,7 @@
     opacity: 1;
 }
 
-#lion-chatbot-button-text img {
+#chatbot-button-text img {
     width: 1.5em;
     transform: translateX(-25%);
 }
