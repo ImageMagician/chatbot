@@ -22,17 +22,6 @@
             return
         }
 
-        async function loadCss() {
-            // Load CSS
-            const style = document.createElement('link');
-            style.href = 'https://chat.lionenergy.com/css/widget.css';
-            style.rel = 'stylesheet';
-
-            // Load style in the head
-            document.head.appendChild(style);
-        }
-        loadCss().then();
-
         // create the html content to be inserted
         const widgetContainer = document.createElement('div');
 
@@ -52,7 +41,18 @@
             </div>
         `;
 
-        parentElement.appendChild(widgetContainer);
+        async function loadCss() {
+            // Load CSS
+            const style = document.createElement('link');
+            style.href = 'https://chat.lionenergy.com/css/widget.css';
+            style.rel = 'stylesheet';
+
+            // Load style in the head
+            document.head.appendChild(style);
+        }
+        loadCss().then(()=>{
+            parentElement.appendChild(widgetContainer);
+        });
 
         const responseDiv = document.getElementById('chat-response');  // Container for all responses
         const thinkingDiv = document.getElementById('thinkingDiv');  // Container for "Thinking..."
