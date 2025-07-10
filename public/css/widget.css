@@ -145,7 +145,7 @@
 #lion-chatbot-button {
     border:0;
     border-radius:100px;
-    background-color:var(--bg-lion-orange);
+    background-color:var(--lion-orange);
     color:black;
     line-height:1;
     padding:.5em 1em;
