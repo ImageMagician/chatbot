@@ -154,6 +154,10 @@
     margin-right:0;
 }
 
+#lion-chatbot-widget .chat-section > p:last-child {
+    margin-bottom:0;
+}
+
 #lion-chatbot-widget #chat-input-group {
     border-radius:.4375rem;
     border:1px solid rgba(0,0,0,.2);
