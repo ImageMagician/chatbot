@@ -35,10 +35,11 @@
     display:none;
     margin-top:1rem;
     font-weight: 700;
-    width: 120px;
     transition: width .25s ease-in-out, padding .25s ease-in-out;
     position: relative;
     overflow: hidden;
+    height:40px !important;
+    width:120px;
 }
 
 #lion-chatbot.fixed #lion-chatbot-button {
@@ -52,18 +53,22 @@
 
 
 #chatbot-button-text {
-    opacity: 1;
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%, -50%);
     transition: opacity .25s ease-in-out;
     white-space: nowrap;
+    opacity: 1;
 }
 
 #chatbot-button-x {
     position:absolute;
-    left:0;
-    top:0;
+    left:50%;
+    top:50%;
     transform:translate(-50%, -50%);
-    opacity:0;
     transition: opacity .25s ease-in-out;
+    opacity:0;
 }
 
 #lion-chatbot-button.clicked #chatbot-button-text {
