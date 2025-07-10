@@ -64,7 +64,7 @@
         loadCss().then(()=>{
             setTimeout( function() {
                 widgetContainer.classList.remove( 'yyz-display-none' );
-            }, 500);
+            }, 2000);
         });
 
         parentElement.appendChild(widgetContainer);
