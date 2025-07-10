@@ -24,6 +24,7 @@
 
         // create the html content to be inserted
         const widgetContainer = document.createElement('div');
+        widgetContainer.style.display = "none";
 
         widgetContainer.id = 'lion-chatgpt-widget';
         widgetContainer.innerHTML = `
@@ -51,8 +52,10 @@
             document.head.appendChild(style);
         }
         loadCss().then(()=>{
-            parentElement.appendChild(widgetContainer);
+            widgetContainer.style.display = '';
         });
+
+        parentElement.appendChild(widgetContainer);
 
         const responseDiv = document.getElementById('chat-response');  // Container for all responses
         const thinkingDiv = document.getElementById('thinkingDiv');  // Container for "Thinking..."
