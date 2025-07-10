@@ -215,3 +215,7 @@
 .yyz-display-none {
     display:none !important;
 }
+
+#lion-chatbot li > p:has(+ ul) {
+    margin-bottom:0;
+}
