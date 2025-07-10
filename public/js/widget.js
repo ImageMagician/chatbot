@@ -52,7 +52,7 @@
             document.head.appendChild(style);
         }
         loadCss().then(()=>{
-            widgetContainer.style.display = '';
+            // widgetContainer.style.display = '';
         });
 
         parentElement.appendChild(widgetContainer);
