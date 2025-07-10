@@ -84,7 +84,7 @@
             responseDiv.innerHTML = '<div class="chat-section">Hello, and welcome to Lion AI! What would you like to know about the <strong>' + initialProduct + '</strong> or any other Lion Energy product?</div>';
         }
         else {
-            responseDiv.innerHTML = '<div class="chat-section"><strong>Hello, and welcome to Lion AI!</strong> Ask any question you have about Lion Energy Products.</div>';
+            responseDiv.innerHTML = '<div class="chat-section"><strong>Hello, and welcome to Lion AI!</strong> Ask any question you have about Lion Energy products.</div>';
         }
 
         // Click events: for the input field and the button
