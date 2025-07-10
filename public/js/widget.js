@@ -22,13 +22,16 @@
             return
         }
 
-        // Load CSS
-        const style = document.createElement('link');
-        style.href = 'https://chat.lionenergy.com/css/widget.css';
-        style.rel = 'stylesheet';
+        async function loadCss() {
+            // Load CSS
+            const style = document.createElement('link');
+            style.href = 'https://chat.lionenergy.com/css/widget.css';
+            style.rel = 'stylesheet';
 
-        // Load style in the head
-        document.head.appendChild(style);
+            // Load style in the head
+            document.head.appendChild(style);
+        }
+        loadCss().then();
 
         // create the html content to be inserted
         const widgetContainer = document.createElement('div');
@@ -69,7 +72,7 @@
         // Click events: for the input field and the button
         chatInput.addEventListener('keydown', function(event) {
             if (event.key === "Enter") {
-                remoteChatPull();
+                remoteChatPull().then();
             }
         });
 
