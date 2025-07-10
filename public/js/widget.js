@@ -212,6 +212,7 @@
 
         async function remoteChatPull() {
             let chatInputValue = document.getElementById('chat-input').value;
+            await appendMessageContainer('user', chatInputValue);
 
             /**
              * The initialPrompt is the product name added on the layout side.
@@ -251,7 +252,6 @@
                 { role: 'user', content: chatInputValue }
             );
 
-            await appendMessageContainer('user', chatInputValue);
 
             thinkingDiv.textContent = 'Thinking...';
             chatInput.value = '';
