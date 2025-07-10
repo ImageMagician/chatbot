@@ -22,6 +22,8 @@
             return
         }
 
+        parentElement.class = 'fixed';
+
         // create the html content to be inserted
         const widgetContainer = document.createElement('div');
         widgetContainer.style.display = "none";
