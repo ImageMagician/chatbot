@@ -45,6 +45,7 @@
             </div>
             <button id="lion-chatbot-button" type="button">
                 <span id="chatbot-button-text">Lion AI</span>
+                <span id="chatbot-button-x">&#10005;</span>
             </button>
         `;
 

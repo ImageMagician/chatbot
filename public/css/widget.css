@@ -15,6 +15,7 @@
     max-width: 21rem;
     max-height:40%;
     display:flex;
+    z-index:2147483647;
 }
 
 #lion-chatbot-container {
@@ -34,10 +35,43 @@
     display:none;
     margin-top:1rem;
     font-weight: 700;
+    width: 120px;
+    transition: width .25s ease-in-out, padding .25s ease-in-out;
+    position: relative;
+    overflow: hidden;
 }
 
 #lion-chatbot.fixed #lion-chatbot-button {
     display:block;
+}
+
+#lion-chatbot-button.clicked {
+    width: 40px;
+    padding: .75em;
+}
+
+
+#chatbot-button-text {
+    opacity: 1;
+    transition: opacity .25s ease-in-out;
+    white-space: nowrap;
+}
+
+#chatbot-button-x {
+    position:absolute;
+    left:0;
+    top:0;
+    transform:translate(-50%, -50%);
+    opacity:0;
+    transition: opacity .25s ease-in-out;
+}
+
+#lion-chatbot-button.clicked #chatbot-button-text {
+    opacity: 0;
+}
+
+#lion-chatbot-button.clicked #chatbot-button-x {
+    opacity: 1;
 }
 
 #lion-chatbot-widget {
