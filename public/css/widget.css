@@ -51,7 +51,6 @@
     padding: .75em;
 }
 
-
 #chatbot-button-text {
     position:absolute;
     left:50%;
@@ -60,6 +59,11 @@
     transition: opacity .25s ease-in-out;
     white-space: nowrap;
     opacity: 1;
+}
+
+#lion-chatbot-button-text img {
+    width: 1.5em;
+    transform: translateX(-25%);
 }
 
 #chatbot-button-x {

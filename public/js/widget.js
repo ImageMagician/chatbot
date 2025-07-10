@@ -45,7 +45,7 @@
             </div>
             <button id="lion-chatbot-button" type="button">
                 <span id="chatbot-button-text">
-                    <img src="https://chat.lionenergy.com/img/lion-icon.svg" alt="Lion Energy" width="16" height="16">
+                    <img src="https://chat.lionenergy.com/img/lion-icon.svg" alt="Lion Energy">
                     Lion AI
                 </span>
                 <span id="chatbot-button-x">&#10005;</span>
