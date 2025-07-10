@@ -212,6 +212,8 @@
 
         async function remoteChatPull() {
             let chatInputValue = document.getElementById('chat-input').value;
+
+            // Add the question to the thread on screen.
             await appendMessageContainer('user', chatInputValue);
 
             /**
@@ -222,22 +224,8 @@
             const initialPrompt = document.getElementById('initial-message');
             if (initialPrompt) {
                 // Check if any product name appears within the text
-                // Pull all products from API.
-                const products = fetch('https://chat.lionenergy.com/api/products', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    }
-                })
-                .then(response => response.json())
-                .then(data => console.log(data))
-                .catch(err => console.error(err));
-
-                console.log(products);
-
-                // if (!chatInputValue.toLowerCase().includes(products)) {}
-
-                // If no product names were found
+                // If no product names were found, append (<product>) to the end of chatInputValue
+                // to help with the prompt.
                 if (!chatInputValue.toLowerCase().includes(initialPrompt.textContent.toLowerCase())) {
                     chatInputValue += " (" + initialPrompt.textContent + ")";
                 }
