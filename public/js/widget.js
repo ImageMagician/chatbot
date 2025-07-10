@@ -22,7 +22,7 @@
             return
         }
 
-        parentElement.class = 'fixed';
+        parentElement.classList.add('fixed');
 
         // create the html content to be inserted
         const widgetContainer = document.createElement('div');
