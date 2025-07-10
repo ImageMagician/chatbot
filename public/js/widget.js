@@ -54,7 +54,7 @@
         loadCss().then(()=>{
             setTimeout( function() {
                 widgetContainer.style.display = '';
-            }, 200);
+            }, 500);
         });
 
         parentElement.appendChild(widgetContainer);
