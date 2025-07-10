@@ -26,22 +26,26 @@
 
         // create the html content to be inserted
         const widgetContainer = document.createElement('div');
-        widgetContainer.style.display = "none";
-
-        widgetContainer.id = 'lion-chatgpt-widget';
+        widgetContainer.id = 'lion-chatbot-container';
+        widgetContainer.classList.add('yyz-display-none');
         widgetContainer.innerHTML = `
-            <div id="chat-form">
-                <h4><strong>Lion AI</strong></h4>
-                <div id="chat-input-group">
-                    <label for="chat-input" aria-labelledby="Ask me about Lion Energy Products" class="yyz-display-none">Ask me about Lion Energy products:</label>
-                    <input type="text" id="chat-input" placeholder="Ask me about our products…" />
-                    <button id="chat-submit">Ask</button>
+            <div id="lion-chatbot-widget" class="yyz-display-none">
+                <div id="chat-form">
+                    <h4><strong>Lion AI</strong></h4>
+                    <div id="chat-input-group">
+                        <label for="chat-input" aria-labelledby="Ask me about Lion Energy Products" class="yyz-display-none">Ask me about Lion Energy products:</label>
+                        <input type="text" id="chat-input" placeholder="Ask me about our products…" />
+                        <button id="chat-submit">Ask</button>
+                    </div>
+                </div>
+                <div id="response-container">
+                    <div id="chat-response"></div>
+                    <div id="thinkingDiv"></div>
                 </div>
             </div>
-            <div id="response-container">
-                <div id="chat-response"></div>
-                <div id="thinkingDiv"></div>
-            </div>
+            <button id="lion-chatbot-button" type="button">
+                Lion AI
+            </button>
         `;
 
         async function loadCss() {
@@ -55,7 +59,7 @@
         }
         loadCss().then(()=>{
             setTimeout( function() {
-                widgetContainer.style.display = '';
+                widgetContainer.classList.remove( 'yyz-display-none' );
             }, 500);
         });
 
@@ -168,5 +172,10 @@
             const responseContainer = document.getElementById('response-container');
             responseContainer.scrollTop = responseContainer.scrollHeight;
         }
+
+        const showHideBtn = document.getElementById('lion-chatbot-button');
+        showHideBtn.addEventListener('click', (e) => {
+            document.getElementById('lion-chatbot-widget').classList.toggle('yyz-display-none');
+        })
     }
 })();
