@@ -17,6 +17,10 @@
     padding-inline-start: 2em;
 }
 
+#lion-chatbot p {
+    margin-bottom: 0.5em;
+}
+
 #lion-chatbot.fixed {
     position: fixed;
     bottom: 2rem;
