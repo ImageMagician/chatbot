@@ -65,7 +65,7 @@
         }
         loadCss().then(()=>{
             setTimeout( function() {
-                widgetContainer.classList.remove( 'yyz-display-none' );
+                widgetContainer.display.style = '';
             }, 2000);
         });
 
