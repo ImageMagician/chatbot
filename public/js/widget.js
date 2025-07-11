@@ -193,7 +193,8 @@
 
 })();
 
-document.onload = function() {
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM is loaded.');
     /**
      * When the user scrolls the mobile view, the top header with .header-sticky gets a new class .header-hidden.
      * When that happens, the bottom nav bar shows up.
@@ -212,4 +213,4 @@ document.onload = function() {
     });
 
     observer.observe(mobileTopNav, { attributes: true, attributeFilter: ['class'] });
-}
+});
