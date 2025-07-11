@@ -127,10 +127,12 @@
 }
 
 #lion-chatbot-widget #chat-form > h4:first-child {
-    margin: -1rem -1rem 1rem -1rem;
     background: var(--lion-dark-gray);
-    padding: 1.5rem .75rem;
     border-radius: .4375rem .4375rem 0 0;
+    color: white;
+    margin: -1rem -1rem 1rem -1rem;
+    padding: 1.5rem .75rem;
+    text-align: center;
 }
 
 #lion-chatbot-widget hr {
