@@ -16,40 +16,42 @@
     document.body.appendChild(markedScript);
 
     function initializeChat() {
-        const parentElement = document.getElementById('lion-chatbot');
-        if (!parentElement) {
-            console.error('Lion Chatbot parent container could not be found.');
-            return
-        }
-
-        parentElement.classList.add('fixed');
+        // const parentElement = document.getElementById('lion-chatbot');
+        // if (!parentElement) {
+        //     console.error('Lion Chatbot parent container could not be found.');
+        //     return
+        // }
+        //
+        // parentElement.classList.add('fixed');
 
         // create the html content to be inserted
         const widgetContainer = document.createElement('div');
         widgetContainer.id = 'lion-chatbot-container';
         widgetContainer.classList.add('yyz-display-none');
         widgetContainer.innerHTML = `
-            <div id="lion-chatbot-widget" class="yyz-display-none">
-                <div id="chat-form">
-                    <h4><strong>Lion AI</strong></h4>
-                    <div id="chat-input-group">
-                        <label for="chat-input" aria-labelledby="Ask me about Lion Energy Products" class="yyz-display-none">Ask me about Lion Energy products:</label>
-                        <input type="text" id="chat-input" placeholder="Ask me about our products…" />
-                        <button id="chat-submit">Ask</button>
+            <div id="lion-chatbot" class="fixed">
+                <div id="lion-chatbot-widget" class="yyz-display-none">
+                    <div id="chat-form">
+                        <h4><strong>Lion AI</strong></h4>
+                        <div id="chat-input-group">
+                            <label for="chat-input" aria-labelledby="Ask me about Lion Energy Products" class="yyz-display-none">Ask me about Lion Energy products:</label>
+                            <input type="text" id="chat-input" placeholder="Ask me about our products…" />
+                            <button id="chat-submit">Ask</button>
+                        </div>
+                    </div>
+                    <div id="response-container">
+                        <div id="chat-response"></div>
+                        <div id="thinkingDiv"></div>
                     </div>
                 </div>
-                <div id="response-container">
-                    <div id="chat-response"></div>
-                    <div id="thinkingDiv"></div>
-                </div>
+                <button id="lion-chatbot-button" type="button">
+                    <span id="chatbot-button-text">
+                        <img src="https://chat.lionenergy.com/img/lion-icon.svg" alt="Lion Energy">
+                        Lion AI
+                    </span>
+                    <span id="chatbot-button-x">&#10005;</span>
+                </button>
             </div>
-            <button id="lion-chatbot-button" type="button">
-                <span id="chatbot-button-text">
-                    <img src="https://chat.lionenergy.com/img/lion-icon.svg" alt="Lion Energy">
-                    Lion AI
-                </span>
-                <span id="chatbot-button-x">&#10005;</span>
-            </button>
         `;
 
         async function loadCss() {
