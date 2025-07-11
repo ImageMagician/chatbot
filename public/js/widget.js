@@ -31,7 +31,7 @@
 
         const widgetContainer = document.createElement('div');
         widgetContainer.id = 'widgetContainer';
-        widgetContainer.display.style= 'none';
+        widgetContainer.style.display = 'none';
         
         widgetContainer.innerHTML = `
             <div id="lion-chatbot-widget" class="yyz-display-none">
@@ -68,9 +68,9 @@
         // Load style in the head
         document.head.appendChild(style);
 
-        setTimeout( function() {
-            widgetContainer.display.style = '';
-        }, 3000);
+        style.onload = function() {
+            widgetContainer.style.display = '';
+        }
 
         const responseDiv = document.getElementById('chat-response');  // Container for all responses
         const thinkingDiv = document.getElementById('thinkingDiv');  // Container for "Thinking..."
