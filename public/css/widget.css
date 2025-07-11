@@ -2,6 +2,7 @@
     --lion-orange: #ffcf51;
     --lion-question-bg: #dde3e9;
     --lion-answer-bg: #f0f0f0;
+    --lion-dark-gray: #444;
 }
 
 #lion-chatbot {
@@ -127,8 +128,8 @@
 
 #lion-chatbot-widget #chat-form > h4:first-child {
     margin: -1rem -1rem 1rem -1rem;
-    background: var(--lion-orange);
-    padding: .75rem;
+    background: var(--lion-dark-gray);
+    padding: 1.5rem .75rem;
     border-radius: .4375rem .4375rem 0 0;
 }
 
