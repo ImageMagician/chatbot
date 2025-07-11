@@ -244,26 +244,26 @@
 
 @media (max-width:480px) {
     #lion-chatbot.fixed {
-        bottom: 0;
-        left: 0;
+        bottom: .5em;
+        left: .5em;
         max-height: fit-content;
         max-width: fit-content;
+    }
+
+    #lion-chatbot.fixed.clicked {
+        background-color: rgba(0,0,0,.75);
     }
 
     #lion-chatbot-container {
         height:min-content;
     }
 
-    #lion-chatbot-container.clicked {
-        height:max-content;
-    }
-
-    #lion-chatbot-button {
-        margin:0 0 5em 1em;
+    #lion-chatbot.fixed.clicked #lion-chatbot-container {
+        height:inherit;
     }
 
     #lion-chatbot-button.clicked {
-        border-radius: 0;
+        border-radius: 0 0 .5em .5em;
         margin-top: 0;
         padding-bottom: 2em;
         padding-top: 2em;
