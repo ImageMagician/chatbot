@@ -62,11 +62,6 @@
     display:block;
 }
 
-#lion-chatbot-button.clicked {
-    width: 40px;
-    padding: .75em;
-}
-
 #chatbot-button-text {
     left: 50%;
     opacity: 1;
