@@ -45,9 +45,8 @@
     display:none;
     font-weight: 700;
     line-height:1;
-    height:40px !important;
     margin-top:1rem;
-    padding:.75em 1.5em;
+    padding:20px;
     position: relative;
     overflow: hidden;
     transition: width .25s ease-in-out, padding .25s ease-in-out, transform .125s ease-in-out, box-shadow .375s ease-in-out;
