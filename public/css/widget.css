@@ -250,8 +250,16 @@
         max-width: fit-content;
     }
 
-    #lion-chatbot-button {
+    #lion-chatbot-container {
+        height:min-content;
+    }
 
+    #lion-chatbot-container.clicked {
+        height:max-content;
+    }
+
+    #lion-chatbot-button {
+        margin:0 0 5em 1em;
     }
 
     #lion-chatbot-button.clicked {

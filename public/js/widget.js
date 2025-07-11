@@ -186,6 +186,7 @@
         const showHideBtn = document.getElementById('lion-chatbot-button');
         showHideBtn.addEventListener('click', (e) => {
             document.getElementById('lion-chatbot-widget').classList.toggle('yyz-display-none');
+            document.getElementById('lion-chatbot-container').classList.toggle('clicked');
             showHideBtn.classList.toggle('clicked');
         })
     }
