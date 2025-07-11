@@ -202,9 +202,9 @@ document.addEventListener('DOMContentLoaded', function() {
      */
     const mobileTopNav = document.querySelector('.header-sticky');
     console.log("top nav: ", mobileTopNav);
-    const lionChatbot = document.getElementById('lion-chatbot');
 
     const observer = new MutationObserver((mutationsList)=> {
+        const lionChatbot = document.getElementById('lion-chatbot');
         for (const mutation of mutationsList) {
             if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
                 if ( mobileTopNav.classList.contains( 'header-hidden') ) {
