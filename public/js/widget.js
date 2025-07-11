@@ -191,24 +191,25 @@
         })
     }
 
-    document.onload = function() {
-        /**
-         * When the user scrolls the mobile view, the top header with .header-sticky gets a new class .header-hidden.
-         * When that happens, the bottom nav bar shows up.
-         * This adjusts the position of the chat button to allow for view of the bottom nav
-         */
-        const mobileTopNav = document.querySelector('.header-sticky');
-        console.log("top nav: ", mobileTopNav);
-        const lionChatbot = document.getElementById('lion-chatbot');
-
-        const observer = new MutationObserver((mutationsList)=> {
-            for (const mutation of mutationsList) {
-                if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-                    console.log('new class list: ', mobileTopNav.className);
-                }
-            }
-        });
-
-        observer.observe(mobileTopNav, { attributes: true, attributeFilter: ['class'] });
-    }
 })();
+
+document.onload = function() {
+    /**
+     * When the user scrolls the mobile view, the top header with .header-sticky gets a new class .header-hidden.
+     * When that happens, the bottom nav bar shows up.
+     * This adjusts the position of the chat button to allow for view of the bottom nav
+     */
+    const mobileTopNav = document.querySelector('.header-sticky');
+    console.log("top nav: ", mobileTopNav);
+    const lionChatbot = document.getElementById('lion-chatbot');
+
+    const observer = new MutationObserver((mutationsList)=> {
+        for (const mutation of mutationsList) {
+            if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                console.log('new class list: ', mobileTopNav.className);
+            }
+        }
+    });
+
+    observer.observe(mobileTopNav, { attributes: true, attributeFilter: ['class'] });
+}
