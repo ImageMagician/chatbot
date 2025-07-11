@@ -54,6 +54,9 @@
             </div>
         `;
 
+        // parentElement.appendChild(widgetContainer);
+        document.body.appendChild(widgetContainer);
+
         async function loadCss() {
             // Load CSS
             const style = document.createElement('link');
@@ -65,12 +68,10 @@
         }
         loadCss().then(()=>{
             setTimeout( function() {
-                widgetContainer.display.style = '';
+                document.getElementById('lion-chatbot-container').display.style = '';
             }, 2000);
         });
 
-        // parentElement.appendChild(widgetContainer);
-        document.body.appendChild(widgetContainer);
 
         const responseDiv = document.getElementById('chat-response');  // Container for all responses
         const thinkingDiv = document.getElementById('thinkingDiv');  // Container for "Thinking..."
