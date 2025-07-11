@@ -241,3 +241,24 @@
 #lion-chatbot li > p:has(+ ul) {
     margin-bottom:0;
 }
+
+@media (max-width:480px) {
+    #lion-chatbot.fixed {
+        bottom: 0;
+        left: 0;
+        max-height: fit-content;
+        max-width: fit-content;
+    }
+
+    #lion-chatbot-button {
+
+    }
+
+    #lion-chatbot-button.clicked {
+        border-radius: 0;
+        margin-top: 0;
+        padding-bottom: 2em;
+        padding-top: 2em;
+        width: 100%;
+    }
+}
