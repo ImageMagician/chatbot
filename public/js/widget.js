@@ -30,7 +30,7 @@
         widgetShell.classList.add('fixed');
 
         const widgetContainer = document.createElement('div');
-        widgetContainer.id = 'widgetContainer';
+        widgetContainer.id = 'lion-chatbot-container';
         widgetContainer.style.display = 'none';
         
         widgetContainer.innerHTML = `
