@@ -207,7 +207,12 @@ document.addEventListener('DOMContentLoaded', function() {
     const observer = new MutationObserver((mutationsList)=> {
         for (const mutation of mutationsList) {
             if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-                console.log('new class list: ', mobileTopNav.className);
+                if ( mobileTopNav.classList.contains( 'header-hidden') ) {
+                    lionChatbot.classList.add( 'bottom-nav-buffer' );
+                }
+                else {
+                    lionChatbot.classList.remove( 'bottom-nav-buffer' );
+                }
             }
         }
     });
