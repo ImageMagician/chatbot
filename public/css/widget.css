@@ -70,6 +70,7 @@
 #chatbot-button-text img {
     width: 1.5em;
     transform: translateX(-25%);
+    display: inline-block !important;
 }
 
 #chatbot-button-x {
