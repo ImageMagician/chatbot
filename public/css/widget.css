@@ -139,6 +139,11 @@
     margin:1rem 0 !important;
 }
 
+#lion-chatbot-widget a {
+    color: rgb(50,125,200);
+    text-decoration: underline;
+}
+
 #lion-chatbot-widget p {
     margin-top: .5em;
     margin-bottom: .5em;
