@@ -26,10 +26,10 @@
 
         // create the html content to be inserted
         const widgetContainer = document.createElement('div');
-        widgetContainer.id = 'lion-chatbot-container';
-        widgetContainer.classList.add('yyz-display-none');
+        widgetContainer.id = 'lion-chatbot';
+        widgetContainer.classList.add('fixed');
         widgetContainer.innerHTML = `
-            <div id="lion-chatbot" class="fixed">
+            <div id="lion-chatbot-container" style="display:none">
                 <div id="lion-chatbot-widget" class="yyz-display-none">
                     <div id="chat-form">
                         <h4><strong>Lion AI</strong></h4>
