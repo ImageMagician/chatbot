@@ -198,7 +198,7 @@
          * This adjusts the position of the chat button to allow for view of the bottom nav
          */
         const mobileTopNav = document.querySelector('.header-sticky');
-        console.log(mobileTopNav);
+        console.log("top nav: ", mobileTopNav);
         const lionChatbot = document.getElementById('lion-chatbot');
 
         const observer = new MutationObserver((mutationsList)=> {
