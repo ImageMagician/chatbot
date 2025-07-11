@@ -17,10 +17,6 @@
     padding-inline-start: 2em;
 }
 
-#lion-chatbot p {
-    margin-bottom: 0.5em;
-}
-
 #lion-chatbot.fixed {
     position: fixed;
     bottom: 2rem;
@@ -144,7 +140,8 @@
 }
 
 #lion-chatbot-widget p {
-    margin-top:0 !important;
+    margin-top: .5em;
+    margin-bottom: .5em;
 }
 
 #lion-chatbot-widget #response-container {
