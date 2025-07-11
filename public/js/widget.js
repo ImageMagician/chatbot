@@ -67,7 +67,8 @@
             }, 2000);
         });
 
-        parentElement.appendChild(widgetContainer);
+        // parentElement.appendChild(widgetContainer);
+        document.body.appendChild(widgetContainer);
 
         const responseDiv = document.getElementById('chat-response');  // Container for all responses
         const thinkingDiv = document.getElementById('thinkingDiv');  // Container for "Thinking..."
