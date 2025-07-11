@@ -258,6 +258,7 @@
 
     #lion-chatbot.fixed.clicked {
         background-color: rgba(0,0,0,.45);
+        bottom: 0 !important;
     }
 
     #lion-chatbot-container {
