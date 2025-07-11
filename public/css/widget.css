@@ -111,9 +111,9 @@
     padding: 1em;
 }
 
-#lion-chatbot-widget h1 { font-size:1.75rem; }
-#lion-chatbot-widget h2 { font-size:1.5rem; }
-#lion-chatbot-widget h3 { font-size:1.25rem }
+#lion-chatbot-widget h1 { font-size:1.625rem; }
+#lion-chatbot-widget h2 { font-size:1.4125rem; }
+#lion-chatbot-widget h3 { font-size:1.125rem }
 #lion-chatbot-widget h4 { font-size:1rem; }
 #lion-chatbot-widget h5 { font-size: 0.875rem; }
 
@@ -124,6 +124,7 @@
 #lion-chatbot-widget h5,
 #lion-chatbot-widget h6 {
     margin-top: 1rem;
+    line-height: 1.25em;
 }
 
 #lion-chatbot-widget #chat-form > h4:first-child {
