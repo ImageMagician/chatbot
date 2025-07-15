@@ -78,6 +78,15 @@
 
         style.onload = function() {
             widgetContainer.style.display = '';
+
+            // Show the teaser bubble if they haven't seen it on this tab.
+            setTimeout( function() {
+               const chatStartUp = sessionStorage.getItem('lion-chat-startup');
+               if (!chatStartUp) {
+                   document.getElementById('lion-chatbot-intro_bubble').classList.add('show');
+                   sessionStorage.setItem('lion-chat-startup', '1');
+               }
+            }, 2000);
         }
 
         const responseDiv = document.getElementById('chat-response');  // Container for all responses
