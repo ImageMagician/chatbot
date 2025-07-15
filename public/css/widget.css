@@ -274,7 +274,11 @@
     color: white;
     padding: 2px 12px;
     border-radius: 12px;
-    display: none;
+    visibility: hidden;
+}
+
+#lion-chatbot-intro_bubble:hover > button#lion-chatbot-btn-close {
+    visibility:visible;
 }
 
 #lion-chatbot-intro_bubble #lion-chatbot-bubble-exterior {
