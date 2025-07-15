@@ -241,6 +241,68 @@
     margin-bottom:0;
 }
 
+/*
+ * Bubble styles
+ */
+
+#lion-chatbot-intro_bubble {
+    position: absolute;
+    left: 1rem;
+    z-index: 321321321;
+    bottom: 3.125rem;
+    opacity:0;
+    transition: opacity .5s ease-in, transform .375s ease-in;
+    transform: scale(.75);
+    transform-origin: bottom left;
+}
+
+#lion-chatbot-intro_bubble.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+#lion-chatbot-intro_bubble > button#lion-chatbot-btn-close {
+    background: #444;
+    font-size: .75rem;
+    margin-left: 4px;
+    margin-bottom: 6px;
+    color: white;
+    padding: 2px 12px;
+    border-radius: 12px;
+    display: none;
+}
+
+#lion-chatbot-intro_bubble #lion-chatbot-bubble-exterior {
+    width: 175px;
+    background: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .25);
+    border: 2px solid rgba(0, 0, 0, .15);
+}
+
+#lion-chatbot-intro_bubble #lion-chatbot-bubble-exterior:after {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: white;
+    position: absolute;
+    bottom: -5px;
+    left: 20px;
+    transform: rotate(45deg);
+    z-index: 0;
+}
+
+#lion-chatbot-intro_bubble #lion-chatbot-bubble-interior {
+    padding: .75rem;
+    background: white;
+    border-radius: .875rem;
+    position: relative;
+}
+
+/*
+ * Media styles
+ */
+
 @media (max-width:480px) {
     #lion-chatbot.fixed {
         bottom: 0;

@@ -54,6 +54,14 @@
                     Lion AI
                 </span>
                 <span id="chatbot-button-x">&#10005;</span>
+                <div id="lion-chatbot-intro_bubble">
+                    <button type="button" id="lion-chatbot-btn-close">Close</button>
+                    <div id="lion-chatbot-bubble-exterior">
+                        <div id="lion-chatbot-bubble-interior">
+                            Have a question? Ask it here.
+                        </div>
+                    </div>
+                </div>
             </button>
         `;
 
