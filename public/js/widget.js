@@ -233,4 +233,11 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     observer.observe(mobileTopNav, { attributes: true, attributeFilter: ['class'] });
+
+    /**
+     * Add event listener on teaser bubble close button
+     */
+    document.getElementById('lion-chatbot-btn-close').addEventListener('click', () => {
+       document.getElementById('lion-chatbot-intro_bubble').classList.remove('show');
+    });
 });
