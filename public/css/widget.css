@@ -34,11 +34,19 @@
     height:100%;
 }
 
+#lion-chatbot.embed {
+    height:auto;
+}
+
 #lion-chatbot-container {
     display: flex;
     flex-direction: column;
     align-items: start;
     justify-content: end;
+}
+
+#lion-chatbot.embed #lion-chatbot-container {
+    display:block;
 }
 
 #lion-chatbot-button {
@@ -138,6 +146,10 @@
     margin: -1rem -1rem 1rem -1rem;
     padding: 1.5rem .75rem;
     text-align: center;
+}
+
+#lion-chatbot.embed #lion-chatbot-widget #chat-form > h4:first-child {
+    display:none;
 }
 
 #lion-chatbot-widget hr {
