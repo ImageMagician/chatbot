@@ -378,10 +378,16 @@
     #lion-chatbot.embed {
         position: fixed;
         z-index: 2147483647;
-        left: .125rem;
-        right: .125rem;
+        left: .1875rem;
+        right: .1875rem;
         top: 5rem;
+        bottom: .1875rem;
+        transition:top .25s ease-in-out, bottom .25s ease-in-out;
+    }
+
+    #lion-chatbot.embed.bottom-nav-buffer {
         bottom: 3.85rem;
+        top: .1875rem;
     }
 
     #lion-chatbot.embed #lion-chatbot-container {
