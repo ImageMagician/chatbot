@@ -283,12 +283,13 @@
 }
 
 #lion-chatbot-intro_bubble #lion-chatbot-bubble-exterior {
-    width: 175px;
+    width: 205px;
     background: white;
     border-radius: 1rem;
     box-shadow: 0 4px 10px rgba(0, 0, 0, .25);
     border: 2px solid rgba(0, 0, 0, .15);
-    cursor:pointer;
+    cursor: pointer;
+    font-size: .9125rem;
 }
 
 #lion-chatbot-intro_bubble #lion-chatbot-bubble-exterior:after {
@@ -308,6 +309,16 @@
     background: white;
     border-radius: .875rem;
     position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#lion-chatbot-intro_bubble #lion-chatbot-bubble-interior img {
+    width: 40px;
+    background: var(--lion-orange);
+    border-radius: 100px;
+    padding: 6px;
+    margin-right: .625em;
 }
 
 /*

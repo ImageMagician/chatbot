@@ -59,7 +59,8 @@
                 <button type="button" id="lion-chatbot-btn-close">Close</button>
                 <div id="lion-chatbot-bubble-exterior">
                     <div id="lion-chatbot-bubble-interior">
-                        Have a question? Ask it here.
+                        <img src="https://chat.lionenergy.com/img/lion-icon.svg" alt="Lion Energy logo in a circle.">
+                        <p>Have a question? Ask it here.</p>
                     </div>
                 </div>
             </div>
