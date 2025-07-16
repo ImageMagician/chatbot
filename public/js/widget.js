@@ -211,8 +211,9 @@
         showHideBtn.addEventListener('click', (e) => {
             document.getElementById('lion-chatbot-widget').classList.toggle('yyz-display-none');
             document.getElementById('lion-chatbot').classList.toggle('clicked');
+            document.getElementById('lion-chatbot-intro_bubble').classList.remove('show');
             showHideBtn.classList.toggle('clicked');
-        })
+        });
     }
 
 })();
