@@ -237,7 +237,9 @@ document.addEventListener('DOMContentLoaded', function() {
     /**
      * Add event listener on teaser bubble close button
      */
-    document.getElementById('lion-chatbot-btn-close').addEventListener('click', () => {
-       document.getElementById('lion-chatbot-intro_bubble').classList.remove('show');
-    });
+    setTimeout(()=>{
+        document.getElementById('lion-chatbot-btn-close').addEventListener('click', () => {
+           document.getElementById('lion-chatbot-intro_bubble').classList.remove('show');
+        });
+    }, 500);
 });
