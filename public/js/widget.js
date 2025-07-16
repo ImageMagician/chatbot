@@ -37,7 +37,7 @@
         // Determine if this is an embed inside a stack or a button/fixed position
         let scriptType = 'fixed';
 
-        const scripts = document.querySelectorAll('script[src*=chat.lionenergy.com/js/widget.js]');
+        const scripts = document.querySelectorAll('script[src*="chat.lionenergy.com/js/widget.js"]');
         for (let s of scripts ) {
             if ( s.getAttribute('data-type') === 'embed' ) {
                 scriptType = 'embed';
