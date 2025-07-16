@@ -43,7 +43,6 @@
             if ( s.getAttribute('data-type') === 'embed' ) {
                 scriptType = 'embed';
                 scriptLocation = s.parentNode;
-                console.log(scriptLocation);
                 break;
             }
         }
