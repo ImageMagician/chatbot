@@ -36,11 +36,14 @@
 
         // Determine if this is an embed inside a stack or a button/fixed position
         let scriptType = 'fixed';
+        let scriptLocation = document.body;
 
         const scripts = document.querySelectorAll('script[src*="chat.lionenergy.com/js/widget.js"]');
         for (let s of scripts ) {
             if ( s.getAttribute('data-type') === 'embed' ) {
                 scriptType = 'embed';
+                scriptLocation = s.parentNode;
+                console.log(scriptLocation);
                 break;
             }
         }
@@ -85,7 +88,10 @@
         `;
 
         widgetShell.appendChild(widgetContainer);
-        document.body.appendChild(widgetShell);
+
+        // determine location of chat. Embed should put it within the parent container. Fixed will append to the document body.
+        scriptLocation.appendChild(widgetShell);
+
 
         // Load CSS
         const style = document.createElement('link');
