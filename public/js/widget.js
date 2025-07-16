@@ -36,9 +36,15 @@
 
         // Determine if this is an embed inside a stack or a button/fixed position
         let scriptType = 'fixed';
-        if ( document.currentScript && document.currentScript.getAttribute('data-type') === 'embed') {
-            scriptType = 'embed';
+
+        const scripts = document.querySelectorAll('script[src*=chat.lionenergy.com/js/widget.js]');
+        for (let s of scripts ) {
+            if ( s.getAttribute('data-type') === 'embed' ) {
+                scriptType = 'embed';
+                break;
+            }
         }
+
         widgetShell.classList.add(scriptType);
 
         const widgetContainer = document.createElement('div');
