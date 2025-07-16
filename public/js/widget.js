@@ -7,8 +7,10 @@
    if (window.LionChatboxLoaded) return;
    window.LionChatboxLoaded = true;
 
-    // Load marked.js from jsdelivr.net
-    // marked.js turns markdown into html
+    /**
+     *  Load marked.js from jsdelivr.net
+     *  marked.js turns markdown into html
+     */
     const markedScript = document.createElement('script');
     markedScript.type = 'text/javascript';
     markedScript.src = 'https://cdn.jsdelivr.net/npm/marked/marked.min.js';
@@ -27,7 +29,13 @@
         // create the html content to be inserted
         const widgetShell = document.createElement('div');
         widgetShell.id = 'lion-chatbot';
-        widgetShell.classList.add('fixed');
+
+        // Determine if this is an embed inside a stack or a button/fixed position
+        let scriptType = 'fixed';
+        if ( document.currentScript && document.currentScript.getAttribute('data-type') === 'embed') {
+            scriptType = 'embed';
+        }
+        widgetShell.classList.add(scriptType);
 
         const widgetContainer = document.createElement('div');
         widgetContainer.id = 'lion-chatbot-container';
