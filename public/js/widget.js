@@ -103,6 +103,9 @@
 
         style.onload = function() {
             widgetContainer.style.display = '';
+            if ( scriptType === 'embed' ) {
+                widgetContainer.classList.remove('yyz-display-none');
+            }
 
             // Show the teaser bubble if they haven't seen it on this tab.
             setTimeout( function() {
