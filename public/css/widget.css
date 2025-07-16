@@ -374,4 +374,21 @@
         padding-top: 2em;
         width: 100%;
     }
+
+    #lion-chatbot.embed {
+        position: fixed;
+        z-index: 2147483647;
+        left: .125rem;
+        right: .125rem;
+        top: 5rem;
+        bottom: 3.85rem;
+    }
+
+    #lion-chatbot.embed #lion-chatbot-container {
+        height:100%;
+    }
+
+    #lion-chatbot.embed #lion-chatbot-widget #chat-form > h4:first-child {
+        display:block;
+    }
 }
