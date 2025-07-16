@@ -3,9 +3,13 @@
  */
 
 (function () {
-   // prevent re-running
-   if (window.LionChatboxLoaded) return;
-   window.LionChatboxLoaded = true;
+    // prevent re-running. especially if it's loaded on a page for embed mode
+    if (window.LionChatboxLoaded) {
+        if ( !( document.currentScript && document.currentScript.getAttribute( 'data-type' ) === 'embed' ) ) {
+            return;
+        }
+    }
+    window.LionChatboxLoaded = true;
 
     /**
      *  Load marked.js from jsdelivr.net
