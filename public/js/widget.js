@@ -239,7 +239,8 @@ document.addEventListener('DOMContentLoaded', function() {
      */
     setTimeout(()=>{
         document.getElementById('lion-chatbot-btn-close').addEventListener('click', () => {
-           document.getElementById('lion-chatbot-intro_bubble').classList.remove('show');
+            console.log('close click');
+            document.getElementById('lion-chatbot-intro_bubble').classList.remove('show');
         });
     }, 500);
 });
