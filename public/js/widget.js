@@ -92,7 +92,6 @@
              * Add event listener on teaser bubble close button
              */
             document.getElementById('lion-chatbot-btn-close').addEventListener('click', () => {
-                console.log('close click');
                 document.getElementById('lion-chatbot-intro_bubble').classList.remove('show');
             });
         }
