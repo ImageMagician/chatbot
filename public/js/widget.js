@@ -87,6 +87,14 @@
                    sessionStorage.setItem('lion-chat-startup', '1');
                }
             }, 2000);
+
+            /**
+             * Add event listener on teaser bubble close button
+             */
+            document.getElementById('lion-chatbot-btn-close').addEventListener('click', () => {
+                console.log('close click');
+                document.getElementById('lion-chatbot-intro_bubble').classList.remove('show');
+            });
         }
 
         const responseDiv = document.getElementById('chat-response');  // Container for all responses
@@ -233,14 +241,4 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     observer.observe(mobileTopNav, { attributes: true, attributeFilter: ['class'] });
-
-    /**
-     * Add event listener on teaser bubble close button
-     */
-    setTimeout(()=>{
-        document.getElementById('lion-chatbot-btn-close').addEventListener('click', () => {
-            console.log('close click');
-            document.getElementById('lion-chatbot-intro_bubble').classList.remove('show');
-        });
-    }, 500);
 });
