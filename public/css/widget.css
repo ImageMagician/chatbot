@@ -343,7 +343,7 @@
  */
 
 @media (max-width:480px) {
-    html, body { height:100% }
+    html, body { height:100vh }
     #lion-chatbot.fixed {
         right: 0;
         padding: .5rem;
@@ -358,7 +358,7 @@
     #lion-chatbot.fixed.clicked {
         background-color: rgba(0,0,0,.45);
         bottom: 0 !important;
-        height:100vh;
+        height:100%;
     }
 
 
