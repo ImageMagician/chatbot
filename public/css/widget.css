@@ -64,6 +64,7 @@
     overflow: hidden;
     transition: width .25s ease-in-out, padding .25s ease-in-out, transform .125s ease-in-out, box-shadow .375s ease-in-out;
     width:120px;
+    margin-left:auto;
 }
 
 #lion-chatbot-button:hover {
