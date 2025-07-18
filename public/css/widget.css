@@ -364,7 +364,7 @@
     }
 
     #lion-chatbot.fixed.clicked #lion-chatbot-container {
-        height:inherit;
+        height:100%;
     }
 
     #lion-chatbot.fixed.clicked #lion-chatbot-widget {
