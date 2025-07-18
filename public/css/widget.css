@@ -361,6 +361,10 @@
         height:100%;
     }
 
+    #lion-chatbot-widget {
+        height: 100vh !important;
+    }
+
     #lion-chatbot-container {
         height:min-content;
     }
@@ -381,6 +385,8 @@
         padding-top: 2em;
         width: 100%;
     }
+
+    /* Embed Styles */
 
     #lion-chatbot.embed {
         position: fixed;
