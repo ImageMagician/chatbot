@@ -343,6 +343,7 @@
  */
 
 @media (max-width:480px) {
+    /* To fix stupid iOS's issue with fixed objects at 100% height */
     html, body { height: 100% }
 
     #lion-chatbot.fixed {
@@ -365,9 +366,12 @@
         max-height:100vh;
     }
 
-
     #lion-chatbot-container {
         height:min-content;
+    }
+
+    #lion-chatbot-widget #chat-input {
+        font-size:16px !important;
     }
 
     #lion-chatbot.fixed.clicked #lion-chatbot-container,
