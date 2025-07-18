@@ -344,8 +344,7 @@
 
 @media (max-width:480px) {
     #lion-chatbot.fixed {
-        bottom: 0;
-        left: 0;
+        right: 0;
         padding: .5rem;
         max-height: fit-content;
         max-width: fit-content;
