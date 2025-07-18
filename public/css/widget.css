@@ -362,7 +362,7 @@
     }
 
     #lion-chatbot-widget {
-        height: 100vh !important;
+        height: 100% !important;
     }
 
     #lion-chatbot-container {
