@@ -363,7 +363,8 @@
         height:min-content;
     }
 
-    #lion-chatbot.fixed.clicked #lion-chatbot-container {
+    #lion-chatbot.fixed.clicked #lion-chatbot-container,
+    #lion-chatbot #response-container {
         height:100%;
     }
 
