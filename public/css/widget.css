@@ -269,7 +269,7 @@
 
 #lion-chatbot-intro_bubble {
     position: absolute;
-    left: 1rem;
+    right: 0rem;
     z-index: 321321321;
     bottom: 3.125rem;
     opacity:0;
@@ -316,7 +316,7 @@
     background: white;
     position: absolute;
     bottom: -5px;
-    left: 20px;
+    right: 20px;
     transform: rotate(45deg);
     z-index: 0;
 }
