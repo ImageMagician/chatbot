@@ -2,36 +2,49 @@
 
 namespace App\Controllers;
 
-use App\Core\Database;
 use PDO;
 
-class ApiController
+class ApiController extends Controller
 {
 
+    /*
+     * The proxy function is what pulls all system prompts to help build the response to the user's question
+     */
     public function proxy(): void
     {
-        // Get the home URL to block outside queries
-        $pdo = Database::getConnection();
-        $stmt = $pdo->prepare("SELECT api_key FROM `api_key` WHERE name = :name");
-        $stmt->bindValue(':name', 'localhost');
-        $stmt->execute();
-        $url = $stmt->fetch(PDO::FETCH_ASSOC);
+        $_SESSION['ip_address'] = $_SERVER['REMOTE_ADDR'];
 
-        header("Access-Control-Allow-Origin: *"); // Allow requests (adjust in production)
-        header("Access-Control-Allow-Methods: POST");
+        // Process allowlist
+        $stmt = $this->pdo()->prepare('SELECT url FROM allowlist');
+        $stmt->execute();
+
+        $allowlist = $stmt->fetchAll(PDO::FETCH_COLUMN);
+
+  	    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+
+        if (in_array($origin, $allowlist)) {
+            header('Access-Control-Allow-Origin: ' . $origin);
+            header("Vary: Origin");
+        }
+        else {
+            http_response_code(403);
+            echo json_encode(['error' => 'Request from unauthorized URL']);
+            exit;
+        }
+
+        header("Access-Control-Allow-Methods: POST, OPTIONS");
         header("Access-Control-Allow-Headers: Content-Type");
         header('Content-Type: application/json');
+
+        if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+            http_response_code(200);
+            exit;
+        }
 
         // Check if the request is a POST request
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             http_response_code(405); // Method Not Allowed
             echo json_encode(['error' => 'Only POST requests are accepted from this file.']);
-            exit;
-        }
-
-        if ($_SERVER['HTTP_ORIGIN'] != $url['api_key']) {
-            http_response_code(403);
-            echo json_encode(['error' => 'Request from unauthorized URL']);
             exit;
         }
 
@@ -47,8 +60,8 @@ class ApiController
         $categories      = $systemMessage->convertCategories();
         $productLinks    = $systemMessage->convertProductLinks();
         $specs           = $systemMessage->convertProductSpecs();
-        // $documents       = $systemMessage->convertDocumentUploads();
         $discontinued    = $systemMessage->convertDiscontinuedProducts();
+        $documents       = $systemMessage->convertDocumentUploads();
 
         $messages = $input['messages'];
 
@@ -59,7 +72,8 @@ class ApiController
                 $productLinks .
                 $categories .
                 $specs .
-                $discontinued
+                $discontinued .
+                $documents
             ]))
         ];
 
@@ -114,6 +128,44 @@ class ApiController
             exit;
         }
 
+        // Add the last assistant message to the $messages array for saving to db
+        if (!empty( $responseData) ) {
+            $messages[] = [
+                "role" => "assistant",
+                "content" => $responseData['choices'][0]['message']['content'] ?? ''
+            ];
+
+        }
+
+        // Save thread to database
+        $questionThread = new QuestionThreadsController();
+        $questionThread->store($messages);
+
         echo $response;
+    }
+
+    public function api() : void {
+        $this->proxy();
+    }
+
+    // used for widget.js to check product list against initial question
+    public function remoteGetAllProducts () : void {
+        // CORS Headers
+        header("Access-Control-Allow-Origin: *");
+        header("Access-Control-Allow-Methods: GET, POST");
+        header("Access-Control-Allow-Headers: Content-Type");
+
+        // Handle options request
+        if ( $_SERVER['REQUEST_METHOD'] === 'OPTIONS' ) {
+            http_response_code(204);
+            exit;
+        }
+
+        // Get all products
+        $products = ProductsController::allProducts();
+
+        // Return JSON
+        header( 'Content-Type: application/json' );
+        echo json_encode( $products );
     }
 }

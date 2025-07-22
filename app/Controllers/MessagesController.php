@@ -1,14 +1,13 @@
 <?php
 namespace App\Controllers;
 
-use App\Core\Flash;
 use Exception;
 use PDO;
 
 class MessagesController extends Controller {
 
-    public function defineApiKey() : string {
-        $stmt = $this->pdo()->prepare("SELECT * FROM `api_key` where `name` = :name");
+    static function defineApiKey() : string {
+        $stmt = self::pdo()->prepare("SELECT * FROM `api_key` where `name` = :name");
         $stmt->bindValue(':name', 'openai');
         $stmt->execute();
 
@@ -27,7 +26,7 @@ class MessagesController extends Controller {
              ORDER BY c.id, p.id, s.id
         ";
 
-        $stmt = $this->pdo()->prepare($sql);
+        $stmt = self::pdo()->prepare($sql);
         $stmt->execute();
         $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -72,73 +71,15 @@ class MessagesController extends Controller {
 
         return $categories;
     }
-    public function newCategoriesProductsSpecs() : array {
-        $sql = "
-             SELECT c.id AS category_id, c.category_name AS category_name, 
-                   p.id AS product_id, p.product_name AS product_name, p.product_link AS product_link,
-                   s.id as spec_id, s.spec_key, s.spec_value
-             FROM categories c
-             LEFT JOIN products p ON c.id = p.category
-             LEFT JOIN specifications s ON p.id = s.product
-             ORDER BY c.id, p.id, s.id
-        ";
 
-        $stmt = $this->pdo()->prepare($sql);
-        $stmt->execute();
-        $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-        $categories = [];
-
-        foreach($results as $row) {
-            $category_id = $row['category_id'];
-            $product_id = $row['product_id'];
-
-            // Add category if it doesn't exist
-            if (!isset($categories[$category_id])) {
-                $categories[$category_id] = [
-                    'id' => $category_id,
-                    'name' => $row['category_name'],
-                    'products' => [],
-                ];
-            }
-
-            // Add product if it doesn't exist
-            if ($product_id) {
-                if (!isset($categories[$category_id]['products'][$product_id])) {
-                    $categories[$category_id]['products'][$product_id] = [
-                        'id' => $product_id,
-                        'name' => $row['product_name'],
-                        'link' => $row['product_link'],
-                        'specifications' => [],
-                    ];
-                }
-            }
-
-            // Add specifications if they exist
-            if ($row['spec_id']) {
-                $categories[$category_id]['products'][$product_id]['specifications'][] = [
-                    'id' => $row['spec_id'],
-                    'key' => $row['spec_key'],
-                    'value' => $row['spec_value'],
-                ];
-            }
-        }
-
-        foreach ($categories as &$category) {
-            $category['products'] = array_values($category['products']);
-        }
-
-        return $categories;
-    }
-
-    public function getGeneralMessages() : array {
-        $stmt = $this->pdo()->prepare("SELECT * FROM `general_messages`");
+    static function getGeneralMessages() : array {
+        $stmt = self::pdo()->prepare("SELECT * FROM `general_messages`");
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function convertGeneralMessages() : string {
-        $array = $this->getGeneralMessages();
+        $array = self::getGeneralMessages();
 
         $string = "";
 
@@ -167,57 +108,8 @@ class MessagesController extends Controller {
         return $string;
     }
 
-    public function newCategory() : void {
-
-    }
-
-    public function editCategory() : void {
-        try {
-            $stmt = $this->pdo()->prepare("UPDATE categories SET category_name = :category_name WHERE id = :id");
-            $stmt->bindValue(':category_name', $_POST['message']);
-            $stmt->bindValue(':id', $_POST['message_id']);
-            $stmt->execute();
-            Flash::set('success', 'Category updated');
-        }
-        catch(Exception $e) {
-            Flash::set('error', 'Edit Category: ' . $e->getMessage());
-        }
-        header('location: /admin');
-    }
-
-    public function deleteCategory() : void {
-        $stmt = $this->pdo()->prepare("SELECT count(*) as count FROM products WHERE `category` = :id");
-        $stmt->bindValue(':id', $_POST['category_id']);
-        $stmt->execute();
-        $count = $stmt->fetch(PDO::FETCH_ASSOC)['count'];
-
-        if ($count > 0) {
-            Flash::set('error', 'You cannot delete a category that has products associated with it.');
-        }
-        else {
-            try {
-                $stmt = $this->pdo()->prepare("DELETE FROM categories WHERE `id` = :id");
-                $stmt->bindValue(':id', $_POST['category_id']);
-                $stmt->execute();
-                Flash::set('success', "Category successfully deleted.");
-            }
-            catch (Exception $e) {
-                Flash::set('error', "Delete category: " . $e->getMessage());
-            }
-        }
-
-        header('location: /admin');
-    }
-
-    public function getProducts() : array {
-        $sql = "SELECT * FROM  `products`";
-        $stmt = $this->pdo()->query($sql);
-        $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
-
     public function convertProductLinks() : string {
-        $results = $this->getProducts();
+        $results = ProductsController::allProducts();
 
         $string = "## Product Links:\n";
         foreach($results as $row) {
@@ -241,68 +133,8 @@ class MessagesController extends Controller {
         return $string;
     }
 
-    public function addProduct() : void {
-        try {
-            $stmt = $this->pdo()->prepare("INSERT INTO products (product_name, category, product_link) values (:product_name, :category, :link)");
-            $stmt->bindValue(':product_name', $_POST['product_name']);
-            $stmt->bindValue('category', $_POST['category']);
-            $stmt->bindValue('link', $_POST['product_link']);
-            $stmt->execute();
-            Flash::set('success', 'New product has been added.');
-        }
-        catch(Exception $e) {
-            Flash::set('error', 'There was an error adding the product: ' . $e->getMessage());
-        }
-        header('location: /admin');
-    }
-
-    public function editProduct() : void {
-        try {
-            $stmt = $this->pdo()->prepare("UPDATE products SET product_name = :product_name, category = :category, product_link = :link WHERE id = :id");
-            $stmt->bindValue(':product_name', $_POST['product_name']);
-            $stmt->bindValue(':category', $_POST['category']);
-            $stmt->bindValue(':link', $_POST['product_link']);
-            $stmt->bindValue('id', $_POST['message_id']);
-            $stmt->execute();
-            Flash::set('success', 'Product updated');
-        }
-        catch (Exception $e) {
-            Flash::set('error','Edit product query: ' . $e->getMessage());
-        }
-        header('location: /admin');
-    }
-
-    public function deleteProduct() : void {
-        $stmt = $this->pdo()->prepare("SELECT count(*) as count FROM specifications WHERE `product` = :id");
-        $stmt->bindValue(':id', $_POST['product_id']);
-        $stmt->execute();
-        $count = $stmt->fetch(PDO::FETCH_ASSOC)['count'];
-
-        if ($count > 0) {
-            Flash::set('error', 'You cannot delete a product that has specifications associated with it.');
-        }
-        else {
-            try {
-                $stmt = $this->pdo()->prepare("DELETE FROM products WHERE id = :id");
-                $stmt->bindValue(':id', $_POST['product_id']);
-                $stmt->execute();
-                Flash::set('success', "Product successfully deleted.");
-            } catch (Exception $e) {
-                Flash::set('error', "Delete product: " . $e->getMessage());
-            }
-        }
-        header('location: /admin');
-    }
-
-    public function getDiscontinuedProducts() : array
-    {
-        $stmt = $this->pdo()->query("SELECT * FROM `discontinued_products`");
-        $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
-
     public function convertDiscontinuedProducts() : string {
-        $result = $this->getDiscontinuedProducts();
+        $result = DiscontinuedController::allDiscontinuedProducts();
         $string = "## Discontinued Products:\n";
         $string .= "Never reference the following products unless specifically requested. These products have been discontinued:\n";
         foreach ($result as $row) {
@@ -314,29 +146,23 @@ class MessagesController extends Controller {
         return $string;
     }
 
-    public function getDocumentUploads() : array|bool {
-        try {
-            $stmt = $this->pdo()->prepare("SELECT * FROM `pdf_files`");
-            $stmt->execute();
-            return $stmt->fetchAll(PDO::FETCH_ASSOC);
-        }
-        catch(Exception $e) {
-            $_SESSION['error'] = 'Document uploads: ' . $e->getMessage();
-            return false;
-        }
-    }
-
     public function convertDocumentUploads() : string {
-        $result = $this->getDocumentUploads();
+        $files = glob(__DIR__ . '/../../public/uploads/*.{pdf,txt}', GLOB_BRACE);
         $string = "## Document Uploads:\n";
-        foreach($result as $row) {
-            $string .= "### " . $row['pdf_name'] . "\n";
-            $string .= $row['pdf_content'] . "\n";
+        foreach ( $files as $file ) {
+            $extension = pathinfo($file, PATHINFO_EXTENSION);
+            switch ($extension) {
+                case 'pdf' :
+                    $converter = new DocumentsController();
+                    $string .= $converter->extractTextFromPDF( $file );
+                    break;
+                case 'txt' :
+                    $string .= file_get_contents( $file );
+                    break;
+            }
+            $string .= "\n\n---\n\n";
         }
-        return $string;
+        return $string; // limit prompt size
     }
 
-    private function includes() : void {
-        require_once(__DIR__ . '/dbconnect.php');
-    }
 }

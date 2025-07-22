@@ -7,18 +7,11 @@ use App\Core\Flash;
 use Exception;
 use PDO;
 use PDOException;
-use Random\RandomException;
 
 class ProductsController extends Controller
 {
-    /**
-     * @throws RandomException
-     */
     public function index() : void {
-        $stmt = $this->pdo()->prepare("SELECT * FROM products");
-        $stmt->execute();
-        $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
+        $products = self::allProducts();
         $categories = CategoriesController::getCategories();
         $_SESSION['csrf'] = Controller::generateToken();
 
@@ -29,12 +22,30 @@ class ProductsController extends Controller
         $this->renderAdminView('products/add', ['title' => 'Add Product']);
     }
 
+    static function allProducts() : array {
+        $stmt = self::pdo()->prepare("SELECT * FROM products where discontinued is null");
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     /**
-     * @throws RandomException
+     * @throws Exception
      */
-    public function showSingleProduct($id) : void {
+    public function singleProduct(int $id) : bool|array {
+        try {
+            $stmt = self::pdo()->prepare("SELECT * FROM products where id = :id");
+            $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+            $stmt->execute();
+            return $stmt->fetch(PDO::FETCH_ASSOC);
+        }
+        catch (PDOException $e) {
+            throw new Exception($e->getMessage());
+        }
+    }
+
+    public function showSingleProduct(int $id) : void {
         // Get product
-        $stmt = $this->pdo()->prepare("SELECT * FROM products WHERE id = :id");
+        $stmt = self::pdo()->prepare("SELECT * FROM products WHERE id = :id");
         $stmt->bindValue(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
         $product = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -48,20 +59,20 @@ class ProductsController extends Controller
         }
 
         // Get categories
-        $stmt = $this->pdo()->prepare("SELECT * FROM categories");
+        $stmt = self::pdo()->prepare("SELECT * FROM categories");
         $stmt->execute();
         $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         //Get specs
-        $stmt = $this->pdo()->prepare("SELECT * FROM `specifications` WHERE `product` = :id");
+        $stmt = self::pdo()->prepare("SELECT * FROM `specifications` WHERE `product` = :id");
         $stmt->bindParam(':id', $id);
         $stmt->execute();
         $specs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        $this->renderAdminView('products/product', ['title' => 'Edit Product', 'product' => $product, 'specs' => $specs, 'categories' => $categories]);;
+        $this->renderAdminView('products/product', ['title' => 'Edit Product', 'product' => $product, 'specs' => $specs, 'categories' => $categories]);
     }
 
-    public function store() {
+    public function store() : void {
         $product_name = $_POST['product_name'] ?? '';
         $category     = $_POST['category'] ?? '';
         $product_link = $_POST['product_link'] ?? '';
@@ -74,7 +85,7 @@ class ProductsController extends Controller
         }
 
         try {
-            $stmt = $this->pdo()->prepare("INSERT INTO products (product_name, category, product_link) VALUES (:product_name, :category, :product_link)");
+            $stmt = self::pdo()->prepare("INSERT INTO products (product_name, category, product_link) VALUES (:product_name, :category, :product_link)");
             $stmt->bindParam(':product_name', $product_name);
             $stmt->bindParam(':category', $category);
             $stmt->bindParam(':product_link', $product_link);
@@ -87,16 +98,17 @@ class ProductsController extends Controller
         header('location:/admin/products');
     }
 
-    public function delete($id) : void {
+    public function delete( int $id ) : void {
         $csrf = $_POST['csrf'] ?? '';
-        $id = (int) $id ?? null;
-        if (empty($id) || $csrf !== $_SESSION['csrf']) {
-            flash::set('error','All fields are required');
+
+        if ( empty( $id ) || $csrf !== $_SESSION['csrf'] ) {
+            flash::set( 'error','All fields are required' );
             header('location:/admin/products');
             exit;
         }
+
         try {
-            $stmt = $this->pdo()->prepare("DELETE FROM products WHERE id = :id");
+            $stmt = self::pdo()->prepare("DELETE FROM products WHERE id = :id");
             $stmt->bindParam(':id', $id, PDO::PARAM_INT);
             $stmt->execute();
             Flash::set('success','Product deleted successfully');
@@ -110,7 +122,7 @@ class ProductsController extends Controller
     /**
      * @throws Exception
      */
-    public function editProduct($id) : void {
+    public function edit($id) : void {
         $data = json_decode(file_get_contents('php://input'), true);
         $column = $data['property'] ?? null;
         $value = $data['value'] ?? null;
@@ -143,13 +155,13 @@ class ProductsController extends Controller
             throw new Exception("invalid column key: $column");
         }
 
-        $stmt = $this->pdo()->prepare("SELECT count(*) as count FROM `products` WHERE `id` = :id");
+        $stmt = self::pdo()->prepare("SELECT count(*) as count FROM `products` WHERE `id` = :id");
         $stmt->bindParam(':id', $id);
         $stmt->execute();
         $count = $stmt->fetch(PDO::FETCH_ASSOC)['count'];
 
         if ($count > 0) {
-            $stmt = $this->pdo()->prepare("UPDATE `products` SET `$column` = :value WHERE `id` = :id");
+            $stmt = self::pdo()->prepare("UPDATE `products` SET `$column` = :value WHERE `id` = :id");
             $stmt->bindParam(':id', $id);
             $stmt->bindParam(':value', $value);
             return $stmt->execute();
@@ -195,7 +207,7 @@ class ProductsController extends Controller
             exit;
         }
 
-        $stmt = $this->pdo()->prepare("INSERT INTO `specifications` (`product`, `spec_key`, `spec_value`) VALUES (:product, :spec_key, :spec_value)");
+        $stmt = self::pdo()->prepare("INSERT INTO `specifications` (`product`, `spec_key`, `spec_value`) VALUES (:product, :spec_key, :spec_value)");
         $stmt->bindParam(':product', $productId);
         $stmt->bindParam(':spec_key', $specKey);
         $stmt->bindParam(':spec_value', $specValue);
@@ -215,13 +227,13 @@ class ProductsController extends Controller
             throw new Exception("invalid spec key");
         }
 
-        $stmt = $this->pdo()->prepare("SELECT count(*) as count FROM `specifications` WHERE `id` = :id");
+        $stmt = self::pdo()->prepare("SELECT count(*) as count FROM `specifications` WHERE `id` = :id");
         $stmt->bindParam(':id', $id);
         $stmt->execute();
         $count = $stmt->fetch(PDO::FETCH_ASSOC)['count'];
 
         if ($count > 0) {
-            $stmt = $this->pdo()->prepare("UPDATE `specifications` SET `$specKey` = :specValue WHERE `id` = :id");
+            $stmt = self::pdo()->prepare("UPDATE `specifications` SET `$specKey` = :specValue WHERE `id` = :id");
             $stmt->bindParam(':id', $id);
             $stmt->bindParam(':specValue', $specValue);
             return $stmt->execute();
@@ -232,18 +244,11 @@ class ProductsController extends Controller
     }
 
     public function deleteProductSpec($id) : void {
-        $stmt = $this->pdo()->prepare("DELETE FROM `specifications` WHERE `id` = :id");
+        $stmt = self::pdo()->prepare("DELETE FROM `specifications` WHERE `id` = :id");
         $stmt->bindParam(':id', $id);
         $stmt->execute();
         Flash::set('success', 'Specification deleted.');
         header('location: /admin/products/' . $_POST['product_id']);
-    }
-
-    public static function getProducts() : array {
-        $pdo = Database::getConnection();
-        $stmt = $pdo->prepare("SELECT * FROM products");
-        $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public static function getProductsNoCategory() : array {

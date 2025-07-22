@@ -17,7 +17,7 @@
                     <?php foreach ($categories as $category): ?>
                         <tr>
                             <td id="category_<?php echo $category['id'] ?>">
-                                <a href="/admin/products/<?= $category['id'] ?>" class="text-decoration-none"><?php echo $category['category_name'] ?></a>
+                                <?php echo $category['category_name'] ?>
                             </td>
                         </tr>
                     <?php endforeach; ?>
@@ -53,7 +53,7 @@
         <div class="h-100 bg-light border">
             <div class="flex justify-content-between align-items-center p-3 border-bottom">
                 <h2 class="h6 mb-0">DISCONTINUED PRODUCTS</h2>
-                <a href="/admin/discontinued_products" class="btn btn-secondary btn-small">View All</a>
+                <a href="/admin/discontinued" class="btn btn-secondary btn-small">View All</a>
             </div>
             <div class="mx-height-panels">
                 <table class="table table-striped mb-0">

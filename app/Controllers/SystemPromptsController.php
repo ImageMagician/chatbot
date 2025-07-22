@@ -20,7 +20,7 @@ class SystemPromptsController extends Controller
         }
 
         try {
-            $stmt = $this->pdo()->prepare("insert into general_messages (message) values (:message)");
+            $stmt = self::pdo()->prepare("insert into general_messages (message) values (:message)");
             $stmt->bindValue(':message', $_POST['message']);
             $stmt->execute();
             Flash::set('success', 'New general message has been saved.');
@@ -68,7 +68,7 @@ class SystemPromptsController extends Controller
         }
 
         try {
-            $stmt = $this->pdo()->prepare("UPDATE general_messages SET `message` = :message WHERE `id` = :id");
+            $stmt = self::pdo()->prepare("UPDATE general_messages SET `message` = :message WHERE `id` = :id");
             $stmt->bindValue(':message', $value);
             $stmt->bindValue(':id', $id);
             $stmt->execute();
@@ -91,7 +91,7 @@ class SystemPromptsController extends Controller
         }
         else {
             try {
-                $stmt = $this->pdo()->prepare("DELETE FROM `general_messages` WHERE `id` = :id");
+                $stmt = self::pdo()->prepare("DELETE FROM `general_messages` WHERE `id` = :id");
                 $stmt->bindValue(':id', $id);
                 $stmt->execute();
                 Flash::set('success','Message deleted');

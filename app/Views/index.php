@@ -27,6 +27,7 @@
         <button id="sendButton"></button>
     </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="/js/chatgpt.js?v=20250425"></script>
 <script>
     function returnToPreviousTab() {

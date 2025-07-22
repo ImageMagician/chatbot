@@ -1,20 +1,32 @@
 <?php
 
+use App\Middleware\AuthMiddleware;
+use App\Middleware\GuestOnlyMiddleware;
+
 use App\Controllers\CategoriesController;
 use App\Controllers\DiscontinuedController;
 use App\Controllers\HomeController;
 use App\Controllers\AdminController;
-use App\Controllers\UsersController;
-use App\Middleware\AuthMiddleware;
-use App\Middleware\GuestOnlyMiddleware;
 use App\Controllers\ApiController;
 use App\Controllers\MessagesController;
 use App\Controllers\ProductsController;
 use App\Controllers\SystemPromptsController;
+use App\Controllers\QuestionThreadsController;
+use App\Controllers\DocumentsController;
 
 // .htaccess to convert param-based uri to slash-based uri
 $request = trim( $_GET['url'] ?? '', '/');
 $method  = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+
+// Handle preflight OPTIONS requests globally
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    header("Access-Control-Allow-Origin: {$_SERVER['HTTP_ORIGIN']}");
+    header("Access-Control-Allow-Methods: POST, OPTIONS");
+    header("Access-Control-Allow-Headers: Content-Type");
+    header("Access-Control-Max-Age: 86400"); // optional: cache for 24 hours
+    http_response_code(200);
+    exit;
+}
 
 // Set Routes
 $getRoutes = [
@@ -31,15 +43,20 @@ $getRoutes = [
     'admin/products/{id}'           =>  [ProductsController::class, 'showSingleProduct', [AuthMiddleware::class]],
 
     'admin/categories'              =>  [CategoriesController::class, 'index', [AuthMiddleware::class]],
-    'admin/categories/{id}'         =>  [CategoriesController::class, 'showSingleCategory', [AuthMiddleware::class]],
-    'admin/discontinued_products'   =>  [DiscontinuedController::class, 'index', [AuthMiddleware::class]],
+
+    'admin/discontinued'            =>  [DiscontinuedController::class, 'index', [AuthMiddleware::class]],
+
+    'admin/threads'                 =>  [QuestionThreadsController::class, 'index', [AuthMiddleware::class]],
 
     'api/fetch-categories'          =>  [CategoriesController::class, 'fetchCategories', [AuthMiddleware::class]],
+    'admin/documents'               =>  [DocumentsController::class, 'index', [AuthMiddleware::class]],
 ];
 
 $postRoutes = [
     // Proxy file for ChatGPT processing
     'api/proxy'                         => [ApiController::class, 'proxy'],
+    'api/remote'                        =>  [ApiController::class, 'proxy'],
+    'api/products'                      =>  [ApiController::class, 'remoteGetAllProducts'],
 
     'admin/signin'                      => [AdminController::class, 'userLogin'],
     'admin/logout'                      => [AdminController::class, 'userLogout'],
@@ -60,7 +77,7 @@ $postRoutes = [
 
     // Products
     'admin/products/new'                => [ProductsController::class, 'store', [AuthMiddleware::class]],
-    'admin/products/update/{id}'        => [ProductsController::class, 'editProduct', [AuthMiddleware::class]],
+    'admin/products/update/{id}'        => [ProductsController::class, 'edit', [AuthMiddleware::class]],
     'admin/products/delete/{id}'        => [ProductsController::class, 'delete', [AuthMiddleware::class]],
 
     // Specifications
@@ -75,9 +92,12 @@ $postRoutes = [
     'admin/categories/delete/{id}'      => [CategoriesController::class, 'delete', [AuthMiddleware::class]],
 
     // Discontinued
-    'admin/discontinued_products/new' =>         [DiscontinuedController::class, 'store', [AuthMiddleware::class]],
-    'admin/discontinued_products/update/{id}' =>   [DiscontinuedController::class, 'edit', [AuthMiddleware::class]],
-    'admin/discontinued_products/delete/{id}' =>   [DiscontinuedController::class, 'delete', [AuthMiddleware::class]],
+    'admin/discontinued/new'         => [DiscontinuedController::class, 'store', [AuthMiddleware::class]],
+    'admin/discontinued/update/{id}' => [DiscontinuedController::class, 'edit', [AuthMiddleware::class]],
+    'admin/discontinued/delete/{id}' => [DiscontinuedController::class, 'delete', [AuthMiddleware::class]],
+
+    // Documents
+    'admin/documents/upload'        => [DocumentsController::class, 'upload', [AuthMiddleware::class]],
 ];
 
 $routes = ($method === "POST") ? $postRoutes : $getRoutes;

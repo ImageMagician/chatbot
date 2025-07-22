@@ -5,7 +5,10 @@
       "ext-openssl": "*",
       "ext-libxml": "*",
       "ext-dom": "*",
-      "ext-curl": "*"
+      "ext-curl": "*",
+        "smalot/pdfparser": "^2.12",
+        "spatie/pdf-to-text": "^1.54",
+      "ext-imagick": "*"
     },
   "autoload": {
     "psr-4": {

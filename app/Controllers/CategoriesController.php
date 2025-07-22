@@ -11,9 +11,8 @@ use PDO;
 class CategoriesController extends Controller
 {
     public function index() : void {
-        $categories = $this->getCategories();
-
-        $products = ProductsController::getProducts();
+        $categories = self::getCategories();
+        $products = ProductsController::allProducts();
         $productsNoCategory = ProductsController::getProductsNoCategory();
 
         $this->renderAdminView('categories/index', ['title' => 'Categories', 'categories' => $categories, 'products' => $products, 'productsNoCategory' => $productsNoCategory]);
@@ -37,7 +36,7 @@ class CategoriesController extends Controller
         }
 
         try {
-            $stmt = $this->pdo()->prepare("INSERT INTO categories (category_name) values (:category_name)");
+            $stmt = self::pdo()->prepare("INSERT INTO categories (category_name) values (:category_name)");
             $stmt->bindValue(':category_name', $_POST['category_name']);
             $stmt->execute();
             Flash::set('success', 'New category has been added.');
@@ -65,14 +64,14 @@ class CategoriesController extends Controller
         }
 
         $cat = $this->getSingleCategory($id);
-        if (!$cat) {
+        if ( empty( $cat ) ) {
             Flash::set('error', 'Category does not exist.');
             header('location: /admin/categories');
             exit;
         }
 
         try {
-            $stmt = $this->pdo()->prepare("UPDATE categories SET $column = :category_name WHERE id = :id");;
+            $stmt = self::pdo()->prepare("UPDATE categories SET $column = :category_name WHERE id = :id");;
             $stmt->bindValue(':category_name', $value);
             $stmt->bindValue(':id', $id);
             $stmt->execute();
@@ -86,14 +85,14 @@ class CategoriesController extends Controller
     public function delete($id) : void {
         // Check if the category exists
         $cat = $this->getSingleCategory($id);
-        if (!$cat) {
+        if ( empty( $cat ) ) {
             Flash::set('error', 'Category does not exist.');
             header('location: /admin/categories');
             exit;
         }
 
         // Check if any products are associated with the category
-        $stmt = $this->pdo()->prepare("SELECT count(*) as `count` FROM products WHERE category = :id");
+        $stmt = self::pdo()->prepare("SELECT count(*) as `count` FROM products WHERE category = :id");
         $stmt->bindValue(':id', $id);
         $stmt->execute();
         $count = $stmt->fetch(PDO::FETCH_ASSOC)['count'];
@@ -104,7 +103,7 @@ class CategoriesController extends Controller
         }
 
         try {
-            $stmt = $this->pdo()->prepare("DELETE FROM categories WHERE id = :id");
+            $stmt = self::pdo()->prepare("DELETE FROM categories WHERE id = :id");
             $stmt->bindValue(':id', $id);
             $stmt->execute();
             Flash::set('success', 'Category deleted.');
@@ -125,18 +124,12 @@ class CategoriesController extends Controller
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    private function getSingleCategory($id) :bool {
-        $stmt = $this->pdo()->prepare("SELECT count(*) as `count` FROM categories WHERE id = :id");
+    private function getSingleCategory($id) : array {
+        $stmt = self::pdo()->prepare("SELECT * FROM categories WHERE id = :id");
         $stmt->bindValue(':id', $id);
         $stmt->execute();
-        $count = $stmt->fetch(PDO::FETCH_ASSOC)['count'];
 
-        if ($count > 0) {
-            return true;
-        }
-        else {
-            return false;
-        }
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
     public function fetchCategories() : array {

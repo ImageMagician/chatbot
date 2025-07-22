@@ -83,15 +83,15 @@
 }
 
 .btn-secondary {
-    background: white;
-    border-color: var(--bg-gray-600);
-    color: var(--bg-gray-600);
+    background: transparent !important;
+    border-color: var(--bg-gray-800) !important;
+    color: var(--bg-gray-600) !important;
 }
 
 .btn-secondary:hover {
-    background: var(--bg-gray-800);
-    border-color: var(--bg-gray-400);
-    color: black;
+    background: var(--bg-gray-800) !important;
+    border-color: var(--bg-gray-600) !important;
+    color: var(--bg-gray-400) !important;
 }
 
 .btn-simple {
@@ -101,7 +101,7 @@
 }
 
 .btn-simple:hover {
-    background:var(--bg-gray-400);
+    background:var(--bg-gray-800);
     color: black;
 }
 
@@ -120,7 +120,7 @@
 }
 
 .mx-height-panels {
-    max-height: 284px;
+    max-height: 294px;
     overflow-y: auto;
 }
 

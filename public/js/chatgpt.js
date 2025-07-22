@@ -34,9 +34,9 @@ parentChat.addEventListener('scroll', checkScrollPosition);
 
 // Push question to chatGPT
 sendButton.addEventListener('click', runSearch);
-document.addEventListener('keydown', ()=>{
+document.addEventListener('keydown', (event)=>{
     if (event.key === 'Enter') {
-        runSearch();
+        runSearch().then(r => {});
     }
 });
 
@@ -93,7 +93,10 @@ async function runSearch () {
 
         try {
             const response = await sendMessageToChatGPT(message);
-            const formattedText = await markdownToHTML(response);
+
+            // use https://cdn.jsdelivr.net/npm/marked/marked.min.js to parse markdown
+            // This is loaded on the index.php file just before loading this js file
+            const formattedText = await marked.parse(response);
 
             fillMessage.classList.remove('show');
             appendMessage('ChatGPT', formattedText);
@@ -138,100 +141,6 @@ async function sendMessageToChatGPT(message) {
         console.error('sendMessageToChatGPT error: ', error.stack);
         return "Sorry, I encountered an error processing your request. Please try again later.";
     }
-}
-
-async function markdownToHTML(markdown) {
-
-    markdown = markdown.trim().replace(/\r\n/g, "\n");
-
-    // Convert headings
-    markdown = markdown
-        .replace(/^###### (.+)$/gm, "<h6>$1</h6>")
-        .replace(/^##### (.+)$/gm, "<h5>$1</h5>")
-        .replace(/^#### (.+)$/gm, "<h4>$1</h4>")
-        .replace(/^### (.+)$/gm, "<h3>$1</h3>")
-        .replace(/^## (.+)$/gm, "<h2>$1</h2>")
-        .replace(/^# (.+)$/gm, "<h1>$1</h1>");
-
-    // Convert tables
-    markdown = markdown
-        .replace(/\|(.+?)\|/g, "<td>$1</td>")
-        .replace(/^<td>(.+)<\/td>$/g, "<tr><td>$1</td></tr>");
-
-    // Convert bold and italic
-    markdown = markdown
-        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") //bold
-        .replace(/\*(.*?)\*/g, "<em>$1</em>") // italics
-        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'); // Links
-
-
-    const lines = markdown.split("\n");
-    let html = "";
-    const listStack = []; // Tracks open lists
-    let liOpen = false;   // Tracks if a <li> is currently open
-
-    lines.forEach(line => {
-        const trimmedLine = line.trim();
-        const unorderedMatch = line.match(/^(\s*)- (.+)$/);
-        const indentLevel = unorderedMatch ? unorderedMatch[1].length / 2 : 0;
-
-        if (unorderedMatch) {
-            const content = unorderedMatch[2];
-
-            // Close previous <li> if one is open
-            if (liOpen) {
-                html += "</li>";
-                liOpen = false;
-            }
-
-            // Open new lists if indent increases
-            while (listStack.length < indentLevel + 1) {
-                html += "<ul>";
-                listStack.push("ul");
-            }
-
-            // Close lists if indent decreases
-            while (listStack.length > indentLevel + 1) {
-                if (liOpen) {
-                    html += "</li>";
-                    liOpen = false;
-                }
-                html += `</${listStack.pop()}>`;
-            }
-
-            html += `<li>${content}`;
-            liOpen = true; // Mark <li> as open
-        } else if (trimmedLine === "") {
-            // Close open <li> when encountering an empty line
-            if (liOpen) {
-                html += "</li>";
-                liOpen = false;
-            }
-            // Do nothing for completely empty lines
-        } else {
-            // Regular text (e.g., paragraphs), skip empty lines
-            if (liOpen) {
-                html += "</li>";
-                liOpen = false;
-            }
-            while (listStack.length > 0) {
-                html += `</${listStack.pop()}>`;
-            }
-            if (trimmedLine) { // Only add a paragraph if the line isn't empty
-                html += `<p>${trimmedLine}</p>`;
-            }
-        }
-    });
-
-    // Close any remaining open <li> and lists
-    if (liOpen) {
-        html += "</li>";
-    }
-    while (listStack.length > 0) {
-        html += `</${listStack.pop()}>`;
-    }
-
-    return html;
 }
 
 // displayNode, processNode, and parseHTMLString work to display each node, one at a time,

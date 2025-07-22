@@ -5,6 +5,9 @@
 use App\Core\Flash;
 use App\Controllers\Controller;
 
+$title = $title ?? '';
+$content = $content ?? '';
+
 ?>
 <!doctype html>
 <html lang="en">
@@ -16,7 +19,7 @@ use App\Controllers\Controller;
     <title><?php echo ($title) ?? 'Admin Portal' ?></title>
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/admin.css?v=20250617">
 </head>
 <body>
     <main class="px-3 pb-5">
@@ -38,7 +41,8 @@ use App\Controllers\Controller;
                             </a>
                             <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropDown">
                                 <a class="dropdown-item" href="/admin/users">Users</a>
-                               <form class="form-inline dropdown-item" action="/admin/logout" method="post">
+                                <a class="dropdown-item" href="/admin/threads">Threads</a>
+                                <form class="form-inline dropdown-item" action="/admin/logout" method="post">
                                     <input type="submit" class="d-block border-0 w-100 bg-transparent text-start pl-0" style="padding-right:100%" value="Logout">
                                 </form>
                            </div>
@@ -60,7 +64,7 @@ use App\Controllers\Controller;
                         <?php $crumb .= '/' . $segment; ?>
                         <li class="breadcrumb-item"><a href="<?= $crumb ?>"><?php echo $segDisplay ?></a></li>
                     <?php else : ?>
-                        <li class="breadcrumb-item active" aria-current="page"><span><?php echo $segDisplay ?></span></li>
+                        <li class="breadcrumb-item active" aria-current="page"><span><?= $segDisplay ?></span></li>
                     <?php endif; ?>
                 <?php endforeach; ?>
                 </ol>

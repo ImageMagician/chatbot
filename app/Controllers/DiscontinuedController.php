@@ -12,60 +12,78 @@ use PDOException;
 class DiscontinuedController extends Controller
 {
     public function index() : void {
-        $stmt = $this->pdo()->prepare("select * from discontinued_products");
-        $stmt->execute();
-        $discontinued = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $discontinued = self::allDiscontinuedProducts();
 
-        $products = ProductsController::getProducts();
+        // This is for the list of products to push to "discontinued"
+        $products = ProductsController::allProducts();
         $this->renderAdminView('products/discontinued', ['title' => 'Discontinued Products', 'discontinued' => $discontinued, 'products' => $products]);
     }
 
-    public function store() : void {
-
-        // Find an existing product
-        try{
-            $stmt = $this->pdo()->prepare("SELECT * FROM products WHERE id = :id");
-            $stmt->bindParam(':id', $_POST['product']);
-            $stmt->execute();
-            $product = $stmt->fetch(PDO::FETCH_ASSOC);
-        }
-        catch (Exception $e) {
-            Flash::set('error', 'Product not found in existing products: ' . $e->getMessage());
-            header('location: /admin/discontinued_products');
-            exit;
-        }
-
-        try {
-            $stmt = $this->pdo()->prepare("INSERT INTO discontinued_products (product_name) VALUES (:product_name)");
-            $stmt->bindParam(':product_name', $product['product_name']);
-            $stmt->execute();
-        }
-        catch (Exception $e ) {
-            Flash::set('error', 'There was an error when trying to add a new product: ' . $e->getMessage());
-            header('location: /admin/discontinued_products');
-            exit;
-        }
-
-        try {
-            $stmt = $this->pdo()->prepare("DELETE FROM products WHERE id = :id");
-            $stmt->bindParam(':id', $_POST['product']);
-            $stmt->execute();
-        }
-        catch (Exception $e ) {
-            Flash::set('error', 'There was an error removing the exiting product from the active products database: ' . $e->getMessage());
-            header('location: /products/discontinued_products');
-            exit;
-        }
-
-        Flash::set('success', 'Product added.');
-
-        header('location: /admin/discontinued_products');
+    static function allDiscontinuedProducts() : array {
+        $stmt = self::pdo()->prepare("SELECT * FROM products WHERE discontinued IS NOT NULL");
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     /**
      * @throws Exception
      */
-    public function edit($id) : void {
+    public function store() : void {
+        // Find an existing product
+        $ProductsController = new ProductsController;
+        $product = $ProductsController->singleProduct($_POST['product']);
+
+        if ( !empty( $product ) ) {
+            try {
+                $stmt = self::pdo()->prepare("UPDATE products SET discontinued = 1 WHERE id = :id");
+                $stmt->bindParam(':id', $product['id']);
+                $stmt->execute();
+                Flash::set('success', 'Product added to discontinued list.');
+            }
+            catch (Exception $e ) {
+                Flash::set('error', 'There was an error when trying to add a new product: ' . $e->getMessage());
+            }
+        }
+        else {
+            Flash::set('error', 'Product not found in existing products.');
+        }
+
+        header('location: /admin/discontinued');
+    }
+
+    /**
+     * @throws Exception
+     */
+    public function delete( int $id ) : void {
+        $csrf = $_POST['csrf'] ?? '';
+
+        if ( empty( $id ) || $csrf !== $_SESSION['csrf'] ) {
+            flash::set('error','All fields are required');
+            header('location:/admin/discontinued');
+            exit;
+        }
+
+        $ProductsController = new ProductsController;
+        $product = $ProductsController->singleProduct($id);
+
+        if ( !empty( $product ) ) {
+            try {
+                $stmt = self::pdo()->prepare( "UPDATE products SET discontinued = NULL WHERE id = :id" );
+                $stmt->bindParam( ':id', $id, PDO::PARAM_INT );
+                $stmt->execute();
+                Flash::set( 'success','Product removed from "discontinued" list successfully' );
+            }
+            catch (PDOException $e) {
+                Flash::set( 'error','There was an error removing the product from the discontinued list: '.$e->getMessage() );
+            }
+        }
+        header( 'location:/admin/discontinued' );
+    }
+
+    /**
+     * @throws Exception
+     */
+    public function edit(int $id) : void {
         $data = json_decode(file_get_contents('php://input'), true);
         $column = $data['property'] ?? null;
         $value = $data['value'] ?? null;
@@ -87,27 +105,10 @@ class DiscontinuedController extends Controller
         ]);
     }
 
-    public function delete($id) : void {
-        $csrf = $_POST['csrf'] ?? '';
-        $id = (int) $id ?? null;
-        if (empty($id) || $csrf !== $_SESSION['csrf']) {
-            flash::set('error','All fields are required');
-            header('location:/admin/discontinued_products');
-            exit;
-        }
-        try {
-            $stmt = $this->pdo()->prepare("DELETE FROM discontinued_products WHERE id = :id");
-            $stmt->bindParam(':id', $id, PDO::PARAM_INT);
-            $stmt->execute();
-            Flash::set('success','Product deleted successfully');
-        }
-        catch (PDOException $e) {
-            Flash::set('error','There was an error deleting the product: '.$e->getMessage());
-        }
-        header('location:/admin/discontinued_products');
-    }
-
-    private function updateProductField($id, $column, $value) : bool {
+    /**
+     * @throws Exception
+     */
+    private function updateProductField(int $id, string $column, string $value ) : bool {
 
         // Make sure $column is a valid column name
         $allowedColumns = ['product_name'];
@@ -115,13 +116,13 @@ class DiscontinuedController extends Controller
             throw new Exception("invalid column key: $column");
         }
 
-        $stmt = $this->pdo()->prepare("SELECT count(*) as count FROM `discontinued_products` WHERE `id` = :id");
+        $stmt = self::pdo()->prepare("SELECT count(*) as count FROM `discontinued_products` WHERE `id` = :id");
         $stmt->bindParam(':id', $id);
         $stmt->execute();
         $count = $stmt->fetch(PDO::FETCH_ASSOC)['count'];
 
         if ($count > 0) {
-            $stmt = $this->pdo()->prepare("UPDATE `discontinued_products` SET `$column` = :value WHERE `id` = :id");
+            $stmt = self::pdo()->prepare("UPDATE `discontinued_products` SET `$column` = :value WHERE `id` = :id");
             $stmt->bindParam(':id', $id);
             $stmt->bindParam(':value', $value);
             return $stmt->execute();
