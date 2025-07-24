@@ -76,7 +76,7 @@
     display:block;
 }
 
-#lion-chatbot-button.clicked {
+#lion-chatbot.clicked #lion-chatbot-button {
     width: 40px;
 }
 
@@ -106,11 +106,11 @@
     transition: opacity .25s ease-in-out;
 }
 
-#lion-chatbot-button.clicked #chatbot-button-text {
+#lion-chatbot.clicked #lion-chatbot-button #chatbot-button-text {
     opacity: 0;
 }
 
-#lion-chatbot-button.clicked #chatbot-button-x {
+#lion-chatbot.clicked #lion-chatbot-button #chatbot-button-x {
     opacity: 1;
 }
 
@@ -383,7 +383,7 @@
         border-radius: .5em .5em 0 0;
     }
 
-    #lion-chatbot-button.clicked {
+    #lion-chatbot.clicked #lion-chatbot-button {
         border-radius: 0 0 .5em .5em;
         margin-top: 0;
         padding-bottom: 2em;
