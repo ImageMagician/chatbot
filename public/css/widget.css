@@ -351,6 +351,7 @@
         padding: .5rem;
         max-height: fit-content;
         max-width: fit-content;
+        width:100%;
     }
 
     #lion-chatbot.fixed.bottom-nav-buffer { /* Adjusts space at bottom for the bottom nav that only shows when scrolling down */
