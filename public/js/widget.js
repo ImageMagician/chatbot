@@ -238,9 +238,18 @@
         document.getElementById('lion-chatbot-bubble-exterior').addEventListener('click', displayChatWindow);
 
         function displayChatWindow() {
-            document.getElementById('lion-chatbot-widget').classList.toggle('yyz-display-none');
+            const chatbotWidget = document.getElementById('lion-chatbot-widget');
+            if ( chatbotWidget.classList.contains('yyz-display-none') ) {
+                chatbotWidget.classList.add('yyz-hidden');
+                setTimeout( function() {
+                    chatbotWidget.classList.add('yyz-display-none');
+                    chatbotWidget.classList.remove('yyz-hidden');
+                }, 300);
+            }
+            else {
+                chatbotWidget.classList.add('yyz-display-none');
+            }
             document.getElementById('lion-chatbot').classList.toggle('clicked');
-            // document.getElementById('lion-chatbot-button').classList.toggle('clicked');
             document.getElementById('lion-chatbot-intro_bubble').classList.remove('show');
         }
     }

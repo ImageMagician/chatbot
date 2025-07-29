@@ -259,6 +259,10 @@
     display:none !important;
 }
 
+.yyz-invisible {
+    visibility: hidden;
+}
+
 #lion-chatbot li > p:has(+ ul) {
     margin-bottom:0;
 }
