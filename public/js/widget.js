@@ -240,14 +240,14 @@
         function displayChatWindow() {
             const chatbotWidget = document.getElementById('lion-chatbot-widget');
             if ( chatbotWidget.classList.contains('yyz-display-none') ) {
+                chatbotWidget.classList.remove('yyz-display-none');
+            }
+            else {
                 chatbotWidget.classList.add('yyz-hidden');
                 setTimeout( function() {
                     chatbotWidget.classList.add('yyz-display-none');
                     chatbotWidget.classList.remove('yyz-hidden');
                 }, 300);
-            }
-            else {
-                chatbotWidget.classList.add('yyz-display-none');
             }
             document.getElementById('lion-chatbot').classList.toggle('clicked');
             document.getElementById('lion-chatbot-intro_bubble').classList.remove('show');
