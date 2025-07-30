@@ -22,14 +22,6 @@
     document.body.appendChild(markedScript);
 
     function initializeChat() {
-        // const parentElement = document.getElementById('lion-chatbot');
-        // if (!parentElement) {
-        //     console.error('Lion Chatbot parent container could not be found.');
-        //     return
-        // }
-        //
-        // parentElement.classList.add('fixed');
-
         // create the html content to be inserted
         const widgetShell = document.createElement('div');
         widgetShell.id = 'lion-chatbot';
@@ -94,7 +86,7 @@
 
         // Load CSS
         const style = document.createElement('link');
-        style.href = 'https://chat.lionenergy.com/css/widget.css?v=2025.07.15r3';
+        style.href = 'https://chat.lionenergy.com/css/widget.css?v=2025.07.30r0';
         style.rel = 'stylesheet';
 
         // Load style in the head
