@@ -368,6 +368,10 @@
         bottom: 4.5rem;
     }
 
+    #lion-chatbot.fixed.bottom-nav-buffer.productPopup { /* Adjusts space at bottom for the bottom nav + product popup */
+        bottom: 9.5rem;
+    }
+
     #lion-chatbot.fixed.clicked {
         background-color: rgba(0,0,0,.45);
         bottom: 0 !important;
