@@ -34,6 +34,10 @@
     height:100%;
 }
 
+#lion-chatbot.fixed.productPopup {
+    bottom: 9rem;
+}
+
 #lion-chatbot.embed {
     height:auto;
 }

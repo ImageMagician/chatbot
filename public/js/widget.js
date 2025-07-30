@@ -282,9 +282,15 @@ document.addEventListener('DOMContentLoaded', function() {
     // Check for product popup on product pages and adjust height of lion chat button accordingly
     if ( productPopup ) {
         const styleObserver = new MutationObserver((mutationsList)=> {
+            const lionChatbot = document.getElementById('lion-chatbot');
             for ( const mutation of mutationsList ) {
                 if ( mutation.type === 'attributes' && mutation.attributeName === 'style' ) {
-                    console.log( 'Style attribute changed: ', productPopup.style.opacity);
+                    if ( productPopup.style.opacity === "1" ) {
+                        lionChatbot.classList.add( 'productPopup' );
+                    }
+                    else {
+                        lionChatbot.classList.remove( 'productPopup' );
+                    }
                 }
             }
         });
