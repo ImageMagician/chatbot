@@ -351,6 +351,10 @@
  * Media styles
  */
 @media ( min-width: 481px ) and ( max-width:768px ) {
+    #lion-chatbot.fixed.productPopup { /* Adjusts space at bottom for the bottom nav + product popup */
+        bottom: 6rem;
+    }
+
     #lion-chatbot.fixed.bottom-nav-buffer.productPopup { /* Adjusts space at bottom for the bottom nav + product popup */
         bottom: 10rem;
     }
