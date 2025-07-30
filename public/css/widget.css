@@ -379,7 +379,7 @@
 
     #lion-chatbot.fixed.bottom-nav-buffer,
     #lion-chatbot.fixed.productPopup { /* Adjusts space at bottom for the bottom nav that only shows when scrolling down */
-        bottom: 4.5rem;
+        bottom: 5rem;
     }
 
     #lion-chatbot.fixed.bottom-nav-buffer.productPopup { /* Adjusts space at bottom for the bottom nav + product popup */
