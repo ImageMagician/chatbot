@@ -284,7 +284,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const styleObserver = new MutationObserver((mutationsList)=> {
             for ( const mutation of mutationsList ) {
                 if ( mutation.type === 'attributes' && mutation.attributeName === 'style' ) {
-                    console.log( 'Style attribute changed: ', productPopup.getAttribute('style'));
+                    console.log( 'Style attribute changed: ', productPopup.style.opacity);
                 }
             }
         });
