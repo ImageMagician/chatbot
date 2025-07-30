@@ -289,7 +289,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
 
-        observer.observe( productPopup , {
+        styleObserver.observe( productPopup , {
             attributes: true,
             attributeFilter: ['style'],
         });
