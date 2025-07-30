@@ -350,6 +350,11 @@
 /*
  * Media styles
  */
+@media ( min-width: 481px ) and ( max-width:768px ) {
+    #lion-chatbot.fixed.bottom-nav-buffer.productPopup { /* Adjusts space at bottom for the bottom nav + product popup */
+        bottom: 10rem;
+    }
+}
 
 @media (max-width:480px) {
     /* To fix stupid iOS's issue with fixed objects at 100% height */
