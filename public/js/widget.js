@@ -255,20 +255,43 @@ document.addEventListener('DOMContentLoaded', function() {
      * This adjusts the position of the chat button to allow for view of the bottom nav
      */
     const mobileTopNav = document.querySelector('.header-sticky');
+    const productPopup = document.querySelector('.product-sticky-form__card');
 
-    const observer = new MutationObserver((mutationsList)=> {
-        const lionChatbot = document.getElementById('lion-chatbot');
-        for (const mutation of mutationsList) {
-            if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-                if ( mobileTopNav.classList.contains( 'header-hidden') ) {
-                    lionChatbot.classList.add( 'bottom-nav-buffer' );
-                }
-                else {
-                    lionChatbot.classList.remove( 'bottom-nav-buffer' );
+    if ( mobileTopNav ) {
+        const observer = new MutationObserver((mutationsList)=> {
+            const lionChatbot = document.getElementById('lion-chatbot');
+            for (const mutation of mutationsList) {
+                if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                    if ( mobileTopNav.classList.contains( 'header-hidden') ) {
+                        lionChatbot.classList.add( 'bottom-nav-buffer' );
+                    }
+                    else {
+                        lionChatbot.classList.remove( 'bottom-nav-buffer' );
+                    }
                 }
             }
-        }
-    });
+        });
 
-    observer.observe(mobileTopNav, { attributes: true, attributeFilter: ['class'] });
+        observer.observe( mobileTopNav, {
+            attributes: true,
+            attributeFilter: ['class']
+        });
+    }
+
+
+    // Check for product popup on product pages and adjust height of lion chat button accordingly
+    if ( productPopup ) {
+        const styleObserver = new MutationObserver((mutationsList)=> {
+            for ( const mutation of mutationsList ) {
+                if ( mutation.type === 'attributes' && mutation.attributeName === 'style' ) {
+                    console.log( 'Style attribute changed: ', productPopup.getAttribute('style'));
+                }
+            }
+        });
+
+        observer.observe( productPopup , {
+            attributes: true,
+            attributeFilter: ['style'],
+        });
+    }
 });
