@@ -69,6 +69,7 @@
     transition: width .25s ease-in-out, padding .25s ease-in-out, transform .125s ease-in-out, box-shadow .375s ease-in-out;
     width:120px;
     margin-left:auto;
+    user-select: none;
 }
 
 #lion-chatbot-button:hover {
@@ -229,6 +230,7 @@
     padding: .25rem 1.25rem;
     font-size: .8125rem;
     font-weight: 700;
+    user-select: none;
 }
 
 #lion-chatbot-widget #chat-input:focus-visible {
