@@ -89,7 +89,7 @@
 
         // Load CSS
         const style = document.createElement('link');
-        style.href = 'https://chat.lionenergy.com/css/widget.css?v=2025.07.31r0';
+        style.href = 'https://chat.lionenergy.com/css/widget.css?v=2025.08.13r1';
         style.rel = 'stylesheet';
 
         // Load style in the head
