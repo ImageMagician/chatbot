@@ -165,7 +165,7 @@
     margin-top:0;
 }
 
-#lion-chat-widget #chat-form > #chat-header > button {
+#lion-chat-widget #chat-form > #chat-header > button.btn-close {
     flex-shrink: 1;
     width:24px;
     height:24px;

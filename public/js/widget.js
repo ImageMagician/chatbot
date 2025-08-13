@@ -50,7 +50,7 @@
                 <div id="chat-form">
                     <div id="chat-header">
                         <h4><strong>Lion AI</strong></h4>
-                        <button type="button" class="chatbot-button-x">&#10005;</button>
+                        <button type="button" class="btn-close">&#10005;</button>
                     </div>
                     <div id="chat-input-group">
                         <label for="chat-input" aria-labelledby="Ask me about Lion Energy Products" class="yyz-display-none">Ask me about Lion Energy products:</label>
