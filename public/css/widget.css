@@ -162,10 +162,14 @@
     flex-grow: 1;
     text-align:center;
     color: white;
+    margin-top:0;
 }
 
 #lion-chat-widget #chat-form > #chat-header > button {
     flex-shrink: 1;
+    width:24px;
+    height:24px;
+    background:rgba(255,255,255,.10);
 }
 
 #lion-chatbot.embed #lion-chatbot-widget #chat-form > #chat-header {
