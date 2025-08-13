@@ -165,7 +165,7 @@
     margin-top:0;
 }
 
-#lion-chat-widget #chat-form > #chat-header button.btn-close {
+/*#lion-chat-widget #chat-form > #chat-header*/ button.btn-close {
     height: 1.5rem;
     width: 1.5rem;
     line-height: 1.5rem;
@@ -173,11 +173,11 @@
     border-radius: 1.5rem;
     background-color: rgba(255, 255, 255, .2);
     color: white;
-    transition:background-color .25s ease-in-out;
+    transition: background-color .25s ease-in-out;
 }
 
 #lion-chat-widget #chat-form > #chat-header button.btn-close:hover {
-    background-color:rgba(255, 255, 255, .4);
+    background-color: rgba(255, 255, 255, .4);
 }
 
 #lion-chatbot.embed #lion-chatbot-widget #chat-form > #chat-header {
