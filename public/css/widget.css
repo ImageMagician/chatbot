@@ -158,14 +158,14 @@
     display:flex;
 }
 
-#lion-chatbot-widget #chat-form > #chat-header > h4 {
+#lion-chatbot-widget #chat-form > #chat-header h4 {
     flex-grow: 1;
     text-align:center;
     color: white;
     margin-top:0;
 }
 
-#lion-chat-widget #chat-form > #chat-header > button.btn-close {
+#lion-chat-widget #chat-form > #chat-header button.btn-close {
     height: 1.5rem;
     width: 1.5rem;
     line-height: 1.5rem;
@@ -176,7 +176,7 @@
     transition:background-color .25s ease-in-out;
 }
 
-#lion-chat-widget #chat-form > #chat-header > button.btn-close:hover {
+#lion-chat-widget #chat-form > #chat-header button.btn-close:hover {
     background-color:rgba(255, 255, 255, .4);
 }
 
