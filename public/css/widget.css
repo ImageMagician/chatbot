@@ -165,7 +165,7 @@
     margin-top:0;
 }
 
-/*#lion-chat-widget #chat-form > #chat-header*/ button.btn-close {
+button.btn-close {
     height: 1.5rem;
     width: 1.5rem;
     line-height: 1.5rem;
@@ -176,7 +176,7 @@
     transition: background-color .25s ease-in-out;
 }
 
-#lion-chat-widget #chat-form > #chat-header button.btn-close:hover {
+button.btn-close:hover {
     background-color: rgba(255, 255, 255, .4);
 }
 
