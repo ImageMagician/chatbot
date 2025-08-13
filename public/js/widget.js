@@ -48,7 +48,10 @@
         widgetContainer.innerHTML = `
             <div id="lion-chatbot-widget" class="yyz-display-none">
                 <div id="chat-form">
-                    <h4><strong>Lion AI</strong></h4>
+                    <div id="chat-header">
+                        <h4><strong>Lion AI</strong></h4>
+                        <button type="button" class="chatbot-button-x">&#10005;</button>
+                    </div>
                     <div id="chat-input-group">
                         <label for="chat-input" aria-labelledby="Ask me about Lion Energy Products" class="yyz-display-none">Ask me about Lion Energy products:</label>
                         <input type="text" id="chat-input" placeholder="Ask me about our products…" />
