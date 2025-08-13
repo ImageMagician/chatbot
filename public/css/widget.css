@@ -166,10 +166,18 @@
 }
 
 #lion-chat-widget #chat-form > #chat-header > button.btn-close {
-    flex-shrink: 1;
-    width:24px;
-    height:24px;
-    background:rgba(255,255,255,.10);
+    height: 1.5rem;
+    width: 1.5rem;
+    line-height: 1.5rem;
+    font-size: .75rem;
+    border-radius: 1.5rem;
+    background-color: rgba(255, 255, 255, .2);
+    color: white;
+    transition:background-color .25s ease-in-out;
+}
+
+#lion-chat-widget #chat-form > #chat-header > button.btn-close:hover {
+    background-color:rgba(255, 255, 255, .4);
 }
 
 #lion-chatbot.embed #lion-chatbot-widget #chat-form > #chat-header {
