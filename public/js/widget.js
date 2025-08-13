@@ -50,7 +50,7 @@
                 <div id="chat-form">
                     <div id="chat-header">
                         <h4><strong>Lion AI</strong></h4>
-                        <button type="button" class="btn-close">&#10005;</button>
+                        <button id="chat-header-close" type="button" class="btn-close">&#10005;</button>
                     </div>
                     <div id="chat-input-group">
                         <label for="chat-input" aria-labelledby="Ask me about Lion Energy Products" class="yyz-display-none">Ask me about Lion Energy products:</label>
@@ -89,7 +89,7 @@
 
         // Load CSS
         const style = document.createElement('link');
-        style.href = 'https://chat.lionenergy.com/css/widget.css?v=2025.08.13r1';
+        style.href = 'https://chat.lionenergy.com/css/widget.css?v=2025.08.13r2';
         style.rel = 'stylesheet';
 
         // Load style in the head
@@ -231,6 +231,7 @@
 
         document.getElementById('lion-chatbot-button').addEventListener('click', displayChatWindow);
         document.getElementById('lion-chatbot-bubble-exterior').addEventListener('click', displayChatWindow);
+        document.getElementById('chat-header-close').addEventListener('click', displayChatWindow);
 
         let chatTransition = false;
         function displayChatWindow() {
