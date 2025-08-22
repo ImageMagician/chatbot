@@ -318,11 +318,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if ( cartDrawer ) {
         const cartObserver = new MutationObserver((mutationsList) => {
-            console.log('cart drawer');
             const lionChatbot = document.getElementById('lion-chatbot');
             for ( const mutation of mutationsList ) {
                 if ( mutation.type === 'attributes' && mutation.attributeName === 'active' ) {
-                    if ( cartDrawer.getAttribute('active') ) {
+                    if ( cartDrawer.hasAttribute('active') ) {
                         lionChatbot.classList.add( 'cartFlyoutAdjust' );
                     }
                     else {
