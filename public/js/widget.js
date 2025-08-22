@@ -262,10 +262,15 @@ document.addEventListener('DOMContentLoaded', function() {
     /**
      * When the user scrolls the mobile view, the top header with .header-sticky gets a new class .header-hidden.
      * When that happens, the bottom nav bar shows up.
-     * This adjusts the position of the chat button to allow for view of the bottom nav
+     * This adjusts the position of the chat button to allow for the view of the bottom nav
      */
     const mobileTopNav = document.querySelector('.header-sticky');
     const productPopup = document.querySelector('.product-sticky-form__card');
+
+    /**
+     * When the shopping cart flyout is active, adjust the z-index of the chat
+     */
+    const cartDrawer = document.getElementById('CartDrawer');
 
     if ( mobileTopNav ) {
         const observer = new MutationObserver((mutationsList)=> {
@@ -308,6 +313,27 @@ document.addEventListener('DOMContentLoaded', function() {
         styleObserver.observe( productPopup , {
             attributes: true,
             attributeFilter: ['style'],
+        });
+    }
+
+    if ( cartDrawer ) {
+        const cartObserver = new MutationObserver((mutationsList) => {
+            const lionChatbot = document.getElementById('lion-chatbot');
+            for ( const mutation of mutationsList ) {
+                if ( mutation.type === 'attributes' && mutation.attributeName === 'active' ) {
+                    if ( cartDrawer.getAttribute('active') ) {
+                        lionChatbot.classList.add( 'cartFlyoutAdjust' );
+                    }
+                    else {
+                        lionChatbot.classList.remove( 'cartFlyoutAdjust' );
+                    }
+                }
+            }
+        });
+
+        cartObserver.observe( cartDrawer, {
+            attributes: true,
+            attributeFilter: ['active'],
         });
     }
 });

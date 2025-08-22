@@ -30,6 +30,10 @@
     z-index:2147483647;
 }
 
+#lion-chatbox.fixed.cartFlyoutAdjust {
+    z-index: 9;
+}
+
 #lion-chatbot.fixed.clicked {
     height:100%;
 }
