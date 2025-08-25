@@ -14,12 +14,11 @@ class ApiController extends Controller
     {
         $_SESSION['ip_address'] = $_SERVER['REMOTE_ADDR'];
 
-
         // Process allowlist
-        $stmt = $this->pdo()->prepare('SELECT url FROM allowlist');
-        $stmt->execute();
-
-        $allowlist = $stmt->fetchAll(PDO::FETCH_COLUMN);
+//        $stmt = $this->pdo()->prepare('SELECT url FROM allowlist');
+//        $stmt->execute();
+//
+//        $allowlist = $stmt->fetchAll(PDO::FETCH_COLUMN);
 
   	    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
         error_log("Incoming Origin: " . $origin);
@@ -39,7 +38,7 @@ class ApiController extends Controller
 
         header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
         header("Access-Control-Allow-Credentials: true");
-        header("Access-Control-Allow-Headers: *");
+        header("Access-Control-Allow-Headers: Content-Type, X-Requested-With, Authorization");
         header('Content-Type: application/json');
 
         if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
