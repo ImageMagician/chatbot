@@ -14,6 +14,8 @@ class ApiController extends Controller
     {
         $_SESSION['ip_address'] = $_SERVER['REMOTE_ADDR'];
 
+        error_log("Incoming Origin: " . ($_SERVER['HTTP_ORIGIN'] ?? 'NONE' ));
+
         // Process allowlist
         $stmt = $this->pdo()->prepare('SELECT url FROM allowlist');
         $stmt->execute();
