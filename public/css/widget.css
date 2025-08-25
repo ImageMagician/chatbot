@@ -424,6 +424,7 @@ button.btn-close:hover {
         left: 0 !important;
         right: 0 !important;
         max-height:100vh;
+        z-index: 99999999;
     }
 
     #lion-chatbot-container {
