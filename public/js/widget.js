@@ -103,20 +103,20 @@
             }
 
             // Show the teaser bubble if they haven't seen it on this tab.
-            setTimeout( function() {
-               const chatStartUp = sessionStorage.getItem('lion-chat-startup');
-               if (!chatStartUp) {
-                   document.getElementById('lion-chatbot-intro_bubble').classList.add('show');
-                   sessionStorage.setItem('lion-chat-startup', '1');
-               }
-            }, 2000);
+            // setTimeout( function() {
+            //    const chatStartUp = sessionStorage.getItem('lion-chat-startup');
+            //    if (!chatStartUp) {
+            //        document.getElementById('lion-chatbot-intro_bubble').classList.add('show');
+            //        sessionStorage.setItem('lion-chat-startup', '1');
+            //    }
+            // }, 2000);
 
             /**
              * Add event listener on teaser bubble close button
              */
-            document.getElementById('lion-chatbot-btn-close').addEventListener('click', () => {
-                document.getElementById('lion-chatbot-intro_bubble').classList.remove('show');
-            });
+            // document.getElementById('lion-chatbot-btn-close').addEventListener('click', () => {
+            //     document.getElementById('lion-chatbot-intro_bubble').classList.remove('show');
+            // });
         }
 
         const responseDiv = document.getElementById('chat-response');  // Container for all responses
@@ -250,7 +250,7 @@
                 }, 300);
             }
             document.getElementById('lion-chatbot').classList.toggle('clicked');
-            document.getElementById('lion-chatbot-intro_bubble').classList.remove('show');
+            // document.getElementById('lion-chatbot-intro_bubble').classList.remove('show');
             setTimeout( function() {
                 chatTransition = false;
             }, 300);
