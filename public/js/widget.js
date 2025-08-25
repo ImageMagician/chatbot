@@ -69,17 +69,18 @@
                     Lion AI
                 </span>
                 <span id="chatbot-button-x">&#10005;</span>
-            </button>
-            <div id="lion-chatbot-intro_bubble hidden">
-                <button type="button" id="lion-chatbot-btn-close">Close</button>
-                <div id="lion-chatbot-bubble-exterior">
-                    <div id="lion-chatbot-bubble-interior">
-                        <img src="https://chat.lionenergy.com/img/lion-icon.svg" alt="Lion Energy logo in a circle.">
-                        <p>Have a question? Ask it here.</p>
-                    </div>
-                </div>
-            </div>
-        `;
+            </button>`;
+
+        //     <div id="lion-chatbot-intro_bubble hidden">
+        //         <button type="button" id="lion-chatbot-btn-close">Close</button>
+        //         <div id="lion-chatbot-bubble-exterior">
+        //             <div id="lion-chatbot-bubble-interior">
+        //                 <img src="https://chat.lionenergy.com/img/lion-icon.svg" alt="Lion Energy logo in a circle.">
+        //                 <p>Have a question? Ask it here.</p>
+        //             </div>
+        //         </div>
+        //     </div>
+        // `;
 
         widgetShell.appendChild(widgetContainer);
 
