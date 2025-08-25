@@ -400,7 +400,7 @@ button.btn-close:hover {
 
     #lion-chatbot.fixed {
         right: 0;
-        bottom: 0;
+        bottom: 24px;
         padding: .5rem;
         max-height: fit-content;
         max-width: fit-content;
