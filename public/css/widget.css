@@ -36,7 +36,7 @@
 
 #lion-chatbot.fixed.clicked {
     height:100%;
-    z-index:9999999;
+    z-index:9999999999;
 }
 
 #lion-chatbot.fixed.productPopup {
