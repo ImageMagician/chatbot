@@ -11,41 +11,32 @@ class ApiController extends Controller
      * The proxy function is what pulls all system prompts to help build the response to the user's question
      */
     public function proxy(): void
-    {
-        $_SESSION['ip_address'] = $_SERVER['REMOTE_ADDR'];
+    {    // --- CORS HEADERS FIRST ---
+        $allowedOrigin = 'https://lionenergy.com';
+        $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 
-        // Process allowlist
-//        $stmt = $this->pdo()->prepare('SELECT url FROM allowlist');
-//        $stmt->execute();
-//
-//        $allowlist = $stmt->fetchAll(PDO::FETCH_COLUMN);
+        if ($origin === $allowedOrigin) {
+            header('Access-Control-Allow-Origin: ' . $allowedOrigin);
+            header('Access-Control-Allow-Credentials: true'); // required if cookies/session are used
+            header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+            header('Access-Control-Allow-Headers: Content-Type, X-Requested-With, Authorization');
+            header('Vary: Origin');
+            header('Content-Type: application/json');
+        } else {
+            // Optional: reject unknown origins
+            http_response_code(403);
+            echo json_encode(['error' => 'Unauthorized origin', 'origin_received' => $origin]);
+            exit;
+        }
 
-  	    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-        error_log("Incoming Origin: " . $origin);
-        error_log('Allow list: ' . var_dump($allowlist));
-        header('Access-Control-Allow-Origin: https://lionenergy.com');
-        header("Vary: Origin");
-//
-//        if (in_array($origin, $allowlist)) {
-//            header('Access-Control-Allow-Origin: ' . $origin);
-//            header("Vary: Origin");
-//        }
-//        else {
-//            http_response_code(403);
-//            echo json_encode(['error' => 'Request from unauthorized URL']);
-//            exit;
-//        }
-
-        header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
-        header("Access-Control-Allow-Credentials: true");
-        header("Access-Control-Allow-Headers: Content-Type, X-Requested-With, Authorization");
-        header('Content-Type: application/json');
-
+        // --- HANDLE OPTIONS PRE-FLIGHT ---
         if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+            // No body required
             http_response_code(200);
             exit;
         }
 
+        $_SESSION['ip_address'] = $_SERVER['REMOTE_ADDR'];
         // Check if the request is a POST request
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             http_response_code(405); // Method Not Allowed
