@@ -24,16 +24,18 @@ class ApiController extends Controller
   	    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
         error_log("Incoming Origin: " . $origin);
         error_log('Allow list: ' . var_dump($allowlist));
-
-        if (in_array($origin, $allowlist)) {
-            header('Access-Control-Allow-Origin: ' . $origin);
-            header("Vary: Origin");
-        }
-        else {
-            http_response_code(403);
-            echo json_encode(['error' => 'Request from unauthorized URL']);
-            exit;
-        }
+        header('Access-Control-Allow-Origin: https://lionenergy.com');
+        header("Vary: Origin");
+//
+//        if (in_array($origin, $allowlist)) {
+//            header('Access-Control-Allow-Origin: ' . $origin);
+//            header("Vary: Origin");
+//        }
+//        else {
+//            http_response_code(403);
+//            echo json_encode(['error' => 'Request from unauthorized URL']);
+//            exit;
+//        }
 
         header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
         header("Access-Control-Allow-Credentials: true");
