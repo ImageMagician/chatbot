@@ -231,7 +231,7 @@
         }
 
         document.getElementById('lion-chatbot-button').addEventListener('click', displayChatWindow);
-        document.getElementById('lion-chatbot-bubble-exterior').addEventListener('click', displayChatWindow);
+        // document.getElementById('lion-chatbot-bubble-exterior').addEventListener('click', displayChatWindow);
         document.getElementById('chat-header-close').addEventListener('click', displayChatWindow);
 
         let chatTransition = false;
