@@ -275,16 +275,13 @@ document.addEventListener('DOMContentLoaded', function() {
     if ( mobileTopNav ) {
         const observer = new MutationObserver((mutationsList)=> {
             const lionChatbot = document.getElementById('lion-chatbot');
-            const podiumChat = document.querySelector('.podium-iframe-container');
             for (const mutation of mutationsList) {
                 if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
                     if ( mobileTopNav.classList.contains( 'header-hidden') ) {
                         lionChatbot.classList.add( 'bottom-nav-buffer' );
-                        podiumChat.classList.add('bottom-nav-buffer');
                     }
                     else {
                         lionChatbot.classList.remove( 'bottom-nav-buffer' );
-                        podiumChat.classList.remove('bottom-nav-buffer');
                     }
                 }
             }
