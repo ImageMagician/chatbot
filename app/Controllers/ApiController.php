@@ -14,7 +14,6 @@ class ApiController extends Controller
     {
         $_SESSION['ip_address'] = $_SERVER['REMOTE_ADDR'];
 
-//        error_log("Incoming Origin: " . ($_SERVER['HTTP_ORIGIN'] ?? 'NONE' ));
 
         // Process allowlist
         $stmt = $this->pdo()->prepare('SELECT url FROM allowlist');
@@ -23,9 +22,11 @@ class ApiController extends Controller
         $allowlist = $stmt->fetchAll(PDO::FETCH_COLUMN);
 
   	    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+        error_log("Incoming Origin: " . $origin);
+        error_log('Allow list: ' . var_dump($allowlist));
 
         if (in_array($origin, $allowlist)) {
-            header('Access-Control-Allow-Origin: https://lionenergy.com');//' . $origin);
+            header('Access-Control-Allow-Origin: ' . $origin);
             header("Vary: Origin");
         }
         else {
