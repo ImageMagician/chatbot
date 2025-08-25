@@ -70,7 +70,7 @@
                 </span>
                 <span id="chatbot-button-x">&#10005;</span>
             </button>
-            <div id="lion-chatbot-intro_bubble">
+            <div id="lion-chatbot-intro_bubble hidden">
                 <button type="button" id="lion-chatbot-btn-close">Close</button>
                 <div id="lion-chatbot-bubble-exterior">
                     <div id="lion-chatbot-bubble-interior">
