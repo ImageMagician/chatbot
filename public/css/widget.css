@@ -312,6 +312,7 @@ button.btn-close:hover {
     transition: opacity .5s ease-in, transform .375s ease-in;
     transform: scale(.75);
     transform-origin: bottom left;
+    display:none;
 }
 
 #lion-chatbot-intro_bubble.show {
