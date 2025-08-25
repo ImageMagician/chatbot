@@ -27,7 +27,7 @@
     position: fixed;
     right: 1.5rem;
     transition:bottom .25s ease-in-out, left .25s ease-in-out, padding .25s ease-in-out;
-    z-index:9;
+    z-index:10;
 }
 
 #lion-chatbot.fixed.cartFlyoutAdjust {
