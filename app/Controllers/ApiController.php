@@ -25,7 +25,7 @@ class ApiController extends Controller
   	    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 
         if (in_array($origin, $allowlist)) {
-            header('Access-Control-Allow-Origin: ' . $origin);
+            header('Access-Control-Allow-Origin: https://lionenergy.com');//' . $origin);
             header("Vary: Origin");
         }
         else {
