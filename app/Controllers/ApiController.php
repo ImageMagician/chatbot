@@ -14,10 +14,7 @@ class ApiController extends Controller
     {    // --- CORS HEADERS FIRST ---
         $stmt = $this->pdo()->prepare('SELECT url FROM `allowlist`');
         $stmt->execute();
-        $allowListRaw = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-        // flatten into string array
-        $allowList = array_map( fn( $row ) => $row[ 'url' ], $allowListRaw );
+        $allowList = $stmt->fetchAll(PDO::FETCH_COLUMN);
 
         $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 
