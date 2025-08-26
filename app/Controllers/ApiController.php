@@ -12,11 +12,14 @@ class ApiController extends Controller
      */
     public function proxy(): void
     {    // --- CORS HEADERS FIRST ---
-        $allowedOrigin = 'https://lionenergy.com';
+        $stmt = $this->pdo()->prepare('SELECT url FROM `allowlist`');
+        $stmt->execute();
+        $allowList = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
         $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 
-        if ($origin === $allowedOrigin) {
-            header('Access-Control-Allow-Origin: ' . $allowedOrigin);
+        if ( in_array( $origin, $allowList, true ) ) {
+            header('Access-Control-Allow-Origin: ' . $origin);
             header('Access-Control-Allow-Credentials: true'); // required if cookies/session are used
             header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
             header('Access-Control-Allow-Headers: Content-Type, X-Requested-With, Authorization');
@@ -25,7 +28,11 @@ class ApiController extends Controller
         } else {
             // Optional: reject unknown origins
             http_response_code(403);
-            echo json_encode(['error' => 'Unauthorized origin', 'origin_received' => $origin]);
+            echo json_encode([
+                'error' => 'Unauthorized origin',
+                'origin_received' => $origin,
+                'allowList' => $allowList,
+            ]);
             exit;
         }
 
