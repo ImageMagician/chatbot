@@ -41,10 +41,6 @@ CREATE TABLE `users` (
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `email`, `first_name`, `last_name`, `password`, `created_on`, `updated_on`) VALUES
-(1, 'mark.larson@lionenergy.com', 'Mark', 'Lion', NULL, '2025-02-12 17:56:47', '2025-02-12 17:56:47'),
-(11, 'mark@the-larsons.org', 'Mark', 'Larson', '$2y$10$ztESIe6fJSXeuXVLH6BGsujMBXtWjnmZ25iRz8vQrLHo3oZVsCWN6', '2025-02-12 23:18:32', '2025-02-13 15:28:08');
-
 --
 -- Indexes for dumped tables
 --

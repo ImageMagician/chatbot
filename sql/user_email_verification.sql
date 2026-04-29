@@ -39,9 +39,6 @@ CREATE TABLE `user_email_verification` (
 -- Dumping data for table `user_email_verification`
 --
 
-INSERT INTO `user_email_verification` (`id`, `user_id`, `token`, `created_on`, `updated_on`) VALUES
-(2, 11, 'f352019f169bea5e261e7fc756dce99790a4b8774d14e460a54243d7b51523d2556f8e5d1d973c7f9e5e72e30d5be19884a1c69eb68c1cb3e4cd2a1fc2f7f705', '2025-02-12 23:18:32', '2025-02-12 23:18:32');
-
 --
 -- Indexes for dumped tables
 --

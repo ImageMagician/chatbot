@@ -38,14 +38,6 @@ CREATE TABLE `categories` (
 -- Dumping data for table `categories`
 --
 
-INSERT INTO `categories` (`id`, `category_name`, `created_on`, `updated_on`) VALUES
-(1, 'Solar Generators', '2025-02-05 21:20:37', '2025-02-05 21:20:37'),
-(2, 'Lithium Batteries', '2025-02-05 21:20:37', '2025-02-05 21:20:37'),
-(3, 'Power Banks', '2025-02-05 21:20:58', '2025-02-05 21:25:09'),
-(4, 'Solar Panels', '2025-02-05 21:20:58', '2025-02-05 21:25:14'),
-(5, 'Accessories', '2025-02-05 21:25:24', '2025-02-05 21:25:24'),
-(7, 'Storage Solutions', '2025-02-20 22:05:32', '2025-02-20 22:05:32');
-
 --
 -- Indexes for dumped tables
 --

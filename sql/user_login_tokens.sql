@@ -38,9 +38,6 @@ CREATE TABLE `user_login_tokens` (
 -- Dumping data for table `user_login_tokens`
 --
 
-INSERT INTO `user_login_tokens` (`id`, `user_id`, `token`, `created_on`) VALUES
-(5, 11, '7826d4bad1041577128bdc723b5a9ab0ad74a44ee745261e9a577f19352cb64f5aa431fa203a06116ad1051ac712e8c7f8dce70351755e92dce44edbc3f4b2f2', '2025-02-14 23:31:45');
-
 --
 -- Indexes for dumped tables
 --

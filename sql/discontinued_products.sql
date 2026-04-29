@@ -38,13 +38,6 @@ CREATE TABLE `discontinued_products` (
 -- Dumping data for table `discontinued_products`
 --
 
-INSERT INTO `discontinued_products` (`id`, `product_name`, `created_on`, `updated_on`) VALUES
-(1, 'Safari ME', '2025-02-07 22:31:55', '2025-02-07 22:31:55'),
-(2, 'Safari ME XP', '2025-02-07 22:31:55', '2025-02-07 22:31:55'),
-(3, 'Safari LT', '2025-02-07 22:32:16', '2025-02-07 22:32:16'),
-(4, 'Cub Go', '2025-02-07 22:32:16', '2025-02-07 22:32:16'),
-(5, 'Trek', '2025-02-07 22:32:26', '2025-02-07 22:32:26');
-
 --
 -- Indexes for dumped tables
 --
