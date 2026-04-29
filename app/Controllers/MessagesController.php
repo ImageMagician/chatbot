@@ -8,7 +8,7 @@ class MessagesController extends Controller {
 
     static function defineApiKey() : string {
         $stmt = self::pdo()->prepare("SELECT * FROM `api_key` where `name` = :name");
-        $stmt->bindValue(':name', 'openai');
+        $stmt->bindValue(':name', 'openAi');
         $stmt->execute();
 
         return $stmt->fetch(PDO::FETCH_ASSOC)['api_key'];
