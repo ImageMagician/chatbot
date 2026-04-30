@@ -1,9 +1,4 @@
--- phpMyAdmin SQL Dump
--- version 5.2.1
--- https://www.phpmyadmin.net/
---
--- Host: 127.0.0.1
--- Generation Time: Feb 27, 2025 at 03:37 PM
+-- #####   API/SMTP KEY INFORMATION   ##### --
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -40,10 +35,10 @@ CREATE TABLE `api_key` (
 --
 
 INSERT INTO `api_key` (`id`, `name`, `api_key`, `created_on`, `updated_on`) VALUES
-                                                                                (1, '<your-chat-of-choice>', '', '2025-01-10 16:47:25', '2025-01-10 16:47:25'),
-                                                                                (2, 'SmtpHost', '', '2025-02-11 22:36:33', '2025-02-11 22:36:33'),
-                                                                                (3, 'SmtpUsername', '', '2025-02-11 22:36:33', '2025-02-11 22:36:33'),
-                                                                                (4, 'SmtpPassword', '', '2025-02-11 22:36:33', '2025-02-11 22:39:30');
+(1, 'chat_api', '', '2025-01-10 16:47:25', '2025-01-10 16:47:25'),
+(2, 'SmtpHost', '', '2025-02-11 22:36:33', '2025-02-11 22:36:33'),
+(3, 'SmtpUsername', '', '2025-02-11 22:36:33', '2025-02-11 22:36:33'),
+(4, 'SmtpPassword', '', '2025-02-11 22:36:33', '2025-02-11 22:39:30');
 
 --
 -- Indexes for dumped tables

@@ -1,9 +1,4 @@
--- phpMyAdmin SQL Dump
--- version 5.2.1
--- https://www.phpmyadmin.net/
---
--- Host: 127.0.0.1
--- Generation Time: Feb 27, 2025 at 03:36 PM
+-- #####   USER LOGIN TOKENS   ##### --
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -31,7 +26,8 @@ CREATE TABLE `user_login_tokens` (
   `id` int(11) NOT NULL,
   `user_id` int(50) NOT NULL,
   `token` varchar(150) NOT NULL,
-  `created_on` timestamp NOT NULL DEFAULT current_timestamp()
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -57,7 +53,7 @@ ALTER TABLE `user_login_tokens`
 -- AUTO_INCREMENT for table `user_login_tokens`
 --
 ALTER TABLE `user_login_tokens`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
 
 --
 -- Constraints for dumped tables

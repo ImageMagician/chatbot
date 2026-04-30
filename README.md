@@ -97,54 +97,143 @@ The widget renders as a floating button in the bottom-right corner of the page. 
 
 ## Database Structure
 
+### `allowlist`
+
+Allow list for sites to give access
+
+| Column       | Type         | Description          |
+|--------------|--------------|----------------------|
+| `id`         | INT PK       | Auto-increment       |
+| `url`        | VARCHAR(100) | whitelisted site TLD |
+| `created_at` | TIMESTAMP    |                      |
+| `updated_at` | TIMESTAMP    |                      |
+
+### `categories`
+
+Stores all the product categories. Product category_id column links to id here.
+
+| Column          | Type         | Description    |
+|-----------------|--------------|----------------|
+| `id`            | INT PK       | Auto-increment |
+| `category_name` | VARCHAR(100) | Category name  |
+| `created_at`    | TIMESTAMP    |                |
+| `updated_at`    | TIMESTAMP    |                |
+
+### `documents`
+
+Related documentation for products. the `product` column is a foreign key to `products`.`id`
+
+| Column       | Type               | Description                                                   |
+|--------------|--------------------|---------------------------------------------------------------|
+| `id`         | INT PK             | Auto-increment                                                |
+| `product`    | BIGINT UNSIGNED FK | Links to `products`                                           |
+| `document`   | VARCHAR(255)       | File name including extension. Full path created within code. |
+| `created_at` | TIMESTAMP          |                                                               |
+| `updated_at` | TIMESTAMP          |                                                               |
+
+### `general_messages`
+
+| Column       | Type         | Description                       |
+|--------------|--------------|-----------------------------------|
+| `id`         | INT PK       | Auto-increment                    |
+| `message`    | TEXT         | Full general prompt to guide AI   |
+| `created_at` | TIMESTAMP    |                                   |
+| `updated_at` | TIMESTAMP    |                                   |
+
 ### `products`
 
-Stores all product lines. Setting `is_discontinued = 1` hides a product from the chatbot entirely — it will never be referenced in responses.
+Stores all product lines. Setting `discontinued = 1` hides a product from the chatbot entirely — it will never be referenced in responses.
 
-| Column | Type | Description |
-|---|---|---|
-| `id` | INT PK | Auto-increment |
-| `name` | VARCHAR(255) | Product name |
-| `sku` | VARCHAR(100) | SKU / part number |
-| `description` | TEXT | Short product description |
-| `category_id` | INT FK | Links to `categories` |
-| `is_discontinued` | TINYINT(1) | `1` = excluded from chatbot |
-| `created_at` | TIMESTAMP | |
-| `updated_at` | TIMESTAMP | |
+| Column         | Type               | Description                    |
+|----------------|--------------------|--------------------------------|
+| `id`           | INT PK             | Auto-increment                 |
+| `product_name` | VARCHAR(255)       | Product name                   |
+| `sku`          | VARCHAR(100)       | SKU / part number              |
+| `category_id`  | BIGINT UNSIGNED FK | Links to `categories`          |
+| `description`  | TEXT               | Short product description      |
+| `product_link` | VARCHAR(255)       | URL path to product on website |
+| `discontinued` | TINYINT(1)         | `1` = excluded from chatbot    |
+| `created_at`   | TIMESTAMP          |                                |
+| `updated_at`   | TIMESTAMP          |                                |
+
+### `question_threads`
+
+Saves each question thread to allow the bot to continue the conversation
+
+| Column       | Type        | Description                 |
+|--------------|-------------|-----------------------------|
+| `id`         | INT PK      | Auto-increment              |
+| `ip_address` | VARCHAR(24) | IP of originating question. |
+| `thread`     | TEXT        | Full conversation           |
+| `created_at` | TIMESTAMP   |                             |
+| `updated_at` | TIMESTAMP   |                             |
 
 ### `specifications`
 
 Stores individual spec entries linked to a product.
 
-| Column | Type | Description |
-|---|---|---|
-| `id` | INT PK | Auto-increment |
-| `product_id` | INT FK | Links to `products` |
-| `spec_label` | VARCHAR(255) | e.g. "Operating Voltage" |
-| `spec_value` | VARCHAR(255) | e.g. "24V DC" |
-| `sort_order` | INT | Display / prompt order |
+| Column       | Type          | Description              |
+|--------------|---------------|--------------------------|
+| `id`         | INT PK        | Auto-increment           |
+| `product`    | INT FK        | Links to `products`      |
+| `spec_key`   | VARCHAR(255)  | e.g. "Operating Voltage" |
+| `spec_value` | VARCHAR(255)  | e.g. "24V DC"            |
+| `sort_order` | INT           | Display / prompt order   |
+| `created_at` | TIMESTAMP     |                          |
+| `updated_at` | TIMESTAMP     |                          |
 
-### `categories`
+### `threads_blocklist`
 
-Groups products into logical families.
+List of blocked IPs to save to threads list. Used for admin verification of bot processes
 
-| Column | Type | Description |
-|---|---|---|
-| `id` | INT PK | Auto-increment |
-| `name` | VARCHAR(255) | Category label |
-| `description` | TEXT | Optional context for chatbot |
+| Column       | Type        | Description                 |
+|--------------|-------------|-----------------------------|
+| `id`         | INT PK      | Auto-increment              |
+| `ip_address` | VARCHAR(24) | IP of originating question. |
+| `created_at` | TIMESTAMP   |                             |
+| `updated_at` | TIMESTAMP   |                             |
 
-### `chat_sessions`
+### `users`
 
-Tracks per-user conversation history (keyed by session ID).
+Admin users who can access the admin functions to add/edit/delete all needed information
 
-| Column | Type | Description |
-|---|---|---|
-| `id` | INT PK | Auto-increment |
-| `session_id` | VARCHAR(128) | PHP session ID |
-| `messages` | JSON | Full message array |
-| `created_at` | TIMESTAMP | |
-| `updated_at` | TIMESTAMP | |
+| Column        | Type         | Description                           |
+|---------------|--------------|---------------------------------------|
+| `id`          | INT PK       | Auto-increment                        |
+| `email`       | VARCHAR(100) | User's email                          |
+| `first_name`  | VARCHAR(50)  | User's first name                     |
+| `last_name`   | VARCHAR(50)  | User's last name                      |
+| `password`    | VARCHAR(255) | User's hashed password                |
+| `super_admin` | TINYINT      | Rights to add/edit/delete other users |
+| `created_at`  | TIMESTAMP    |                                       |
+| `updated_at`  | TIMESTAMP    |                                       |
+
+### `user_email_verification`
+
+Token storage for email verification on creation of a user
+
+| Column       | Type         | Description     |
+|--------------|--------------|-----------------|
+| `id`         | INT PK       | Auto-increment  |
+| `user_id`    | INT FK       | Link to `users` |
+| `token`      | VARCHAR(255) |                 |
+| `created_at` | TIMESTAMP    |                 |
+| `updated_at` | TIMESTAMP    |                 |
+
+
+### `user_login_tokens`
+
+Token storage for email verification on creation of a user
+
+| Column       | Type         | Description     |
+|--------------|--------------|-----------------|
+| `id`         | INT PK       | Auto-increment  |
+| `user_id`    | INT FK       | Link to `users` |
+| `token`      | VARCHAR(255) |                 |
+| `created_at` | TIMESTAMP    |                 |
+| `updated_at` | TIMESTAMP    |                 |
+
+
 
 ---
 
