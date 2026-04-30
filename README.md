@@ -233,20 +233,31 @@ Token storage for email verification on creation of a user
 | `created_at` | TIMESTAMP    |                 |
 | `updated_at` | TIMESTAMP    |                 |
 
+### `users`
 
+Admin users for managing the information for prompts
+
+| Column       | Type         | Description    |
+|--------------|--------------|----------------|
+| `id`         | INT PK       | Auto-increment |
+| `email`      | VARCHAR(100) |                |
+| `first_name` | VARCHAR(50)  |                |
+| `last_name`  | VARCHAR(50)  |                |
+| `created_at` | TIMESTAMP    |                |
+| `updated_at` | TIMESTAMP    |                |
 
 ---
 
 ## How the Training Prompt Works
 
-On each new chat session, `src/Prompt/PromptBuilder.php` queries the database and assembles a system prompt automatically. It:
+On each new chat session, `js/chatgpt.js` queries the `ApiController.php` for access to the database and assembles a system prompt automatically. It:
 
-1. Fetches all **active** products (`is_discontinued = 0`) with their full specification sets
+You are able to manage the general messages for the prompt in the `general_messages` db table. Each row is a separate statement which will be aggregated into one system prompt. After gathering all the general prompt statements, the following category, product, and specification information is added  
+
+1. Fetches all **active** products (`discontinued = 0`) with their full specification sets
 2. Groups them by category
-3. Injects a company introduction, behavioral instructions, and the full product catalog into the Claude system prompt
+3. Adds all specifications to each product.
 4. Explicitly instructs the model not to mention, suggest, or acknowledge any discontinued products
-
-You never need to write or edit the prompt manually — it stays in sync with your database at all times.
 
 ### Example Generated Prompt (excerpt)
 
@@ -288,39 +299,6 @@ From the admin panel you can:
 
 ---
 
-## Project Structure
-
-```
-/
-├── public/               # Web root
-│   ├── index.php
-│   ├── widget/
-│   │   └── chatbot.js    # Embeddable widget script
-│   └── admin/            # Admin panel entry point
-├── src/
-│   ├── Api/
-│   │   └── AnthropicClient.php   # Claude API wrapper
-│   ├── Chat/
-│   │   └── ChatHandler.php       # Message routing & session management
-│   ├── Prompt/
-│   │   └── PromptBuilder.php     # Dynamic system prompt assembly
-│   ├── Database/
-│   │   └── Connection.php        # PDO connection singleton
-│   └── Admin/
-│       └── AdminController.php   # Admin CRUD actions
-├── database/
-│   ├── schema.sql                # Full schema
-│   └── seed.sql                  # Example product data
-├── config/
-│   ├── auth.php                  # Admin credentials
-│   └── nginx.conf.example
-├── storage/
-│   └── logs/
-├── .env.example
-├── composer.json
-└── README.md
-```
-
 ---
 
 ## API Endpoint Reference
@@ -351,20 +329,10 @@ Session continuity is maintained via PHP sessions (`PHPSESSID` cookie).
 
 ## Security Notes
 
-- Your Anthropic API key is stored server-side only and never exposed to the browser
+- Your AI API key is stored server-side only and never exposed to the browser
 - Admin routes should be placed behind HTTPS and, ideally, IP allowlisting in production
 - Chat session data is stored server-side; the widget never receives raw prompt content
-- Review `storage/logs/` periodically — logs include full message history and should be treated as sensitive
-
----
-
-## Customization
-
-**Change chatbot personality or instructions** — edit the preamble in `src/Prompt/PromptBuilder.php`. The product data injection happens after the preamble, so behavioral rules you add there will always apply.
-
-**Style the widget** — all CSS variables for the popup are at the top of `public/widget/chatbot.js`. You can override them via `window.chatbotConfig` when embedding.
-
-**Switch Claude models** — update `ANTHROPIC_MODEL` in `.env`. See the [Anthropic docs](https://docs.anthropic.com/en/docs/about-claude/models/overview) for available model strings.
+- Review `question_threads` in the database periodically — logs include full message history and should be treated as sensitive
 
 ---
 
