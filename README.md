@@ -1,8 +1,8 @@
 # Product Spec Chatbot — PHP Website Popup
 
-A self-hosted, database-driven chatbot popup for specification-based product companies. The chatbot is powered by the Anthropic Claude API and dynamically generates its training prompt from your product database, including automatic exclusion of discontinued products.
+A self-hosted, database-driven chatbot popup for specification-based product companies. The chatbot is powered by the ChatGPT API and dynamically generates its training prompt from your product database, including automatic exclusion of discontinued products.
 
-This bot requires a setup on a separate server or subdomain and then use a script file to load the widget
+This bot requires a setup on a separate server or subdomain and then use a script file to load the widget. This also creates a full-page bot for the hosting site.
 ```
 <script src="https://yoursite.com/js/widget.js
 ```
@@ -25,7 +25,7 @@ This bot requires a setup on a separate server or subdomain and then use a scrip
 - PHP 8.1+
 - MySQL 5.7+ or MariaDB 10.4+
 - Composer
-- An [Anthropic API key](https://console.anthropic.com/)
+- A ChatGPT api key
 - A web server (Apache or Nginx)
 
 ---
