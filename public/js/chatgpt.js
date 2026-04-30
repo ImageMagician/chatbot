@@ -61,7 +61,7 @@ function appendMessage(sender, message) {
         const textContainer = document.createElement("div");
         textContainer.classList.add('flex-shrink-1');
 
-        iconContainer.innerHTML = '<img src="/img/lion-chatgpt.svg" alt="Lion Energy icon of a lion\'s head" width="36" height="36" style="border-radius: 100px; border:1px solid rgba(0,0,0,.2)">';
+        iconContainer.innerHTML = '<img src="/img/chatbot-logo.svg" alt="Lion Energy icon of a lion\'s head" width="36" height="36" style="border-radius: 100px; border:1px solid rgba(0,0,0,.2)">';
         messageElement.appendChild(iconContainer);
         messageElement.appendChild(textContainer);
 
